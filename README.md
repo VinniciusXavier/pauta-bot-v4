@@ -1,37 +1,35 @@
 # Pauta Bot V4
 
-App desktop (Electron + React + Vite) de criativos, pautas e agentes de IA.
+App de criativos, pautas e agentes de IA. Roda **no navegador, em localhost** (http://127.0.0.1:5178).
 
-## Baixar para Mac
+## Precisa ter
+- [Node.js](https://nodejs.org) versão LTS (20 ou mais nova)
+- [Git](https://git-scm.com) (ou baixar o ZIP: botão verde **Code → Download ZIP**)
 
-1. Aba **Actions** → **Build Mac** → última execução verde → baixe **Pauta-Bot-V4-mac** (ou pegue o `.dmg` em **Releases**).
-2. Abra o `.dmg`:
-   - Mac com chip Apple (M1/M2/M3/M4): `Pauta-Bot-V4-<versão>-arm64.dmg`
-   - Mac Intel: `Pauta-Bot-V4-<versão>-x64.dmg`
-3. Arraste o app para **Aplicativos**.
-4. **Primeira vez:** o app não é assinado pela Apple. Botão direito no app → **Abrir** → **Abrir**.
-   Se aparecer "está danificado", rode no Terminal:
-   ```bash
-   xattr -cr "/Applications/Pauta Bot V4.app"
-   ```
-
-### O que muda no Mac
-- Os motores *Craft (PhotoCraft, FigCraft etc.) são `.exe` do Windows e **não vão** no pacote do Mac. Recursos que dependem deles ficam indisponíveis até haver versão Mac (`~/.cargo/bin/<nome>-cli`).
-- Claude, Codex e Gemini precisam estar instalados no Mac (o app procura em `~/.local/bin`, `/opt/homebrew/bin` e `/usr/local/bin`).
-
-## Gerar uma nova versão para Mac
-- Manual: **Actions → Build Mac → Run workflow**.
-- Release: `git tag v0.1.1 && git push --tags` (gera o `.dmg` e publica em Releases).
-
-## Rodar em desenvolvimento
+## Abrir no Mac
 ```bash
-npm ci
-npm run dev        # interface em http://127.0.0.1:5178
-npm run desktop    # app Electron local
+git clone https://github.com/VinniciusXavier/pauta-bot-v4.git
+cd pauta-bot-v4
+npm install
+npm start
+```
+O navegador abre em **http://127.0.0.1:5178**. Para parar: `Ctrl + C` no Terminal.
+
+Atalho: depois de baixar, dê duplo clique em **`Abrir no Mac.command`**.
+Se o Mac bloquear: botão direito → **Abrir**. Ou rode uma vez no Terminal, dentro da pasta:
+```bash
+chmod +x "Abrir no Mac.command" && xattr -c "Abrir no Mac.command"
 ```
 
-## Windows
+## Abrir no Windows
+Duplo clique em **`Abrir no Windows.bat`**, ou:
 ```bash
-npm run dist:v4     # instalador "Pauta Bot V4"
-npm run dist:limpo  # edição sem clientes
+npm install
+npm start
 ```
+
+## Contas de IA
+O app usa o Claude, Codex ou Gemini **instalados e logados no computador**, ou chaves de API cadastradas na tela de Contas.
+
+## Limites
+Os motores *Craft (PhotoCraft, FigCraft etc.) são `.exe` do Windows e não vêm no repositório. Sem eles, os recursos que dependem deles ficam indisponíveis.

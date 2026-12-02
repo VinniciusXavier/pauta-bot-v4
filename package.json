@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "start": "vite --port 5178 --host 127.0.0.1 --open",
     "dev": "vite --port 5178 --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "build:v4": "tsc --noEmit && vite build",
