@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Bot Design · agentes v4 · Pigmento + estados</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Manrope;src:url('../public/fonts/Manrope-var.ttf');font-weight:200 800}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:#E9E3DA;color:#231f1c;padding:40px}
+h1{font-size:30px;letter-spacing:-.02em}
+.sub{color:#6b6158;margin:6px 0 20px;max-width:880px;line-height:1.5}
+.bar{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;align-items:center}
+.bar b{font-size:13px;margin-right:4px}
+.bar button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid #231f1c;background:#fffaf3;border-radius:99px;padding:7px 13px;cursor:pointer}
+.bar button.on{background:#231f1c;color:#fffaf3}
+.cor{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;background:#fffaf3;border:1.5px solid #231f1c22;border-radius:99px;padding:3px 6px 3px 12px}
+.cor input[type=color]{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer}
+.row{background:#f3eee7;border-radius:22px;padding:28px 30px;margin-bottom:18px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:center}
+.row h2{font-size:19px}.row p{font-size:12.5px;color:#6b6158;margin-top:6px;line-height:1.5}
+.bots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.bots.three{grid-template-columns:repeat(3,1fr)}
+.bots figure{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.bots figcaption small{display:block;font-weight:500;opacity:.65;max-width:180px}
+.bot{overflow:visible;display:block;flex-shrink:0}.bot[data-i]{cursor:pointer}
+.small{display:flex;gap:16px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.small span{display:flex;gap:6px;align-items:center}
+.gray{filter:grayscale(1)}
+.dark{background:#1c1714;color:#f3eee7}.dark p{color:#b9ada2}
+.chatline{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:13px}
+.chatline .bub{background:#fffaf3;border:1px solid #2a221b14;border-radius:12px;padding:9px 12px}
+.notes{background:#fffaf3;border-radius:22px;padding:28px 32px;font-size:14px;line-height:1.6}
+.notes h2{font-size:20px;margin-bottom:10px}
+.notes table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+.notes td,.notes th{border-bottom:1px solid #0001;padding:7px 8px;text-align:left;vertical-align:top}
+
+/* ===== Motion: ease-out na entrada, overshoot leve, cascata 80 ms, nunca linear ===== */
+.bot :is(.all,.lean,.eyes,.pupils,.happy,.dot,.line,.ear,.node,.fx){transform-box:fill-box;transform-origin:center}
+.lean{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%!important}
+.eyes{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.pupils{transition:transform .09s ease-in}
+.pupils.blink{transform:scaleY(.12)}
+.happy{opacity:0}
+.bot.is-happy .pupils{opacity:0}.bot.is-happy .happy{opacity:1}
+/* idle: respiração lenta */
+.all{animation:breathe 3.6s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 100%!important}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.985)}}
+/* hover = acenar com o gesto da função */
+.bot.is-hover .all{animation:pop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.07,.93)}70%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+.bot.web.is-hover .dot{animation:dot .5s cubic-bezier(.34,1.56,.64,1) both}
+.bot.web.is-hover .dot:nth-of-type(2){animation-delay:.08s}
+.bot.web.is-hover .dot:nth-of-type(3){animation-delay:.16s}
+@keyframes dot{50%{transform:scale(1.8)}}
+.bot.design.is-hover .all{animation:write .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes write{30%{transform:rotate(-12deg) translateY(2px)}60%{transform:rotate(5deg)}100%{transform:none}}
+/* Motion: desliza para a direita e volta (a cor não gira) */
+.bot.motion.is-hover .all{animation:dashR .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes dashR{0%{transform:none}30%{transform:translateX(-3px) scale(.96,1.03)}60%{transform:translateX(7px) scale(1.04,.97)}100%{transform:none}}
+.bot.motion .line{transform-origin:right center!important}
+.bot.motion.is-hover .line{animation:dash .5s cubic-bezier(.2,.8,.2,1) both}
+.bot.motion.is-hover .line:nth-of-type(2){animation-delay:.08s}
+.bot.motion.is-hover .line:nth-of-type(3){animation-delay:.16s}
+@keyframes dash{45%{transform:scaleX(1.7)}}
+/* Coordenação: o elemento de organização confirma */
+.bot.coordenacao.is-hover .node{animation:dot .5s cubic-bezier(.34,1.56,.64,1) both}
+.bot.coordenacao.is-hover .node:nth-of-type(2){animation-delay:.08s}
+.bot.coordenacao.is-hover .node:nth-of-type(3){animation-delay:.16s}
+
+/* ===== Estados (vindos da skill /pets) ===== */
+.st-working .eyes{animation:scan 1.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes scan{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.st-working .fx{animation:pulse 1.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes pulse{50%{opacity:.4}}
+.st-done .all{animation:jump .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes jump{0%{transform:none}20%{transform:scale(1.08,.88)}50%{transform:translateY(-14px) scale(.95,1.06)}80%{transform:scale(1.05,.95)}100%{transform:none}}
+.st-failed .pupils{transform:translateY(4px) scaleY(.55)}
+.st-failed .all{animation:no .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes no{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}100%{transform:none}}
+.st-waiting .all{animation:sway 2.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.st-waiting .eyes{transform:translateY(-3px)!important}
+.st-review .pupils{transform:scaleY(.5)}
+.st-review .eyes{transform:translateY(3px)!important}
+.st-review .all{animation:nod 1.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes nod{0%,100%{transform:none}50%{transform:translateY(2px) scale(1,.98)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>Bot Design · agentes v4 — Pigmento</h1>
+<p class="sub">Estilo B · Pigmento escolhido. Mudanças: <b>Design</b> com corpo mais quadrado e furo da pena limpo (sem sobreposição); <b>Motion</b> no hover agora desliza e a cor fica parada; <b>Coordenação</b> com 3 formas novas, sem Mickey. Mexa o mouse (os olhos e o corpo acompanham), passe o mouse e clique nos bots. Os estados seguem a lógica da skill /pets.</p>
+<div class="bar"><b>Estado:</b>
+ <button data-st="" class="on">Parado</button><button data-st="st-working">Trabalhando</button><button data-st="st-waiting">Esperando aprovação</button><button data-st="st-review">Revisando</button><button data-st="st-done">Concluiu (pulo)</button><button data-st="st-failed">Erro</button>
+</div>
+<div class="bar" id="cores"></div>
+<div id="rows"></div>
+
+<section class="notes">
+<h2>Estados e interação (base: skill /pets do ChatGPT, adaptada para vetor)</h2>
+<table>
+<tr><th>Estado</th><th>Quando aparece no app</th><th>Movimento</th></tr>
+<tr><td>Parado</td><td>Sempre</td><td>Respira (3,6 s) e pisca a cada 3–7 s, em tempo aleatório para cada bot</td></tr>
+<tr><td>Olhar</td><td>Mouse na tela</td><td>Olhos vão até 3,5 px na direção do cursor e o corpo inclina até 4° junto. Não é só a pupila que mexe, como pede a /pets</td></tr>
+<tr><td>Acenar (hover)</td><td>Passar o mouse</td><td>Squash leve + gesto da função: Web acende as luzes, Design escreve, Motion dá um dash, Coordenação marca as tarefas</td></tr>
+<tr><td>Trabalhando</td><td>Gerando peça</td><td>Olhos varrem e a peça da função pulsa (substitui o "flutuar")</td></tr>
+<tr><td>Esperando</td><td>Precisa da sua aprovação</td><td>Balança de leve e olha para cima</td></tr>
+<tr><td>Revisando</td><td>Conferindo o resultado</td><td>Olhos semicerrados, olhando para baixo, aceno lento</td></tr>
+<tr><td>Concluiu</td><td>Entrega pronta / clique</td><td>Pulo com antecipação, pico e pouso + olho feliz (^ ^)</td></tr>
+<tr><td>Erro</td><td>Falhou</td><td>Olhos caem e o corpo faz um "não" curto, sem vermelho</td></tr>
+</table>
+</section>
+
+<script>
+const INK='#231F1C';
+/* ---------- Formas ---------- */
+const ACC={web:'#3D6BFF',design:'#FF5A1F',motion:'#1FB873',coordenacao:'#F2B705'};
+const WARM={web:'#F2B46B',design:'#FFD08A',motion:'#E9D27A',coordenacao:'#F6C28B'};
+const DEF={acc:{...ACC},warm:{...WARM}};
+const OPT={checks:false};
+const AGENTS=[
+ {id:'web',nome:'Web',eye:[60,70],
+  body:a=>`<rect x="18" y="26" width="84" height="72" rx="16" ${a}/>`,
+  parts:()=>`<path class="fx" d="M18 42 C18 33 25 26 34 26 H86 C95 26 102 33 102 42 V45 H18 Z" fill="${INK}"/><circle class="dot" cx="31" cy="36" r="3" fill="#fff6e8"/><circle class="dot" cx="41" cy="36" r="3" fill="#fff6e8"/><circle class="dot" cx="51" cy="36" r="3" fill="#fff6e8"/>`},
+ {id:'design',nome:'Design',eye:[60,84],
+  // pena mais quadrada: ombros retos, base com cantos arredondados
+  // bico termina reto no topo (cantos arredondados); corte fino vai do topo até a bolinha, sem sobrepor
+  // ombros em curva para dentro até o topo; topo reto, sem ponta arredondada
+  body:a=>`<path d="M52 6 H68 Q74 40 98 54 V88 Q98 108 78 108 H42 Q22 108 22 88 V54 Q46 40 52 6 Z" ${a}/>`,
+  parts:()=>`<g class="fx" fill="${INK}"><rect x="58.75" y="6" width="2.5" height="38" /><circle cx="60" cy="49" r="5.5"/></g>`},
+ {id:'motion',nome:'Motion',eye:[70,62],
+  body:a=>`<rect x="43" y="35" width="54" height="54" rx="14" transform="rotate(45 70 62)" ${a}/>`,
+  parts:()=>`<g stroke="${INK}" stroke-width="5.5" stroke-linecap="round" class="fx"><path class="line" d="M10 48 H28"/><path class="line" d="M4 62 H26"/><path class="line" d="M12 76 H28"/></g>`},
+];
+const COORD=[
+ {id:'coordenacao',key:'prancheta',nome:'Coordenação',sub:'Prancheta: a lista do que falta. Lê "plano e entregas" na hora.',eye:[60,58],
+  // prendedor dentro da silhueta (nada vaza para fora do corpo)
+  // prendedor em cima predomina: ele recorta o corpo (com folga), nada fica sobreposto
+  body:a=>`<rect x="24" y="22" width="72" height="88" rx="16" ${a}/>`,
+  cut:`<rect x="38" y="8" width="44" height="26" rx="10" fill="#000"/>`,
+  parts:()=>`<rect class="fx" x="42" y="12" width="36" height="18" rx="7" fill="${INK}"/>`},
+ {id:'coordenacao',key:'organograma',nome:'Coordenação',sub:'Organograma: a cabeça distribui para o time. Lê "passa tarefa entre os bots".',eye:[60,44],
+  body:a=>`<rect x="28" y="12" width="64" height="58" rx="16" ${a}/>`,
+  parts:()=>`<path d="M60 70 V82 M28 82 H92 M28 82 V90 M60 82 V90 M92 82 V90" stroke="${INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+   <rect class="node fx" x="18" y="90" width="20" height="20" rx="6" fill="${INK}"/><rect class="node fx" x="50" y="90" width="20" height="20" rx="6" fill="${INK}"/><rect class="node fx" x="82" y="90" width="20" height="20" rx="6" fill="${INK}"/>`},
+ {id:'coordenacao',key:'check',nome:'Coordenação',sub:'Bloco com selo de check: o "aprovado" da agência. A mais simples a 14 px.',eye:[56,66],
+  body:a=>`<rect x="16" y="28" width="80" height="80" rx="18" ${a}/>`,
+  parts:()=>`<circle class="node fx" cx="94" cy="28" r="18" fill="${INK}"/><path class="node" d="M86 28 l6 6 l11 -12" stroke="#fff6e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`},
+];
+
+/* ---------- Estilo B · Pigmento ---------- */
+let N=0;
+function bot(g,size,interactive=true){
+ const id='b'+(N++),acc=ACC[g.id],warm=WARM[g.id],[ex,ey]=g.eye,E='#fff6e8';
+ const defs=`<radialGradient id="${id}g" cx=".3" cy=".15" r="1"><stop offset="0" stop-color="${warm}"/><stop offset=".55" stop-color="${acc}"/><stop offset="1" stop-color="#2a1a10"/></radialGradient>
+  <filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="${N}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .8 0"/></filter>
+  <clipPath id="${id}c">${g.body('')}</clipPath>
+  ${g.cut?`<mask id="${id}m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/>${g.cut}</mask>`:''}`;
+ const M=g.cut?` mask="url(#${id}m)"`:'';
+ const grain=size>=24?`<g clip-path="url(#${id}c)"><rect width="120" height="120" filter="url(#${id}n)" opacity=".45"/></g>`:'';
+ return `<svg class="bot ${g.id}" ${interactive?'data-i':''} viewBox="0 0 120 120" width="${size}" height="${size}" fill="none"><defs>${defs}</defs>
+ <g class="lean"><g class="all">
+  ${g.cut?'':`<g transform="translate(3 6)" opacity=".16">${g.body('fill="#3a2a1c"')}</g>`}
+  <g${M}>${g.body(`fill="url(#${id}g)"`)}${grain}</g>${g.parts()}
+  <g class="eyes"><g class="pupils"><rect x="${ex-14.5}" y="${ey-7.5}" width="8" height="15" rx="4" fill="${E}"/><rect x="${ex+6.5}" y="${ey-7.5}" width="8" height="15" rx="4" fill="${E}"/></g>
+  <g class="happy"><path d="M${ex-15} ${ey+3} Q${ex-10.5} ${ey-6} ${ex-6} ${ey+3} M${ex+6} ${ey+3} Q${ex+10.5} ${ey-6} ${ex+15} ${ey+3}" stroke="${E}" stroke-width="4" stroke-linecap="round"/></g></g>
+ </g></g></svg>`;
+}
+const smalls=set=>`<div class="small"><span>${set.map(g=>bot(g,32,false)).join('')}</span><span>${set.map(g=>bot(g,22,false)).join('')}</span><span>${set.map(g=>bot(g,14,false)).join('')}</span><span class="gray">${set.map(g=>bot(g,22,false)).join('')}</span><span style="font-size:11px;opacity:.6">32 · 22 · 14 · cinza</span></div>`;
+const team=c=>[...AGENTS,c];
+function render(){document.getElementById('rows').innerHTML=
+ `<section class="row"><div><h2>Coordenação · 3 opções</h2><p>Saiu o formato de três círculos. Cada opção usa um objeto que significa coordenar.</p></div><div>
+   <div class="bots three">${COORD.map(c=>`<figure>${bot(c,132)}<figcaption>${c.key[0].toUpperCase()+c.key.slice(1)}<small>${c.sub}</small></figcaption></figure>`).join('')}</div></div></section>`+
+ COORD.map(c=>`<section class="row"><div><h2>Time com ${c.key}</h2><p>Os 4 juntos, para ver se a família fica coesa.</p></div><div>
+   <div class="bots">${team(c).map(g=>`<figure>${bot(g,120)}<figcaption>${g.nome}</figcaption></figure>`).join('')}</div>${smalls(team(c))}
+   <div class="chatline">${bot(c,26)}<span class="bub"><b style="color:#B98A00">Coordenação</b> · Design recebeu a tarefa, prazo hoje 18h.</span></div></div></section>`).join('');
+
+/* ---------- Interação ---------- */
+bind();}
+let bots=[];
+addEventListener('mousemove',e=>bots.forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
+ b.querySelector('.eyes').style.transform=`translate(${dx/d*k*3.5}px,${dy/d*k*3.5}px)`;
+ b.querySelector('.lean').style.transform=`rotate(${dx/d*k*4}deg)`;}));
+function bind(){bots=[...document.querySelectorAll('.bot[data-i]')];
+bots.forEach(b=>{
+ b.addEventListener('mouseenter',()=>{b.classList.remove('is-hover');void b.getBBox();b.classList.add('is-hover');});
+ b.addEventListener('animationend',e=>{if(e.target.classList.contains('all'))b.classList.remove('is-hover','st-done');});
+ b.addEventListener('click',()=>{b.classList.remove('is-hover');b.classList.add('st-done','is-happy');setTimeout(()=>b.classList.remove('is-happy'),900);});
+ const blink=()=>{const p=b.querySelector('.pupils');p.classList.add('blink');setTimeout(()=>p.classList.remove('blink'),140);setTimeout(blink,3000+Math.random()*4000);};
+ setTimeout(blink,800+Math.random()*4000);
+});}
+/* ---------- Cores editáveis ---------- */
+const NOMES={web:'Web',design:'Design',motion:'Motion',coordenacao:'Coordenação'};
+const cores=document.getElementById('cores');
+function drawControls(){cores.innerHTML='<b>Cores:</b>'+Object.keys(ACC).map(k=>`<label class="cor">${NOMES[k]}<input type="color" data-k="${k}" data-t="acc" value="${ACC[k]}" title="cor"><input type="color" data-k="${k}" data-t="warm" value="${WARM[k]}" title="luz"></label>`).join('')+
+ `<button id="reset">Voltar cores</button><button id="copy">Copiar hex</button>`;}
+drawControls();
+cores.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){(t.dataset.t==='acc'?ACC:WARM)[t.dataset.k]=t.value;render();}else if(t.id==='ck'){OPT.checks=t.checked;render();}});
+cores.addEventListener('click',e=>{if(e.target.id==='reset'){Object.assign(ACC,DEF.acc);Object.assign(WARM,DEF.warm);drawControls();render();}
+ if(e.target.id==='copy'){const txt=Object.keys(ACC).map(k=>`${NOMES[k]}: cor ${ACC[k]} · luz ${WARM[k]}`).join('\n');navigator.clipboard?.writeText(txt);e.target.textContent='Copiado';setTimeout(()=>e.target.textContent='Copiar hex',1200);}});
+render();
+const ST=['st-working','st-waiting','st-review','st-done','st-failed'];
+document.querySelectorAll('[data-st]').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('[data-st]').forEach(x=>x.classList.remove('on'));btn.classList.add('on');
+ bots.forEach(b=>{b.classList.remove(...ST,'is-happy');void b.getBBox();if(btn.dataset.st){b.classList.add(btn.dataset.st);if(btn.dataset.st==='st-done')b.classList.add('is-happy');}});
+});
+</script></body></html>

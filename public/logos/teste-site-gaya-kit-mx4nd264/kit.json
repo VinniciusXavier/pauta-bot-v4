@@ -1,0 +1,66 @@
+{
+ "segmento": "Day spa e bem-estar (terapias corporais, massagens, cuidados faciais e dos pés, Head Spa, vales-presente e pacotes temáticos), unidade em Mogi (SP)",
+ "publico": "Adultos que buscam relaxamento e bem-estar: noivas, mães e filhas, casais e quem quer presentear (inferido pelo site, não declarado explicitamente)",
+ "tom": "Acolhedor, sereno, sensorial; fala de cuidado genuíno, atenção aos detalhes e momento de pausa",
+ "paleta": [
+  {
+   "hex": "#48492E",
+   "nome": "Primária: verde-oliva escuro (fundos, texto da marca, 'SPA' no logo claro)"
+  },
+  {
+   "hex": "#A9916D",
+   "nome": "Secundária: dourado/areia (destaques, 'gaya' e ícone no logo; no arquivo do logo aparece como #A88E6D)"
+  },
+  {
+   "hex": "#D3C9BA",
+   "nome": "Accent: bege (fundos suaves, 'SPA' no logo escuro; no logo aparece como #D1C7BA)"
+  },
+  {
+   "hex": "#934A2D",
+   "nome": "Terracota (cor de texto/detalhes quentes)"
+  },
+  {
+   "hex": "#464D3B",
+   "nome": "Verde-musgo de apoio"
+  },
+  {
+   "hex": "#2A2E23",
+   "nome": "Verde quase preto de apoio (fundos escuros, texto)"
+  }
+ ],
+ "fonteTitulo": "Montserrat (primária no CSS do site; Google Fonts). Roboto Slab é a secundária, também Google Fonts",
+ "fonteCorpo": "Roboto (texto/accent; Google Fonts)",
+ "regras": [
+  "Usar logo-fundo-escuro.png (gaya em dourado, SPA em bege) sobre fundos escuros como o verde-oliva #48492E ou #2A2E23",
+  "Usar logo-fundo-claro.png (gaya em dourado, SPA em verde-oliva) sobre fundos claros como bege ou branco",
+  "Não aplicar a versão escura sobre fundo claro nem a clara sobre fundo escuro: o bege some no claro e o verde-oliva some no escuro",
+  "Não alterar as cores, a proporção, o espaçamento entre ícone e palavras, nem esticar, girar ou aplicar sombra e contorno",
+  "Não colocar o logo sobre fotos movimentadas ou de baixo contraste",
+  "Área de respiro sugerida (a confirmar com a agência): pelo menos a altura da letra 'S' de SPA ao redor do logo",
+  "Tamanho mínimo sugerido (a confirmar): cerca de 120 px de largura no digital para o logo horizontal",
+  "Ícone isolado (palmeira com estrela) pode servir como favicon e avatar; no fundo escuro, trocar o verde-oliva #484A2F do ícone por bege",
+  "Manter a paleta terrosa (oliva, dourado, bege, terracota) e fotos de ambiente acolhedor e natural"
+ ],
+ "logos": {
+  "fundoEscuro": "/logos/teste-site-gaya-kit-mx4nd264/logo-fundo-escuro.png?v=mx4nd264",
+  "fundoClaro": "/logos/teste-site-gaya-kit-mx4nd264/logo-fundo-claro.png?v=mx4nd264"
+ },
+ "origemLogo": "Ambas as versões saíram de logo-1.svg (wordmark horizontal com ícone), renderizado com pymupdf e recortado no limite do desenho (1600 px de largura). A versão escura mantém as cores originais (#A88E6D e #D1C7BA). A versão clara é derivada: o bege #D1C7BA foi trocado por #48492E, porque o bege não aparece sobre fundo claro. logo-2.svg (ícone) e logo-3.png (foto de mesa de jantar, imagem de compartilhamento e não logo) não foram usados nos PNGs.",
+ "lidos": [
+  "site.md",
+  "logo-1.svg",
+  "logo-2.svg",
+  "logo-3.png"
+ ],
+ "resumo": "Identidade sofisticada e acolhedora de day spa: wordmark serifado fino 'gaya SPA' com ícone de palmeira e estrela, em verde-oliva, dourado e bege terrosos.",
+ "pendencias": [
+  "Não há manual de marca: área de respiro, tamanho mínimo e proibições do logo são sugestões a validar",
+  "Versão clara do logo é derivada (bege trocado por oliva) e não oficial",
+  "Hierarquia e pesos das fontes não estão definidos; Alegreya e Brevia aparecem no CSS, mas o papel delas não está claro (Brevia pode precisar de arquivo de licença)",
+  "Público não declarado pelo cliente, só inferido",
+  "Não há preços, endereço completo nem regras de fotografia no material",
+  "logo-3.png é foto de ambiente e pode servir de referência visual, não de logo",
+  "O ícone (logo-2.svg) tem o verde #484A2F, quase igual ao #48492E do site; confirmar o valor oficial"
+ ],
+ "pasta": "C:\\Users\\vinni\\.bot-design\\entrada\\site-teste-site-gaya-mx4nc29b"
+}

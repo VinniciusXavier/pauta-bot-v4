@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "pauta-bot", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5178 },
+    { "name": "pauta-bot-teste", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5179", "--host", "127.0.0.1", "--strictPort"], "port": 5179 },
+    {
+      "name": "pauta-bot-limpo-novo",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--mode", "limpo", "--port", "5391", "--host", "127.0.0.1", "--strictPort"],
+      "port": 5391,
+      "env": {
+        "PAUTA_BOT_EDICAO": "limpo",
+        "PAUTA_BOT_HOME": "C:\\Users\\vinni\\AppData\\Local\\Temp\\claude\\cde83cd166247a11\\9f2059cb-fd42-4db9-a750-a8abde5e0f4b\\scratchpad\\home-limpo\\pauta-bot",
+        "PAUTA_BOT_CEREBRO": "C:\\Users\\vinni\\AppData\\Local\\Temp\\claude\\cde83cd166247a11\\9f2059cb-fd42-4db9-a750-a8abde5e0f4b\\scratchpad\\home-limpo\\cerebro",
+        "PAUTA_BOT_LEGADO": "C:\\Users\\vinni\\AppData\\Local\\Temp\\claude\\cde83cd166247a11\\9f2059cb-fd42-4db9-a750-a8abde5e0f4b\\scratchpad\\home-limpo\\bot-design"
+      }
+    }
+  ]
+}

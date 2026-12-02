@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Exemplo mínimo e NEUTRO do motor 2.5D: 2 cenas, camadas em profundidade, texto atrás do assunto, câmera com destino
+     e troca de cena por zoom-through. Cores e fontes abaixo são só de teste: troque pelos tokens do projeto. -->
+<style>
+:root { --bg:#14161b; --ink:#f2f3f5; --muted:#9aa1ad; --accent:#5b8cff; --surface:#232733; --font: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: var(--font); color: var(--ink); }
+.scene { position: absolute; inset: 0; transform-origin: 540px 960px; }
+.L { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, filter, opacity; }
+.L > img.fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+.L > img.fit { width: 100%; height: 100%; object-fit: contain; display: block; }
+.txt { text-align: center; white-space: nowrap; }
+.w { display: inline-block; }
+.big { font-weight: 800; letter-spacing: -.04em; line-height: .9; }
+.card { border-radius: 28px; background: var(--surface); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 48%, transparent 55%, rgba(0,0,0,.55) 100%); z-index: 8000; pointer-events: none; }
+.grain { position: absolute; inset: 0; width: 1080px; height: 1920px; mix-blend-mode: overlay; opacity: .12; display: none; z-index: 8500; image-rendering: pixelated; pointer-events: none; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 8600; mix-blend-mode: screen; pointer-events: none; }
+</style></head>
+<body><div id="stage"></div>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script type="module">
+import { mount, Scene, Lay, CAM, start, w, words, lerp, eio, eio5, eo, ei, seg, sp, clamp } from '../scripts/engine25d.js';
+mount(document.getElementById('stage'), document.getElementById('defs'));
+
+// ---------- CENA 1 · 0–4.4 · "texto atrás do assunto" + dolly-in com destino ----------
+const S1 = Scene(0, 4.4, null);
+const sky = Lay(S1, { html: '<div style="width:100%;height:100%;background:linear-gradient(180deg,#1d2433,#0e1015 70%)"></div>', sw: 1500, sh: 2700, sy: -100, d: 4.2 });
+const fog = Lay(S1, { html: '<div style="width:100%;height:100%;background:radial-gradient(ellipse at 50% 60%,rgba(91,140,255,.25),transparent 62%)"></div>', sw: 1800, sh: 1200, sy: 350, d: 3.0 });
+const title = Lay(S1, { html: `<div class="txt big" style="font-size:190px">${w('PASSO', 0.3)}<br>${w('A PASSO', 0.7)}</div>`, sw: 1000, sh: 560, sy: -300, d: 1.6 });   // atrás do assunto
+const cardA = Lay(S1, { html: '<div class="card" style="width:100%;height:100%"></div>', sw: 420, sh: 560, sx: -330, sy: 470, d: 2.1 });
+const cardB = Lay(S1, { html: '<div class="card" style="width:100%;height:100%"></div>', sw: 360, sh: 480, sx: 360, sy: 520, d: 2.6 });
+const subject = Lay(S1, { html: '<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb0ff,#3b5bd6 60%,#1a2a6b)"></div>', sw: 620, sh: 620, sy: 330, d: 1.0 });   // assunto na frente do título
+const lead = Lay(S1, { html: `<div class="txt" style="font-size:54px;color:var(--muted)">${w('um', 1.4)} ${w('tutorial', 1.65)} ${w('sem', 1.9)} ${w('pressa', 2.15)}</div>`, sw: 900, sh: 80, sy: 760, d: 0.9 });
+S1.draw = (t) => {
+  const p = eio(t / 4.4);
+  const cam = CAM({ x: lerp(-50, 40, p), y: lerp(-20, 15, p), z: lerp(0, 0.2, p), f: 1.0, ap: 6 });
+  title.a = {}; words(title, t); words(lead, t, { y: 30 });
+  cardA.a = { r: -4 + t * 1.2, dy: -t * 14 }; cardB.a = { r: 5 - t, dy: -t * 9 };
+  subject.a = { dy: Math.sin(t * 1.4) * 8 };                       // micro-movimento no repouso
+  // saída: zoom-through. A câmera avança e o primeiro plano passa rente, cobrindo a emenda
+  const q = eio5(seg(t, 3.6, 4.4)); cam.z += q * 0.75; cam.zoom *= 1 + q * 0.12;
+  return cam;
+};
+
+// ---------- CENA 2 · 4.2–8.4 · 3 etapas ao longo de um trilho vertical ----------
+const S2 = Scene(4.2, 8.4, null);
+Lay(S2, { html: '<div style="width:100%;height:100%;background:linear-gradient(180deg,#0e1015,#1b2030)"></div>', sw: 1500, sh: 3600, sy: 300, d: 4.0 });
+const steps = [0, 1, 2].map((i) => Lay(S2, { html: `<div class="card" style="width:100%;height:100%;display:flex;align-items:center;gap:36px;padding:0 48px"><div style="width:96px;height:96px;border-radius:24px;background:var(--accent);flex:none"></div><div style="font-size:50px;font-weight:700;letter-spacing:-.02em">${w('Etapa ' + (i + 1), 4.5 + i * 1.0)}</div></div>`, sw: 880, sh: 220, sx: (i - 1) * 40, sy: -240 + i * 520, d: 1.2 + i * 0.35 }));
+const head = Lay(S2, { html: `<div class="txt big" style="font-size:112px">${w('COMO', 4.25)} ${w('FUNCIONA', 4.5)}</div>`, sw: 1000, sh: 150, sy: -700, d: 1.0 });
+S2.draw = (t) => {
+  const u = t - 4.2, p = eio(u / 4.2);
+  const cam = CAM({ x: lerp(30, -30, p), y: lerp(-300, 760, p), z: lerp(-0.1, 0.1, p), f: lerp(1.2, 1.9, p), ap: 5 });   // pedestal descendo: foco acompanha as etapas
+  steps.forEach((L, i) => { const k = sp(t, 4.5 + i * 1.0, 0.6, 0.8); L.a = { op: clamp(k * 1.4), dx: (1 - k) * 160, s: lerp(0.9, 1, k) }; words(L, t, { y: 0, blur: 8 }); });
+  words(head, t); head.a = { dy: cam.y / 1.0 * 0 };                // título fixo no começo do trilho
+  return cam;
+};
+
+start({ duration: 8.4, flashes: [4.3] });
+</script></body></html>

@@ -1,0 +1,813 @@
+<!--@@ base -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Escala: 1 unidade do Figma (1920) = var(--u). Até 1920px tudo escala junto; acima disso trava no tamanho do Figma. */
+.nl-lp{
+  --nl-laranja:#ea5b18;--nl-laranja-cta:#f15b0a;--nl-laranja-hover:#d44d0f;
+  --nl-marrom:#411a0c;--nl-marrom-texto:#4d200f;--nl-escuro:#140c09;--nl-tinta:#1f1410;--nl-texto:#00333e;
+  --nl-cinza:#6b625e;--nl-cinza-claro:#a39a94;--nl-linha:#e9e1da;
+  --nl-creme:#fff6ed;--nl-pessego:#f6c9a8;--nl-tag:#ffead5;
+  --nl-fonte:'Lato',sans-serif;--nl-fonte-titulo:'Foundry Sterling','Lato',sans-serif;
+  --u:calc(min(100cqw,1920px)/1920);
+  --um:calc(100cqw/390);
+  --nl-pad:max(20px,calc(100*var(--u)));
+  --nl-ease-out:cubic-bezier(.22,1,.36,1);--nl-ease-over:cubic-bezier(.34,1.32,.64,1);
+  container-type:inline-size;width:100%;font-family:var(--nl-fonte);color:var(--nl-texto);line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;
+}
+/* Tudo responde ao tamanho do elemento HTML do Greatpages (não à tela) */
+html,body{overflow-x:clip}
+/* O Greatpages deixa height fixa inline no #site e na .gp-page: a página vira uma caixa de rolagem curta e sobra faixa branca embaixo */
+#site,.gp-page{height:auto!important;min-height:0!important}
+.nl-lp .nl-bleed{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.nl-lp *,.nl-lp *::before,.nl-lp *::after{box-sizing:border-box}
+.nl-lp h1,.nl-lp h2,.nl-lp h3,.nl-lp p,.nl-lp ul,.nl-lp figure{margin:0;padding:0}
+.nl-lp ul{list-style:none}
+.nl-lp img{max-width:100%;display:block;border:0}
+.nl-lp img[src^="COLE"]{visibility:hidden}
+.nl-lp a,.nl-lp a:link,.nl-lp a:visited{text-decoration:none!important}
+.nl-lp button{font:inherit;margin:0;cursor:pointer}
+.nl-lp svg{display:block;flex:none}
+.nl-lp [role="img"]>svg{width:100%;height:auto}
+/* mesma largura em todas as seções: conteúdo de 1720 (Figma) centralizado, com margem de 100 */
+.nl-lp .nl-wrap{width:100%;max-width:calc(1920*var(--u));margin-left:auto;margin-right:auto;padding-left:var(--nl-pad);padding-right:var(--nl-pad)}
+.nl-lp .nl-h2{font-family:var(--nl-fonte-titulo);font-weight:400;font-size:{{f:60:26}};line-height:1.1;letter-spacing:-.015em;color:var(--nl-texto)}
+.nl-lp .nl-h2 strong{font-weight:700;color:var(--nl-laranja)}
+.nl-lp .nl-btn,.nl-lp .nl-btn:link,.nl-lp .nl-btn:visited,.nl-lp .nl-btn:hover,.nl-lp .nl-btn:focus,.nl-lp .nl-btn:active{color:#fff!important}
+.nl-lp .nl-btn{display:inline-flex;align-items:center;gap:{{u:20}};height:{{u:58}};padding:0 {{u:12}} 0 {{u:22}};border:0;border-radius:{{u:6}};background:var(--nl-laranja-cta);
+  font-weight:700;font-size:{{f:14:11}};letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:background .25s var(--nl-ease-out),translate .3s var(--nl-ease-out)}
+.nl-lp .nl-btn:hover{background:var(--nl-laranja-hover);translate:0 -2px}
+.nl-lp .nl-btn__ico{width:{{u:34}};height:{{u:34}};border-radius:50%;background:#fff;color:var(--nl-laranja-cta);display:grid;place-items:center;flex:none;transition:translate .3s var(--nl-ease-over)}
+.nl-lp .nl-btn__ico svg{width:{{u:18}};height:auto}
+.nl-lp .nl-btn:hover .nl-btn__ico{translate:4px 0}
+.nl-lp .nl-btn--off,.nl-lp .nl-btn--off:hover{cursor:default;translate:none;background:var(--nl-laranja-cta)}
+.nl-lp .nl-pill,.nl-lp .nl-pill:link,.nl-lp .nl-pill:visited,.nl-lp .nl-pill:hover,.nl-lp .nl-pill:focus,.nl-lp .nl-pill:active{color:#fff!important}
+.nl-lp .nl-pill{display:inline-flex;align-items:center;gap:{{u:12}};padding:{{u:20}} {{u:28}} {{u:20}} {{u:32}};border:0;border-radius:100px;background:var(--nl-laranja);
+  font-weight:700;font-size:{{f:14:11}};letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:background .25s var(--nl-ease-out)}
+.nl-lp .nl-pill:hover{background:var(--nl-laranja-hover)}
+.nl-lp .nl-pill svg{width:{{u:20}};height:auto;transition:translate .3s var(--nl-ease-over)}
+.nl-lp .nl-pill:hover svg{translate:4px 0}
+.nl-lp :focus-visible{outline:2px solid var(--nl-pessego);outline-offset:3px}
+@media (max-width:767px){
+  .nl-lp .nl-h2{font-size:30px}
+  .nl-lp .nl-btn{gap:14px;height:auto;min-height:54px;padding:10px 10px 10px 18px;border-radius:6px;font-size:13px;white-space:normal;text-align:left;line-height:1.25}
+  .nl-lp .nl-btn__ico{width:34px;height:34px}
+  .nl-lp .nl-btn__ico svg{width:18px}
+  .nl-lp .nl-pill{gap:12px;padding:18px 26px;font-size:13px;justify-content:center}
+  .nl-lp .nl-pill svg{width:18px}
+}
+@media (prefers-reduced-motion:reduce){.nl-lp *,.nl-lp *::before,.nl-lp *::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+<script>
+/* Escala medida pelo JS: lê a largura real de cada elemento e passa a escala para o CSS.
+   Assim funciona igual no editor, no preview (que mostra a página com zoom) e na página publicada. */
+if (!window.nlMede) {
+  window.nlMede = function(r){
+    var w = r.clientWidth; if (!w) return;
+    var form = r.getAttribute('data-nl') === 'form';
+    r.style.setProperty('--u', (form ? w / 1720 : Math.min(w, 1920) / 1920) + 'px');
+    r.style.setProperty('--um', (w / (form ? 350 : 390)) + 'px');
+    r.classList.toggle('nl-m', w < 768); r.classList.add('nl-ok');
+  };
+  window.nlMedeTudo = function(){ document.querySelectorAll('.nl-lp').forEach(window.nlMede); };
+  if ('ResizeObserver' in window) window.nlRO = new ResizeObserver(function(es){ es.forEach(function(e){ window.nlMede(e.target); }); });
+  /* Bloco do tamanho da tela: cada .nl-lp sai da caixa do Greatpages e ocupa a largura toda da tela;
+     depois a seção do Greatpages ganha a altura do bloco, para nada ficar por cima do bloco seguinte.
+     Não roda no editor do Greatpages (lá tudo fica na caixa). O card do formulário (data-fixo) não estica. */
+  window.nlEditor = /mktlab|\/edit|editor|builder/i.test(location.href) && !/\/preview/i.test(location.pathname);
+  /* O Greatpages aplica zoom no body: as medidas da tela (getBoundingClientRect) vêm com zoom e o CSS que a gente escreve não.
+     z = zoom efetivo do bloco; toda medida lida na tela é dividida por z antes de virar estilo. */
+  window.nlZoom = function(r){ var w = r.offsetWidth; return w ? (r.getBoundingClientRect().width / w) || 1 : 1; };
+  /* para de subir na seção do Greatpages: nunca mexe na altura da página inteira (#site / .gp-page / body) */
+  window.nlTopo = function(p){ return !p || p === document.body || p === document.documentElement || p.id === 'site' || (p.classList && p.classList.contains('gp-page')); };
+  window.nlEstica = function(){
+    if (window.nlEditor) return;
+    var tela = document.documentElement.clientWidth;
+    var blocos = [].filter.call(document.querySelectorAll('.nl-lp'), function(r){ return !r.hasAttribute('data-fixo'); });
+    blocos.forEach(function(r){
+      /* libera o corte lateral até o body (o #site e a .gp-page também podem cortar o bloco esticado) */
+      for (var p = r.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+        var o = getComputedStyle(p).overflowX;
+        if (o === 'hidden' || o === 'auto' || o === 'scroll') p.style.overflow = 'visible';
+      }
+      var z = window.nlZoom(r);
+      r.style.marginLeft = '0px'; r.style.width = (tela / z) + 'px';
+      r.style.marginLeft = (-r.getBoundingClientRect().left / z) + 'px';
+      window.nlMede(r);
+    });
+    blocos.forEach(function(r){
+      var z = window.nlZoom(r);
+      for (var p = r.parentElement; !window.nlTopo(p); p = p.parentElement) {
+        var alt = Math.floor((r.getBoundingClientRect().bottom - p.getBoundingClientRect().top) / z);
+        p.style.height = alt + 'px'; p.style.minHeight = '0px'; p.style.maxHeight = 'none';
+        var pai = p.parentElement;
+        if (window.nlTopo(pai) || pai.querySelectorAll('.nl-lp').length > p.querySelectorAll('.nl-lp').length) break;
+      }
+    });
+  };
+  window.nlObserva = function(){ document.querySelectorAll('.nl-lp').forEach(function(r){ window.nlMede(r); if (window.nlRO && !r.dataset.ro) { r.dataset.ro = 1; window.nlRO.observe(r); } }); window.nlEstica(); };
+  document.addEventListener('DOMContentLoaded', window.nlObserva); addEventListener('load', window.nlObserva); addEventListener('resize', function(){ window.nlMedeTudo(); window.nlEstica(); });
+  [300, 1000, 2500].forEach(function(ms){ setTimeout(window.nlObserva, ms); });
+}
+window.nlObserva();
+if (!window.nlIr) {
+  /* DESTINO DOS BOTÕES: elemento do formulário no Greatpages (desktop e mobile) */
+  window.nlForm = { desktop: 'e_3663498_5_179336174537651843', mobile: 'e_3663498_6_179336352471400936' };
+  window.nlIr = function(id){
+    if (id === 'form') {
+      var d = document.getElementById(nlForm.desktop), m = document.getElementById(nlForm.mobile);
+      var vis = function(x){ return x && x.getClientRects().length && getComputedStyle(x).display !== 'none'; };
+      var celular = document.documentElement.clientWidth < 768;
+      id = celular ? (vis(m) ? nlForm.mobile : nlForm.desktop) : (vis(d) ? nlForm.desktop : nlForm.mobile);
+    }
+    var el = document.getElementById(id); if (!el) return false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true;
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.nl-lp [data-ir]'); if (!a) return;
+    if (window.nlIr(a.getAttribute('data-ir'))) e.preventDefault();
+  });
+}
+</script>
+
+<!--@@ 01-hero -->
+<style>
+/* Desktop: quadro travado em 1920x820 (a foto enquadra sempre igual); tudo posicionado como no Figma */
+.nl-lp .nl-hero{position:relative;height:calc(820*var(--u));color:#fff;overflow:hidden}
+.nl-lp .nl-hero__fundo{background:#1a100b}
+.nl-lp .nl-hero__slide{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--nl-ease-out)}
+.nl-lp .nl-hero__slide.is-on{opacity:1}
+.nl-lp .nl-hero__foto-m{display:none}
+/* foto principal: sempre do tamanho da caixa (enquadramento do Figma); dos lados, a mesma foto desfocada */
+.nl-lp .nl-hero__foto{position:absolute;top:0;left:50%;width:calc(1920*var(--u));height:100%;translate:-50% 0;object-fit:cover}
+.nl-lp .nl-hero__blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(36px) brightness(.42) saturate(1.1);display:none}
+.nl-lp.nl-largo .nl-hero__blur{display:block}
+.nl-lp.nl-largo .nl-hero__foto{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.nl-lp .nl-hero__veu{position:absolute;top:0;bottom:0;left:50%;width:calc(1920*var(--u));translate:-50% 0;opacity:.52;background:radial-gradient(ellipse 50% 52% at 50% 50%,rgba(102,102,102,0) 0%,rgba(51,51,51,.5) 42%,rgba(26,26,26,.75) 63%,rgba(6,6,6,.94) 78%,#000 84%)}
+.nl-lp .nl-hero__stage{position:relative;z-index:2;width:calc(1920*var(--u));height:100%;margin:0 auto}
+.nl-lp .nl-hero__logo{position:absolute;left:calc(93*var(--u));top:calc(56*var(--u));width:calc(185*var(--u));color:#fff}
+.nl-lp .nl-hero__row{display:contents}
+.nl-lp .nl-hero__txt{position:absolute;left:calc(93*var(--u));top:calc(366*var(--u));width:calc(627*var(--u));display:flex;flex-direction:column;gap:calc(32*var(--u));align-items:flex-start}
+.nl-lp .nl-hero h1{font-family:var(--nl-fonte-titulo);font-weight:400;font-size:calc(72*var(--u));line-height:1.1;letter-spacing:-.04em;color:#fff;text-shadow:0 0 calc(36*var(--u)) rgba(0,0,0,.87)}
+.nl-lp .nl-hero h1 strong{font-weight:700;color:var(--nl-creme)}
+.nl-lp .nl-hero .nl-btn{height:calc(58*var(--u));gap:calc(20*var(--u));padding:0 calc(12*var(--u)) 0 calc(22*var(--u));font-size:calc(14*var(--u));border-radius:calc(6*var(--u))}
+.nl-lp .nl-hero .nl-btn__ico{width:calc(34*var(--u));height:calc(34*var(--u))}
+.nl-lp .nl-hero .nl-btn__ico svg{width:calc(18*var(--u))}
+.nl-lp .nl-hero__card{position:absolute;left:calc(1468*var(--u));top:calc(366*var(--u));width:calc(376*var(--u));background:#fff;border-radius:calc(18*var(--u));padding:calc(30*var(--u)) calc(21*var(--u));display:flex;flex-direction:column;gap:calc(37*var(--u))}
+.nl-lp .nl-hero__acento{width:calc(32*var(--u));height:max(1px,calc(2*var(--u)));background:var(--nl-laranja-cta);margin-bottom:calc(20*var(--u))}
+.nl-lp .nl-hero__card p{font-size:calc(20*var(--u));line-height:1.2;letter-spacing:-.01em;color:var(--nl-marrom-texto)}
+.nl-lp .nl-hero__thumbs{display:flex;gap:calc(12*var(--u))}
+.nl-lp .nl-hero__thumb{width:calc(66*var(--u));height:calc(66*var(--u));padding:0;border-radius:calc(8*var(--u));overflow:hidden;background:transparent;border:1px solid rgba(255,255,255,.7);opacity:.55;transition:opacity .3s var(--nl-ease-out),border-color .3s,box-shadow .3s}
+.nl-lp .nl-hero__thumb:hover{opacity:.85;background:transparent}
+.nl-lp .nl-hero__thumb.is-on{opacity:1;border-color:var(--nl-laranja);box-shadow:inset 0 0 0 1.5px var(--nl-laranja)}
+.nl-lp .nl-hero__thumb img{width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){
+  /* mobile (Figma 390): foto no topo sem texto por cima, painel escuro embaixo */
+  .nl-lp .nl-hero{height:auto;min-height:1003px}
+  .nl-lp .nl-hero__fundo{background:var(--nl-escuro)}
+  /* fotos próprias do mobile (390x1003): cobrem o hero inteiro, alinhadas pelo topo */
+  .nl-lp .nl-hero__slide{bottom:0;height:auto}
+  .nl-lp .nl-hero__foto,.nl-lp .nl-hero__blur{display:none}
+  .nl-lp .nl-hero__foto-m{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+  /* degradê no topo para a logo aparecer */
+  .nl-lp .nl-hero__veu{bottom:0;width:100%;height:auto;opacity:1;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.25) 9%,rgba(0,0,0,0) 18%)}
+  .nl-lp .nl-hero__stage{width:auto;height:auto;padding:0 20px 40px}
+  .nl-lp .nl-hero__logo{top:24px;left:20px;width:140px}
+  .nl-lp .nl-hero__row{display:flex;flex-direction:column;gap:28px;padding-top:450px}
+  .nl-lp .nl-hero__txt,.nl-lp .nl-hero__card{position:static;width:auto}
+  .nl-lp .nl-hero__txt{gap:24px}
+  .nl-lp .nl-hero h1{font-size:40px;text-shadow:none}
+  .nl-lp .nl-hero .nl-btn{height:auto;min-height:54px;gap:14px;padding:10px 10px 10px 18px;font-size:13px;border-radius:6px}
+  .nl-lp .nl-hero .nl-btn__ico{width:34px;height:34px}
+  .nl-lp .nl-hero .nl-btn__ico svg{width:18px}
+  .nl-lp .nl-hero__card{padding:18px;gap:16px;border-radius:18px}
+  .nl-lp .nl-hero__acento{width:32px;height:2px;margin-bottom:12px}
+  .nl-lp .nl-hero__card p{font-size:16px;line-height:1.3}
+  .nl-lp .nl-hero__thumbs{gap:12px}
+  .nl-lp .nl-hero__thumb{width:52px;height:52px;border-radius:8px}
+}
+</style>
+<div class="nl-lp" data-nl="hero">
+  <section class="nl-hero" aria-label="Natlaser">
+    <div class="nl-bleed nl-hero__fundo">
+      <div class="nl-hero__slide is-on"><img class="nl-hero__blur" src="{{IMG:nl-hero-1.jpg}}" alt=""><img class="nl-hero__foto-m" src="https://i.imgur.com/AELBOBE.png" alt=""><img class="nl-hero__foto" src="{{IMG:nl-hero-1.jpg}}" alt="Peça em madeira com logo Sesc sobre mesa de escritório" fetchpriority="high"></div>
+      <div class="nl-hero__slide"><img class="nl-hero__blur" src="{{IMG:nl-hero-2.jpg}}" alt=""><img class="nl-hero__foto-m" src="https://i.imgur.com/3adOSuW.png" alt="" loading="lazy"><img class="nl-hero__foto" src="{{IMG:nl-hero-2.jpg}}" alt="Projeto Natlaser"></div>
+      <div class="nl-hero__slide"><img class="nl-hero__blur" src="{{IMG:nl-hero-3.jpg}}" alt=""><img class="nl-hero__foto-m" src="https://i.imgur.com/tFMgYvy.png" alt="" loading="lazy"><img class="nl-hero__foto" src="{{IMG:nl-hero-3.jpg}}" alt="Projeto Natlaser"></div>
+      <div class="nl-hero__slide"><img class="nl-hero__blur" src="{{IMG:nl-hero-4.jpg}}" alt=""><img class="nl-hero__foto-m" src="https://i.imgur.com/whtZF6D.png" alt="" loading="lazy"><img class="nl-hero__foto" src="{{IMG:nl-hero-4.jpg}}" alt="Projeto Natlaser"></div>
+      <div class="nl-hero__veu"></div>
+    </div>
+    <div class="nl-hero__stage">
+      <span class="nl-hero__logo" role="img" aria-label="Natlaser">{{SVG:nl-logo-natlaser-branco}}</span>
+      <div class="nl-hero__row">
+        <div class="nl-hero__txt">
+          <h1>Transforme ideias de marca em <strong>projetos marcantes!</strong></h1>
+          <a class="nl-btn" href="#e_3663498_5_179336174537651843" data-ir="form">Quero tirar meu projeto do papel <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+        </div>
+        <div class="nl-hero__card">
+          <div><div class="nl-hero__acento"></div>
+            <p>Da criação à produção, a Natlaser desenvolve projetos especiais, ambientação corporativa, comunicação visual e premiações institucionais sob medida com fabricação própria e 19 anos de experiência.</p></div>
+          <div class="nl-hero__thumbs" aria-label="Escolher capa">
+            <button class="nl-hero__thumb is-on" type="button" aria-label="Capa 1"><img src="{{IMG:nl-hero-1.jpg}}" alt=""></button>
+            <button class="nl-hero__thumb" type="button" aria-label="Capa 2"><img src="{{IMG:nl-hero-2.jpg}}" alt=""></button>
+            <button class="nl-hero__thumb" type="button" aria-label="Capa 3"><img src="{{IMG:nl-hero-3.jpg}}" alt=""></button>
+            <button class="nl-hero__thumb" type="button" aria-label="Capa 4"><img src="{{IMG:nl-hero-4.jpg}}" alt=""></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.nl-lp[data-nl="hero"]').forEach(function(root){
+  if (root.dataset.ok) return; root.dataset.ok = 1;
+  var slides = root.querySelectorAll('.nl-hero__slide'), thumbs = root.querySelectorAll('.nl-hero__thumb'), at = 0, t;
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function vai(i){ at = (i + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.classList.toggle('is-on', k === at); });
+    thumbs.forEach(function(b, k){ b.classList.toggle('is-on', k === at); }); }
+  function play(){ clearInterval(t); if (!calmo) t = setInterval(function(){ vai(at + 1); }, 5000); }
+  thumbs.forEach(function(b, k){ b.addEventListener('click', function(){ vai(k); play(); }); });
+  play();
+});
+</script>
+
+<!--@@ 02-frentes -->
+<style>
+.nl-lp .nl-frentes{padding:{{u:140}} 0 {{u:140}}}
+.nl-lp .nl-frentes__head{display:flex;flex-direction:column;gap:{{u:24}};margin-bottom:{{u:72}}}
+.nl-lp .nl-frentes__head .nl-h2{max-width:calc(1100*var(--u))}
+.nl-lp .nl-sub{font-family:var(--nl-fonte-titulo);font-size:{{f:24:15}};line-height:1.6;color:var(--nl-cinza);max-width:calc(852*var(--u))}
+.nl-lp .nl-sel{display:flex;gap:{{u:64}};align-items:stretch}
+.nl-lp .nl-sel__lista{width:calc(600*var(--u));flex:none;display:flex;flex-direction:column}
+.nl-lp .nl-sel__item{flex:1;display:flex;align-items:center;gap:{{u:24}};width:100%;min-height:0;padding:0 {{u:28}};border:0;border-bottom:1px solid var(--nl-linha);border-radius:0;
+  background:transparent;color:var(--nl-texto);text-align:left;transition:background .4s var(--nl-ease-out)}
+.nl-lp .nl-sel__item:hover{background:#fffaf5;color:var(--nl-texto)}
+.nl-lp .nl-sel__num{font-size:{{f:16:11}};color:var(--nl-cinza-claro);flex:none;min-width:{{u:20}};white-space:nowrap;font-variant-numeric:tabular-nums}
+.nl-lp .nl-sel__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:{{u:6}}}
+.nl-lp .nl-sel__nome{display:flex;align-items:center;gap:{{u:12}};flex-wrap:wrap;font-size:{{f:30:16}};letter-spacing:-.005em;line-height:1.2}
+.nl-lp .nl-sel__desc{font-size:{{f:15:12}};color:var(--nl-cinza);display:none}
+.nl-lp .nl-tag{background:var(--nl-tag);color:var(--nl-laranja);font-size:{{f:12:10}};padding:{{u:4}} {{u:10}};border-radius:100px;line-height:1.2;font-weight:400}
+.nl-lp .nl-sel__ico{flex:none;width:{{u:22}};height:{{u:22}};color:var(--nl-cinza-claro);position:relative}
+.nl-lp .nl-sel__ico svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s,rotate .4s var(--nl-ease-out),translate .4s var(--nl-ease-out)}
+.nl-lp .nl-sel__ico .i-seta{opacity:0;translate:-6px 0;color:var(--nl-laranja)}
+.nl-lp .nl-sel__item.is-on{background:var(--nl-creme);border-bottom-color:transparent}
+.nl-lp .nl-sel__item.is-on .nl-sel__num{color:var(--nl-laranja)}
+.nl-lp .nl-sel__item.is-on .nl-sel__nome{color:var(--nl-laranja);font-weight:700}
+.nl-lp .nl-sel__item.is-on .nl-sel__desc{display:block;animation:nlFade .5s var(--nl-ease-out)}
+.nl-lp .nl-sel__item.is-on .i-mais{opacity:0;rotate:90deg}
+.nl-lp .nl-sel__item.is-on .i-seta{opacity:1;translate:0 0}
+.nl-lp .nl-sel__palco{flex:1;min-width:0;position:relative;height:calc(680*var(--u));border-radius:{{u:24}};overflow:hidden;background:var(--nl-marrom)}
+.nl-lp .nl-sel__card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:{{u:22}};padding:{{u:48}} {{u:56}};
+  opacity:0;visibility:hidden;transition:opacity .6s var(--nl-ease-out),visibility 0s .6s}
+.nl-lp .nl-sel__card.is-on{opacity:1;visibility:visible;transition:opacity .6s var(--nl-ease-out),visibility 0s}
+.nl-lp .nl-sel__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.06;transition:scale 1.2s var(--nl-ease-out)}
+.nl-lp .nl-sel__card.is-on .nl-sel__foto{scale:1}
+.nl-lp .nl-sel__card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(65,26,12,0) 15%,rgba(56,22,10,.7) 62%,rgba(51,20,9,.96) 100%)}
+.nl-lp .nl-sel__card>*:not(.nl-sel__foto){position:relative;z-index:2}
+.nl-lp .nl-marca-area{display:flex;align-items:center;gap:{{u:18}};color:var(--nl-creme);height:{{u:40}}}
+.nl-lp .nl-marca-area .nl-wm{height:{{u:30}};width:auto}
+.nl-lp .nl-marca-area i{width:1.3px;height:{{u:27}};background:currentColor;opacity:.9}
+.nl-lp .nl-marca-area span{font-size:{{f:13:10}};line-height:1.05;white-space:pre-line}
+.nl-lp .nl-sel__titulo{font-size:{{f:52:24}};line-height:1.12;letter-spacing:-.01em;color:#fff;font-weight:400}
+.nl-lp .nl-sel__card .nl-marca-area,.nl-lp .nl-sel__card .nl-sel__titulo,.nl-lp .nl-sel__card .nl-btn{opacity:0;translate:0 16px;transition:opacity .5s var(--nl-ease-out),translate .6s var(--nl-ease-over),background .25s}
+.nl-lp .nl-sel__card.is-on .nl-marca-area,.nl-lp .nl-sel__card.is-on .nl-sel__titulo,.nl-lp .nl-sel__card.is-on .nl-btn{opacity:1;translate:0 0}
+.nl-lp .nl-sel__card.is-on .nl-sel__titulo{transition-delay:.08s}
+.nl-lp .nl-sel__card.is-on .nl-btn{transition-delay:.16s,.16s,0s}
+.nl-lp .nl-sel__card .nl-btn--off{padding-right:{{u:22}}}
+@keyframes nlFade{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+@media (max-width:767px){
+  .nl-lp .nl-frentes{padding:56px 0 28px}
+  .nl-lp .nl-frentes__head{gap:16px;margin-bottom:32px}
+  .nl-lp .nl-frentes .nl-h2{font-size:32px;max-width:none}
+  .nl-lp .nl-sub{font-size:16px;max-width:none}
+  .nl-lp .nl-sel{flex-direction:column;gap:24px}
+  .nl-lp .nl-sel__lista{width:100%}
+  .nl-lp .nl-sel__palco{flex:none;height:400px;border-radius:18px}
+  .nl-lp .nl-sel__item{flex:none;gap:14px;min-height:80px;padding:14px 18px;border-radius:0}
+  .nl-lp .nl-sel__num{font-size:14px;min-width:20px}
+  .nl-lp .nl-sel__txt{gap:6px}
+  .nl-lp .nl-sel__nome{font-size:20px;gap:10px}
+  .nl-lp .nl-sel__desc{font-size:14px}
+  .nl-lp .nl-tag{font-size:11px;padding:3px 9px}
+  .nl-lp .nl-sel__ico{width:22px;height:22px}
+  .nl-lp .nl-sel__card{gap:18px;padding:28px 22px}
+  .nl-lp .nl-marca-area{gap:12px;height:30px}
+  .nl-lp .nl-marca-area .nl-wm{height:22px}
+  .nl-lp .nl-marca-area i{height:20px}
+  .nl-lp .nl-marca-area span{font-size:11px}
+  .nl-lp .nl-sel__titulo{font-size:28px}
+  .nl-lp .nl-sel__card .nl-btn--off{padding-right:18px}
+}
+</style>
+<div class="nl-lp" data-nl="frentes">
+  <section class="nl-frentes" id="frentes">
+    <div class="nl-wrap">
+      <div class="nl-frentes__head">
+        <h2 class="nl-h2"><strong>Projetos sob medida</strong> para transformar objetivos de marca em experiências reais!</h2>
+        <p class="nl-sub">Da ambientação de um espaço a um kit corporativo, desenvolvemos cada solução de acordo com o objetivo, a identidade, o prazo e a viabilidade do seu projeto.</p>
+      </div>
+      <div class="nl-sel" data-auto="6000">
+        <div class="nl-sel__lista">
+          <button class="nl-sel__item is-on" type="button"><span class="nl-sel__num">01</span><span class="nl-sel__txt"><span class="nl-sel__nome">Projetos Especiais</span><span class="nl-sel__desc">Peças únicas para lançamentos e ativações.</span></span><span class="nl-sel__ico">{{ICO:mais}}{{ICO:seta-lista}}</span></button>
+          <button class="nl-sel__item" type="button"><span class="nl-sel__num">02</span><span class="nl-sel__txt"><span class="nl-sel__nome">Comunicação Visual</span><span class="nl-sel__desc">Sinalização e comunicação para seus espaços.</span></span><span class="nl-sel__ico">{{ICO:mais}}{{ICO:seta-lista}}</span></button>
+          <button class="nl-sel__item" type="button"><span class="nl-sel__num">03</span><span class="nl-sel__txt"><span class="nl-sel__nome">Premiações</span><span class="nl-sel__desc">Troféus e peças de reconhecimento sob medida.</span></span><span class="nl-sel__ico">{{ICO:mais}}{{ICO:seta-lista}}</span></button>
+          <button class="nl-sel__item" type="button"><span class="nl-sel__num">04</span><span class="nl-sel__txt"><span class="nl-sel__nome">Ambientação</span><span class="nl-sel__desc">Ambientes corporativos com a sua identidade.</span></span><span class="nl-sel__ico">{{ICO:mais}}{{ICO:seta-lista}}</span></button>
+          <button class="nl-sel__item" type="button"><span class="nl-sel__num">05</span><span class="nl-sel__txt"><span class="nl-sel__nome">Brindes Corporativos <span class="nl-tag">Em breve</span></span><span class="nl-sel__desc">Kits e brindes com acabamento Natlaser.</span></span><span class="nl-sel__ico">{{ICO:mais}}{{ICO:seta-lista}}</span></button>
+        </div>
+        <div class="nl-sel__palco">
+          <div class="nl-sel__card is-on">
+            <img class="nl-sel__foto" src="{{IMG:nl-frente-1.jpg}}" alt="Troféu em acrílico e madeira sobre mesa de reunião" loading="lazy" style="object-position:30% 50%">
+            <div class="nl-marca-area">{{SVG:wordmark}}<i></i><span>Projetos
+Especiais</span></div>
+            <p class="nl-sel__titulo">Ideias únicas que viram objeto</p>
+            <a class="nl-btn" href="#e_3663498_5_179336174537651843" data-ir="form">Quero um projeto especial <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+          </div>
+          <div class="nl-sel__card">
+            <img class="nl-sel__foto" src="{{IMG:nl-frente-2.jpg}}" alt="Comunicação visual Natlaser" loading="lazy" style="object-position:50% 87%">
+            <div class="nl-marca-area">{{SVG:wordmark}}<i></i><span>Comunicação
+Visual</span></div>
+            <p class="nl-sel__titulo">Sua marca clara em cada ambiente</p>
+            <a class="nl-btn" href="#e_3663498_5_179336174537651843" data-ir="form">Quero comunicação visual <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+          </div>
+          <div class="nl-sel__card">
+            <img class="nl-sel__foto" src="{{IMG:nl-frente-3.jpg}}" alt="Premiação Natlaser" loading="lazy">
+            <div class="nl-marca-area">{{SVG:wordmark}}<i></i><span>Premiações</span></div>
+            <p class="nl-sel__titulo">Reconhecimento que vira orgulho</p>
+            <a class="nl-btn" href="#e_3663498_5_179336174537651843" data-ir="form">Quero um projeto de premiação <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+          </div>
+          <div class="nl-sel__card">
+            <img class="nl-sel__foto" src="{{IMG:nl-frente-4.jpg}}" alt="Ambientação corporativa Natlaser" loading="lazy">
+            <div class="nl-marca-area">{{SVG:wordmark}}<i></i><span>Ambientação</span></div>
+            <p class="nl-sel__titulo">Espaços que contam a sua história</p>
+            <a class="nl-btn" href="#e_3663498_5_179336174537651843" data-ir="form">Quero um projeto de ambientação <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+          </div>
+          <div class="nl-sel__card">
+            <img class="nl-sel__foto" src="{{IMG:nl-frente-5.jpg}}" alt="Brindes corporativos Natlaser" loading="lazy">
+            <div class="nl-marca-area">{{SVG:wordmark}}<i></i><span>Brindes
+Corporativos</span></div>
+            <p class="nl-sel__titulo">Brindes com o padrão Natlaser</p>
+            <span class="nl-btn nl-btn--off">Em breve: loja própria</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.nl-lp[data-nl="frentes"]').forEach(function(root){
+  if (root.dataset.ok) return; root.dataset.ok = 1;
+  var sel = root.querySelector('.nl-sel'), itens = root.querySelectorAll('.nl-sel__item'), cards = root.querySelectorAll('.nl-sel__card'), at = 0, t, pausa = false;
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function vai(i){ at = (i + itens.length) % itens.length;
+    itens.forEach(function(b, k){ b.classList.toggle('is-on', k === at); b.setAttribute('aria-pressed', k === at); });
+    cards.forEach(function(c, k){ c.classList.toggle('is-on', k === at); }); }
+  function play(){ clearInterval(t); if (!calmo) t = setInterval(function(){ if (!pausa) vai(at + 1); }, +sel.dataset.auto || 6000); }
+  itens.forEach(function(b, k){ b.addEventListener('click', function(){ vai(k); play(); }); });
+  sel.addEventListener('mouseenter', function(){ pausa = true; });
+  sel.addEventListener('mouseleave', function(){ pausa = false; });
+  window.nlFrente = function(i){ vai(i); play(); };
+  play();
+});
+</script>
+
+<!--@@ 03-marcas -->
+<style>
+.nl-lp .nl-marcas{padding:{{u:70}} 0 {{u:140}}}
+.nl-lp .nl-marcas .nl-h2{text-align:center;max-width:calc(1084*var(--u));margin:0 auto {{u:64}}}
+.nl-lp .nl-marcas__grade{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--nl-linha);border-left:1px solid var(--nl-linha);background:#fff}
+.nl-lp .nl-marcas__grade li{height:calc(128*var(--u));display:flex;align-items:center;justify-content:center;border-right:1px solid var(--nl-linha);border-bottom:1px solid var(--nl-linha)}
+/* cada logo no tamanho do Figma (largura em unidades de 1920) */
+.nl-lp .nl-marcas__grade img,.nl-lp .nl-marcas__grade .nl-logo-svg{width:calc(var(--w)*var(--u));height:auto;max-width:80%;opacity:.9;transition:opacity .3s,scale .4s var(--nl-ease-over)}
+.nl-lp .nl-marcas__grade .nl-logo-svg{filter:grayscale(1)}
+.nl-lp .nl-marcas__grade li:hover img,.nl-lp .nl-marcas__grade li:hover .nl-logo-svg{opacity:1;scale:1.06}
+@media (max-width:767px){
+  .nl-lp .nl-marcas{padding:28px 0 56px}
+  .nl-lp .nl-marcas .nl-h2{font-size:30px;max-width:none;margin-bottom:32px}
+  .nl-lp .nl-marcas__grade{grid-template-columns:repeat(2,1fr)}
+  .nl-lp .nl-marcas__grade li{height:96px}
+  .nl-lp .nl-marcas__grade img,.nl-lp .nl-marcas__grade .nl-logo-svg{width:calc(var(--w)*.8*var(--um))}
+}
+</style>
+<div class="nl-lp" data-nl="marcas">
+  <section class="nl-marcas">
+    <div class="nl-wrap">
+      <h2 class="nl-h2"><strong>Grandes marcas</strong> confiam a nós os projetos que representam quem elas são.</h2>
+      <ul class="nl-marcas__grade">
+        <li><img src="{{IMG:nl-marca-vale.png}}" alt="Vale" loading="lazy" style="--w:120"></li>
+        <li><img src="{{IMG:nl-marca-arcelormittal.png}}" alt="ArcelorMittal" loading="lazy" style="--w:110"></li>
+        <li style="--w:64" role="img" aria-label="Claro">{{SVG:marca-claro}}</li>
+        <li><img src="{{IMG:nl-marca-jeep.png}}" alt="Jeep" loading="lazy" style="--w:114"></li>
+        <li><img src="{{IMG:nl-marca-sicredi.png}}" alt="Sicredi" loading="lazy" style="--w:150"></li>
+        <li style="--w:138" role="img" aria-label="Unimed Vitória">{{SVG:marca-unimed}}</li>
+        <li><img src="{{IMG:nl-marca-endeavor.png}}" alt="Endeavor Brasil" loading="lazy" style="--w:150"></li>
+        <li><img src="{{IMG:nl-marca-fortlev.png}}" alt="Fortlev" loading="lazy" style="--w:150"></li>
+        <li><img src="{{IMG:nl-marca-biancogres.png}}" alt="Biancogres" loading="lazy" style="--w:150"></li>
+        <li><img src="{{IMG:nl-marca-banestes.png}}" alt="Banestes" loading="lazy" style="--w:138"></li>
+        <li><img src="{{IMG:nl-marca-suzano.png}}" alt="Suzano" loading="lazy" style="--w:120"></li>
+        <li><img src="{{IMG:nl-marca-ybera.png}}" alt="Ybera Paris" loading="lazy" style="--w:150"></li>
+        <li><img src="{{IMG:nl-marca-sebrae.png}}" alt="Sebrae" loading="lazy" style="--w:150"></li>
+        <li><img src="{{IMG:nl-marca-ecovias.png}}" alt="Ecovias" loading="lazy" style="--w:134"></li>
+        <li><img src="{{IMG:nl-marca-medsenior.png}}" alt="MedSênior" loading="lazy" style="--w:150"></li>
+        <li><img src="{{IMG:nl-marca-cesan.png}}" alt="Cesan" loading="lazy" style="--w:135"></li>
+        <li><img src="{{IMG:nl-marca-buaiz.png}}" alt="Buaiz Alimentos" loading="lazy" style="--w:131"></li>
+        <li><img src="{{IMG:nl-marca-findes.png}}" alt="Findes" loading="lazy" style="--w:150"></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!--@@ 04-faixa -->
+<style>
+.nl-lp .nl-faixa{--nl-bg:var(--nl-laranja);background:var(--nl-laranja);height:calc(112*var(--u));overflow:hidden;display:flex;align-items:center}
+.nl-lp .nl-faixa__trilho{display:flex;width:max-content;animation:nlMarquee 38s linear infinite}
+.nl-lp .nl-faixa:hover .nl-faixa__trilho{animation-play-state:paused}
+.nl-lp .nl-faixa__seg{display:flex;align-items:center;gap:calc(40*var(--u));padding-right:calc(40*var(--u));flex:none}
+.nl-lp .nl-faixa__seg span{font-weight:700;font-size:calc(40*var(--u));letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.nl-lp .nl-faixa__seg i{width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--nl-marrom);flex:none}
+@keyframes nlMarquee{to{translate:-50% 0}}
+@media (max-width:767px){
+  .nl-lp .nl-faixa{height:72px}
+  .nl-lp .nl-faixa__seg{gap:24px;padding-right:24px}
+  .nl-lp .nl-faixa__seg span{font-size:26px}
+  .nl-lp .nl-faixa__seg i{width:10px;height:10px}
+}
+</style>
+<div class="nl-lp" data-nl="faixa">
+  <div class="nl-faixa nl-bleed-cor" aria-hidden="true"><div class="nl-faixa__trilho">
+    <div class="nl-faixa__seg"><span>Projetos Especiais</span><i></i><span>Comunicação Visual</span><i></i><span>Premiações</span><i></i><span>Ambientação</span><i></i><span>Brindes Corporativos</span><i></i><span>Projetos Especiais</span><i></i><span>Comunicação Visual</span><i></i><span>Premiações</span><i></i><span>Ambientação</span><i></i><span>Brindes Corporativos</span><i></i></div>
+    <div class="nl-faixa__seg"><span>Projetos Especiais</span><i></i><span>Comunicação Visual</span><i></i><span>Premiações</span><i></i><span>Ambientação</span><i></i><span>Brindes Corporativos</span><i></i><span>Projetos Especiais</span><i></i><span>Comunicação Visual</span><i></i><span>Premiações</span><i></i><span>Ambientação</span><i></i><span>Brindes Corporativos</span><i></i></div>
+  </div></div>
+</div>
+
+<!--@@ 05-por-que -->
+<style>
+/* Desktop: quadro 1920x920 */
+.nl-lp .nl-porque{position:relative;height:calc(920*var(--u));color:#fff;overflow:hidden;display:flex}
+.nl-lp .nl-porque__fundo{background:var(--nl-escuro)}
+.nl-lp .nl-porque__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:nlKenBurns 22s ease-in-out infinite alternate}
+.nl-lp .nl-porque__veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,12,9,.92) 0%,rgba(20,12,9,.45) 75%,rgba(20,12,9,.3) 100%)}
+.nl-lp .nl-porque__in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(150*var(--u));padding-bottom:calc(64*var(--u))}
+.nl-lp .nl-porque__topo{display:flex;justify-content:space-between;align-items:flex-start}
+.nl-lp .nl-porque__titulo{display:flex;flex-direction:column;gap:calc(28*var(--u));padding-top:calc(48*var(--u))}
+.nl-lp .nl-eyebrow{display:flex;align-items:center;gap:calc(12*var(--u));color:var(--nl-pessego);font-weight:700;font-size:{{f:14:10}};letter-spacing:.14em}
+.nl-lp .nl-eyebrow::before{content:"";width:calc(28*var(--u));height:2px;background:var(--nl-pessego)}
+.nl-lp .nl-porque h2{font-size:calc(104*var(--u));line-height:1;letter-spacing:-.03em;font-weight:400;color:#fff}
+.nl-lp .nl-porque h2 strong{display:block;font-weight:700;color:var(--nl-pessego)}
+.nl-lp .nl-selo{width:calc(220*var(--u));aspect-ratio:1;flex:none;border-radius:50%;background:var(--nl-laranja);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 16px 30px -8px rgba(153,51,13,.2);margin-top:calc(16*var(--u));animation:nlFloat 3.2s ease-in-out infinite alternate}
+.nl-lp .nl-selo b{font-size:calc(96*var(--u));line-height:.95;letter-spacing:-.03em;font-weight:700}
+.nl-lp .nl-selo span{font-size:{{f:14:9}}}
+.nl-lp .nl-vidro{display:flex;align-items:center;border-radius:calc(24*var(--u));padding:calc(36*var(--u)) calc(36*var(--u)) calc(36*var(--u)) calc(44*var(--u));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nl-lp .nl-vidro__item{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(6*var(--u));padding:0 calc(36*var(--u))}
+.nl-lp .nl-vidro__item:first-child{padding-left:0}
+.nl-lp .nl-vidro__item+.nl-vidro__item{border-left:1px solid rgba(255,255,255,.18)}
+.nl-lp .nl-vidro__item b{font-size:{{f:30:15}};letter-spacing:-.005em;font-weight:700}
+.nl-lp .nl-vidro__item span{font-size:{{f:16:11}};color:rgba(255,255,255,.7)}
+.nl-lp.nl-js .nl-rv{opacity:0;translate:0 28px;transition:opacity .7s var(--nl-ease-out),translate .8s var(--nl-ease-over)}
+.nl-lp.nl-js .is-in .nl-rv{opacity:1;translate:0 0}
+.nl-lp .is-in .nl-rv[data-d="1"]{transition-delay:.08s}.nl-lp .is-in .nl-rv[data-d="2"]{transition-delay:.24s}
+.nl-lp .is-in .nl-rv[data-d="3"]{transition-delay:.32s}.nl-lp .is-in .nl-rv[data-d="4"]{transition-delay:.40s}
+.nl-lp .is-in .nl-rv[data-d="5"]{transition-delay:.48s}.nl-lp .is-in .nl-rv[data-d="6"]{transition-delay:.56s}
+@keyframes nlKenBurns{from{scale:1}to{scale:1.1;translate:-1.5% -1%}}
+@keyframes nlFloat{from{translate:0 0}to{translate:0 -14px}}
+@media (max-width:767px){
+  .nl-lp .nl-porque{height:auto;min-height:780px}
+  .nl-lp .nl-porque__in{gap:32px;padding-top:56px;padding-bottom:32px}
+  .nl-lp .nl-porque__topo{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+  .nl-lp .nl-porque__titulo{gap:20px;padding-top:0}
+  .nl-lp .nl-eyebrow{gap:12px;font-size:12px}
+  .nl-lp .nl-eyebrow::before{width:28px}
+  .nl-lp .nl-porque h2{font-size:38px}
+  .nl-lp .nl-selo{width:110px;margin:0}
+  .nl-lp .nl-selo b{font-size:44px}
+  .nl-lp .nl-selo span{font-size:10px}
+  .nl-lp .nl-porque__veu{background:linear-gradient(180deg,rgba(20,12,9,.78) 0%,rgba(20,12,9,.4) 50%,rgba(20,12,9,.9) 100%)}
+  .nl-lp .nl-vidro{flex-direction:column;align-items:stretch;padding:24px;border-radius:20px}
+  .nl-lp .nl-vidro__item{gap:6px;padding:16px 0}
+  .nl-lp .nl-vidro__item+.nl-vidro__item{border-left:0;border-top:1px solid rgba(255,255,255,.18)}
+  .nl-lp .nl-vidro__item b{font-size:22px}
+  .nl-lp .nl-vidro__item span{font-size:14px}
+  .nl-lp .nl-vidro .nl-btn{margin-top:12px;justify-content:space-between}
+}
+</style>
+<div class="nl-lp" data-nl="porque">
+  <section class="nl-porque" id="por-que">
+    <div class="nl-bleed nl-porque__fundo">
+      <img class="nl-porque__foto" src="{{IMG:nl-manifesto.jpg}}" alt="" loading="lazy">
+      <div class="nl-porque__veu"></div>
+    </div>
+    <div class="nl-wrap nl-porque__in" data-reveal>
+      <div class="nl-porque__topo">
+        <div class="nl-porque__titulo nl-rv"><h2>Menos fornecedores. <strong>Mais controle.</strong></h2></div>
+        <div class="nl-rv" data-d="2"><div class="nl-selo"><b>19</b><span>anos de experiência</span></div></div>
+      </div>
+      <div class="nl-vidro nl-rv" data-d="1">
+        <div class="nl-vidro__item nl-rv" data-d="3"><b>Um só parceiro</b><span>Da criação à instalação.</span></div>
+        <div class="nl-vidro__item nl-rv" data-d="4"><b>Sob medida</b><span>Nada de catálogo.</span></div>
+        <div class="nl-vidro__item nl-rv" data-d="5"><b>Sem surpresas</b><span>Prazo e custo na proposta.</span></div>
+        <a class="nl-btn nl-rv" data-d="6" href="#e_3663498_5_179336174537651843" data-ir="form">Falar com especialista <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.nl-lp[data-nl="porque"]').forEach(function(root){
+  if (root.dataset.ok) return; root.dataset.ok = 1;
+  var alvo = root.querySelector('[data-reveal]');
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('nl-js');
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ alvo.classList.add('is-in'); io.disconnect(); } }); }, { threshold: .2 });
+  io.observe(alvo);
+});
+</script>
+
+<!--@@ 06-projetos -->
+<style>
+.nl-lp .nl-proj{padding:{{u:140}} 0}
+.nl-lp .nl-proj h2{font-size:{{f:60:26}};line-height:1.15;letter-spacing:-.015em;font-weight:400;color:var(--nl-texto);margin-bottom:{{u:48}}}
+.nl-lp .nl-proj h2 strong{font-weight:700;color:var(--nl-laranja)}
+.nl-lp .nl-proj__ctrl{display:flex;align-items:center;justify-content:space-between;gap:{{u:24}};margin-bottom:{{u:36}}}
+.nl-lp .nl-filtros{display:flex;gap:{{u:10}};flex-wrap:wrap}
+.nl-lp .nl-filtro{padding:{{u:11}} {{u:20}};border-radius:100px;border:1px solid var(--nl-linha);background:#fff;color:var(--nl-texto);font-size:{{f:15:11}};line-height:1.2;white-space:nowrap;transition:background .25s var(--nl-ease-out),color .25s,border-color .25s}
+.nl-lp .nl-filtro:hover{border-color:var(--nl-tinta);background:#fff;color:var(--nl-texto)}
+.nl-lp .nl-filtro.is-on,.nl-lp .nl-filtro.is-on:hover{background:var(--nl-tinta);border-color:var(--nl-tinta);color:#fff}
+.nl-lp .nl-setas{display:flex;gap:{{u:12}};flex:none}
+.nl-lp .nl-seta{width:{{u:64}};height:{{u:64}};border-radius:50%;border:1px solid var(--nl-linha);background:#fff;color:var(--nl-texto);display:grid;place-items:center;padding:0;transition:background .25s var(--nl-ease-out),opacity .25s,scale .2s}
+.nl-lp .nl-seta svg{width:{{u:22}};height:auto}
+.nl-lp .nl-seta:hover{background:var(--nl-creme);color:var(--nl-texto)}
+.nl-lp .nl-seta:active{scale:.94}
+.nl-lp .nl-seta--prox,.nl-lp .nl-seta--prox:hover{background:var(--nl-laranja);border-color:var(--nl-laranja);color:#fff}
+.nl-lp .nl-seta[disabled]{opacity:.35;cursor:default}
+.nl-lp .nl-trilho{display:flex;gap:calc(24*var(--u));overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nl-lp .nl-trilho::-webkit-scrollbar{display:none}
+.nl-lp .nl-cardp{flex:0 0 calc(412*var(--u));height:calc(560*var(--u));scroll-snap-align:start;position:relative;border-radius:{{u:20}};overflow:hidden;background:var(--nl-tinta);display:flex;flex-direction:column;justify-content:flex-end;padding:{{u:24}} {{u:24}} {{u:28}}}
+.nl-lp .nl-cardp[hidden]{display:none}
+.nl-lp .nl-cardp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--nl-ease-out)}
+.nl-lp .nl-cardp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,9,0) 55%,rgba(20,12,9,.85) 100%)}
+.nl-lp .nl-cardp:hover img{scale:1.05}
+.nl-lp .nl-cardp__txt{position:relative;z-index:2;display:flex;flex-direction:column;gap:{{u:6}}}
+.nl-lp .nl-cardp h3{font-size:{{f:26:14}};line-height:1.2;letter-spacing:-.005em;font-weight:700;color:#fff}
+.nl-lp .nl-cardp em{font-size:{{f:16:11}};color:#e9e3dd;opacity:0;translate:0 8px;transition:opacity .4s var(--nl-ease-out),translate .5s var(--nl-ease-over)}
+.nl-lp .nl-cardp:hover em{opacity:1;translate:0 0}
+.nl-lp .nl-prog{display:flex;align-items:center;gap:{{u:16}};margin-top:{{u:36}}}
+.nl-lp .nl-prog__barra{flex:1;height:2px;background:var(--nl-linha);position:relative;overflow:hidden}
+.nl-lp .nl-prog__fill{position:absolute;left:0;top:0;height:100%;background:var(--nl-laranja);width:25%;transition:width .5s var(--nl-ease-out),translate .5s var(--nl-ease-out)}
+.nl-lp .nl-prog__num{font-size:{{f:14:11}};color:var(--nl-cinza);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:767px){
+  .nl-lp .nl-proj{padding:56px 0}
+  .nl-lp .nl-proj h2{font-size:32px;margin-bottom:24px}
+  .nl-lp .nl-proj__ctrl{flex-direction:column;align-items:stretch;margin-bottom:24px}
+  .nl-lp .nl-filtros{gap:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .nl-lp .nl-filtros::-webkit-scrollbar{display:none}
+  .nl-lp .nl-filtro{padding:10px 18px;font-size:14px}
+  .nl-lp .nl-setas{display:none}
+  .nl-lp .nl-trilho{gap:14px;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
+  .nl-lp .nl-cardp{flex:0 0 280px;height:400px;border-radius:16px;padding:20px}
+  .nl-lp .nl-cardp__txt{gap:6px}
+  .nl-lp .nl-cardp h3{font-size:20px}
+  .nl-lp .nl-cardp em{font-size:14px;opacity:1;translate:0 0}
+  .nl-lp .nl-prog{gap:16px;margin-top:24px}
+  .nl-lp .nl-prog__num{font-size:13px}
+}
+</style>
+<div class="nl-lp" data-nl="projetos">
+  <section class="nl-proj" id="projetos">
+    <div class="nl-wrap">
+      <h2>O que já saiu da <strong>nossa fábrica.</strong></h2>
+      <div class="nl-proj__ctrl">
+        <div class="nl-filtros">
+          <button class="nl-filtro is-on" type="button" data-filtro="todos">Todos</button>
+          <button class="nl-filtro" type="button" data-filtro="premiacoes">Premiações</button>
+          <button class="nl-filtro" type="button" data-filtro="especiais">Projetos Especiais</button>
+          <button class="nl-filtro" type="button" data-filtro="ambientacao">Ambientação e Comunicação Visual</button>
+          <button class="nl-filtro" type="button" data-filtro="brindes">Brindes Corporativos</button>
+        </div>
+        <div class="nl-setas">
+          <button class="nl-seta nl-seta--ant" type="button" aria-label="Anterior">{{ICO:seta-esq}}</button>
+          <button class="nl-seta nl-seta--prox" type="button" aria-label="Próximo">{{ICO:seta22}}</button>
+        </div>
+      </div>
+      <div class="nl-trilho">
+        <article class="nl-cardp" data-cat="premiacoes"><img src="{{IMG:nl-projeto-01.jpg}}" alt="Troféu Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Troféu Vale</h3><em>Premiação</em></div></article>
+        <article class="nl-cardp" data-cat="premiacoes"><img src="{{IMG:nl-projeto-02.jpg}}" alt="Especificadores Diamond Black, Galleria Biancogres" loading="lazy"><div class="nl-cardp__txt"><h3>Especificadores Diamond Black · Galleria Biancogres</h3><em>Premiação</em></div></article>
+        <article class="nl-cardp" data-cat="especiais"><img src="{{IMG:nl-projeto-03.jpg}}" alt="Maquete de estande Nebrax" loading="lazy"><div class="nl-cardp__txt"><h3>Maquete de estande · Nebrax</h3><em>Projeto especial</em></div></article>
+        <article class="nl-cardp" data-cat="premiacoes"><img src="{{IMG:nl-projeto-04.jpg}}" alt="Homenagem Dia do Médico MedSênior" loading="lazy"><div class="nl-cardp__txt"><h3>Homenagem Dia do Médico · MedSênior</h3><em>Premiação</em></div></article>
+        <article class="nl-cardp" data-cat="brindes"><img src="{{IMG:nl-projeto-05.jpg}}" alt="Kit corporativo Ybera" loading="lazy"><div class="nl-cardp__txt"><h3>Kit corporativo · Ybera</h3><em>Brindes corporativos</em></div></article>
+        <article class="nl-cardp" data-cat="ambientacao"><img src="{{IMG:nl-projeto-06.jpg}}" alt="Espaço institucional Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Espaço institucional · Vale</h3><em>Ambientação</em></div></article>
+        <article class="nl-cardp" data-cat="ambientacao"><img src="{{IMG:nl-projeto-07.jpg}}" alt="Oficina do Porto Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Oficina do Porto · Vale</h3><em>Comunicação visual</em></div></article>
+        <article class="nl-cardp" data-cat="premiacoes"><img src="{{IMG:nl-projeto-08.jpg}}" alt="Prêmio Ferroviário EFVM Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Prêmio Ferroviário EFVM · Vale</h3><em>Premiação</em></div></article>
+        <article class="nl-cardp" data-cat="especiais"><img src="{{IMG:nl-projeto-09.jpg}}" alt="Caixa de música Vitória 463 anos Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Caixa de música Vitória 463 anos · Vale</h3><em>Projeto especial</em></div></article>
+        <article class="nl-cardp" data-cat="premiacoes"><img src="{{IMG:nl-projeto-10.jpg}}" alt="60 anos Unidade Tubarão Vale" loading="lazy"><div class="nl-cardp__txt"><h3>60 anos Unidade Tubarão · Vale</h3><em>Premiação</em></div></article>
+        <article class="nl-cardp" data-cat="especiais"><img src="{{IMG:nl-projeto-11.jpg}}" alt="Vale Música 25 anos" loading="lazy"><div class="nl-cardp__txt"><h3>Vale Música 25 anos</h3><em>Peça comemorativa</em></div></article>
+        <article class="nl-cardp" data-cat="ambientacao"><img src="{{IMG:nl-projeto-12.jpg}}" alt="Linha do tempo Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Linha do tempo · Vale</h3><em>Ambientação</em></div></article>
+        <article class="nl-cardp" data-cat="brindes"><img src="{{IMG:nl-projeto-13.jpg}}" alt="Kit de boas-vindas Vale" loading="lazy"><div class="nl-cardp__txt"><h3>Kit de boas-vindas · Vale</h3><em>Brindes corporativos</em></div></article>
+      </div>
+      <div class="nl-prog"><div class="nl-prog__barra"><div class="nl-prog__fill"></div></div><span class="nl-prog__num">01 / 04</span></div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.nl-lp[data-nl="projetos"]').forEach(function(root){
+  if (root.dataset.ok) return; root.dataset.ok = 1;
+  var trilho = root.querySelector('.nl-trilho'), cards = [].slice.call(root.querySelectorAll('.nl-cardp')), filtros = root.querySelectorAll('.nl-filtro');
+  var ant = root.querySelector('.nl-seta--ant'), prox = root.querySelector('.nl-seta--prox'), fill = root.querySelector('.nl-prog__fill'), num = root.querySelector('.nl-prog__num');
+  function dois(n){ return (n < 10 ? '0' : '') + n; }
+  function vis(){ return cards.filter(function(c){ return !c.hidden; }); }
+  /* offsetWidth (sem o zoom do body), na mesma escala do clientWidth e do scrollBy */
+  function passo(){ var c = vis()[0]; return c ? c.offsetWidth + (parseFloat(getComputedStyle(trilho).columnGap) || 24) : trilho.clientWidth; }
+  function porTela(){ return Math.max(1, Math.round(trilho.clientWidth / passo())); }
+  function atualiza(){
+    var max = trilho.scrollWidth - trilho.clientWidth, pags = Math.max(1, Math.ceil(vis().length / porTela()));
+    var pag = max <= 0 ? 1 : Math.min(pags, Math.round(trilho.scrollLeft / max * (pags - 1)) + 1);
+    fill.style.width = (100 / pags) + '%'; fill.style.translate = ((pag - 1) * 100) + '% 0';
+    num.textContent = dois(pag) + ' / ' + dois(pags);
+    ant.disabled = trilho.scrollLeft <= 2; prox.disabled = trilho.scrollLeft >= max - 2;
+  }
+  function rola(d){ trilho.scrollBy({ left: d * porTela() * passo(), behavior: 'smooth' }); }
+  ant.addEventListener('click', function(){ rola(-1); });
+  prox.addEventListener('click', function(){ rola(1); });
+  var raf; trilho.addEventListener('scroll', function(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(atualiza); }, { passive: true });
+  window.addEventListener('resize', atualiza);
+  filtros.forEach(function(f){ f.addEventListener('click', function(){
+    filtros.forEach(function(x){ x.classList.toggle('is-on', x === f); });
+    cards.forEach(function(c){ c.hidden = !(f.dataset.filtro === 'todos' || c.dataset.cat === f.dataset.filtro); });
+    trilho.style.scrollBehavior = 'auto'; trilho.scrollLeft = 0; trilho.style.scrollBehavior = ''; atualiza();
+  }); });
+  atualiza();
+});
+</script>
+
+<!--@@ 07-formulario -->
+<style>
+/* ALTURA DO ESPAÇO DO FORMULÁRIO NATIVO: troque os números para caber o seu form (desktop / mobile) */
+/* Só o card: o fundo laranja é nativo do Greatpages. O card ocupa a largura do elemento HTML. */
+.nl-lp[data-nl="form"]{--u:calc(100cqw/1720);--um:calc(100cqw/350)}
+/* O card preenche o elemento HTML inteiro (largura e altura): estique o elemento no Greatpages e o card acompanha */
+.nl-lp[data-nl="form"]{height:100%}
+.nl-lp .nl-form{position:relative;padding:0;height:100%}
+.nl-lp .nl-form__padrao{position:absolute;top:0;left:0;width:107.8%;height:107.7%;pointer-events:none}
+.nl-lp .nl-form__padrao svg{width:100%;height:100%}
+.nl-lp .nl-form .nl-wrap{position:relative;max-width:none;padding-left:0;padding-right:0;height:100%}
+.nl-lp .nl-form__card{display:flex;height:100%;min-height:calc(600*var(--u));background:var(--nl-marrom);border-radius:calc(32*var(--u));overflow:hidden}
+.nl-lp .nl-show{position:relative;width:calc(781*var(--u));flex:none;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(64*var(--u)) calc(32*var(--u)) calc(36*var(--u))}
+.nl-lp .nl-show__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-in-out}
+.nl-lp .nl-show__foto.is-on{opacity:1}
+.nl-lp .nl-show::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(65,26,12,0) 30%,rgba(51,20,9,.95) 100%)}
+.nl-lp .nl-show__leg{position:relative;z-index:2;display:flex;flex-direction:column;gap:calc(14*var(--u))}
+.nl-lp .nl-show__nome{font-size:{{f:15:11}};color:rgba(255,255,255,.85)}
+.nl-lp .nl-show__segs{display:flex;gap:calc(6*var(--u))}
+.nl-lp .nl-show__segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.nl-lp .nl-show__segs i::after{content:"";position:absolute;inset:0;background:var(--nl-laranja);scale:0 1;transform-origin:left}
+.nl-lp .nl-show__segs i.is-done::after{scale:1 1}
+.nl-lp .nl-show__segs i.is-on::after{animation:nlSeg 5.2s linear forwards}
+@keyframes nlSeg{to{scale:1 1}}
+.nl-lp .nl-form__lado{flex:1;min-width:0;min-height:0;padding:calc(72*var(--u)) calc(64*var(--u));display:flex;flex-direction:column;gap:calc(16*var(--u))}
+.nl-lp .nl-form h2{font-size:calc(52*var(--u));line-height:1.1;letter-spacing:-.015em;font-weight:400;color:#fff}
+.nl-lp .nl-form h2 strong{display:block;font-weight:700;color:var(--nl-pessego)}
+.nl-lp .nl-br-m{display:none}
+.nl-lp .nl-form__desc{font-size:{{f:17:11}};line-height:1.6;color:rgba(255,255,255,.75);max-width:calc(631*var(--u))}
+/* ESPAÇO DO FORMULÁRIO NATIVO: ocupa todo o resto do card abaixo do texto; posicione o form por cima */
+.nl-lp .nl-form__slot{flex:1;min-height:calc(200*var(--u));margin-top:calc(12*var(--u));border-radius:calc(12*var(--u))}
+@media (max-width:767px){
+  .nl-lp .nl-form__card{flex-direction:column;min-height:900px;border-radius:22px}
+  .nl-lp .nl-show{width:100%;height:auto;flex:0 0 26%;min-height:200px;padding:24px 20px 22px}
+  .nl-lp .nl-show__leg{gap:14px}
+  .nl-lp .nl-show__nome{font-size:14px}
+  .nl-lp .nl-show__segs{gap:6px}
+  .nl-lp .nl-form__lado{padding:32px 20px;gap:16px}
+  .nl-lp .nl-form h2{font-size:25px}
+  .nl-lp .nl-br-m{display:inline}
+  .nl-lp .nl-form__desc{font-size:15px;max-width:none}
+  .nl-lp .nl-form__slot{flex:1;min-height:300px;margin-top:12px}
+}
+</style>
+<div class="nl-lp" data-nl="form" data-fixo>
+  <section class="nl-form" id="contato">
+    <div class="nl-wrap">
+      <div class="nl-form__card">
+        <div class="nl-show" data-tempo="4000">
+          <img class="nl-show__foto is-on" src="{{IMG:nl-form-1.jpg}}" alt="Maquete Nebrax" data-leg="Maquete Nebrax" loading="lazy" style="object-position:50% 66%">
+          <img class="nl-show__foto" src="{{IMG:nl-form-2.jpg}}" alt="Troféu Vale" data-leg="Troféu · Vale" loading="lazy">
+          <img class="nl-show__foto" src="{{IMG:nl-form-3.jpg}}" alt="Kit corporativo Ybera" data-leg="Kit corporativo · Ybera" loading="lazy">
+          <img class="nl-show__foto" src="{{IMG:nl-form-4.jpg}}" alt="Vale Música 25 anos" data-leg="Vale Música 25 anos" loading="lazy">
+          <img class="nl-show__foto" src="{{IMG:nl-form-5.jpg}}" alt="Galleria Biancogres" data-leg="Galleria Biancogres" loading="lazy">
+          <div class="nl-show__leg"><p class="nl-show__nome">Maquete Nebrax</p><div class="nl-show__segs"><i class="is-on"></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="nl-form__lado">
+          <h2>Tem um projeto em mente? <strong>A Natlaser ajuda a <br class="nl-br-m">torná-lo viável.</strong></h2>
+          <p class="nl-form__desc">Conte o que sua empresa precisa. Nossa equipe avalia objetivo, aplicação, materiais, prazo e volume para indicar o melhor caminho para execução.</p>
+          <div class="nl-form__slot" data-encaixar="0"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+/* Form nativo do Greatpages: por padrão fica onde você posicionar (data-encaixar="0").
+   Com data-encaixar="1", o JS move o <form> da mesma seção para dentro do espaço reservado. */
+window.nlEncaixaForm = function(){
+  document.querySelectorAll('.nl-lp[data-nl="form"]').forEach(function(root){
+    var slot = root.querySelector('.nl-form__slot');
+    if (!slot || slot.dataset.encaixar === '0') return;
+    var cx = slot.querySelector('.nl-form__nativo');
+    if (!cx) {
+      var f = null;
+      for (var p = root.parentElement; p && p !== document.body && !f; p = p.parentElement) {
+        [].some.call(p.querySelectorAll('form'), function(x){ if (!x.closest('.nl-lp')) { f = x; return true; } });
+        if (f) {
+          var w = f; while (w.parentElement && !w.parentElement.contains(root)) w = w.parentElement;
+          cx = document.createElement('div'); cx.className = 'nl-form__nativo';
+          cx.dataset.base = w.offsetWidth || 507;
+          w.style.position = 'relative'; w.style.left = w.style.top = 'auto'; w.style.transform = 'none'; w.style.margin = '0';
+          cx.appendChild(w); slot.appendChild(cx);
+        }
+        if (p.querySelectorAll('.nl-lp').length > 1) break;
+      }
+    }
+    if (cx) cx.style.zoom = slot.clientWidth / (+cx.dataset.base || 507);
+  });
+};
+document.querySelectorAll('.nl-lp[data-nl="form"]').forEach(function(root){
+  if (root.dataset.ok) return; root.dataset.ok = 1;
+  var box = root.querySelector('.nl-show'), fotos = box.querySelectorAll('.nl-show__foto'), segs = box.querySelectorAll('.nl-show__segs i'), nome = box.querySelector('.nl-show__nome'), at = 0;
+  var tempo = (+box.dataset.tempo || 4000) + 1200;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  segs.forEach(function(s){ s.style.animationDuration = tempo / 1000 + 's'; });
+  setInterval(function(){
+    at = (at + 1) % fotos.length;
+    fotos.forEach(function(f, k){ f.classList.toggle('is-on', k === at); });
+    segs.forEach(function(s, k){ s.classList.remove('is-on'); s.classList.toggle('is-done', k < at); });
+    void box.offsetWidth; segs[at].classList.add('is-on'); nome.textContent = fotos[at].dataset.leg || '';
+  }, tempo);
+});
+</script>
+
+<!--@@ 08-rodape -->
+<style>
+.nl-lp .nl-rodape{--nl-bg:var(--nl-escuro);background:var(--nl-escuro);color:#fff;padding:{{u:100}} 0 {{u:40}}}
+.nl-lp .nl-rodape__topo{display:flex;justify-content:space-between;gap:{{u:48}};margin-bottom:{{u:64}}}
+.nl-lp .nl-rodape__marca{display:flex;flex-direction:column;gap:{{u:20}};align-items:flex-start}
+.nl-lp .nl-rodape__logo{width:{{u:176}};color:#fff}
+.nl-lp .nl-rodape__marca p{font-size:{{f:28:16}};color:rgba(255,255,255,.7)}
+.nl-lp .nl-rodape__cols{display:flex;gap:{{u:96}}}
+.nl-lp .nl-rodape__col{display:flex;flex-direction:column;gap:{{u:14}}}
+.nl-lp .nl-rodape__col h3{font-size:{{f:12:10}};letter-spacing:.14em;font-weight:700;color:var(--nl-laranja);text-transform:uppercase}
+.nl-lp .nl-rodape__col a,.nl-lp .nl-rodape__col a:link,.nl-lp .nl-rodape__col a:visited{font-size:{{f:16:12}};color:rgba(255,255,255,.75)!important;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.nl-lp .nl-rodape__col a svg{width:{{u:14}};height:auto}
+.nl-lp .nl-rodape__col a:hover{color:#fff!important}
+.nl-lp .nl-rodape__base{display:flex;justify-content:space-between;align-items:center;gap:{{u:20}};padding-top:{{u:28}};border-top:1px solid rgba(255,255,255,.12)}
+.nl-lp .nl-rodape__base p{font-size:{{f:14:11}};color:rgba(255,255,255,.5)}
+.nl-lp .nl-credito{display:flex;align-items:center;gap:{{u:14}};font-size:{{f:13:10}};color:rgba(255,255,255,.5)}
+.nl-lp .nl-credito span{width:{{u:111}};display:block;color:#fff}
+@media (max-width:767px){
+  .nl-lp .nl-rodape{padding:56px 0 32px}
+  .nl-lp .nl-rodape__topo{flex-direction:column;gap:40px;margin-bottom:40px}
+  .nl-lp .nl-rodape__marca{gap:18px}
+  .nl-lp .nl-rodape__logo{width:150px}
+  .nl-lp .nl-rodape__marca p{font-size:22px}
+  .nl-lp .nl-rodape__cols{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px}
+  .nl-lp .nl-rodape__col{gap:14px}
+  .nl-lp .nl-rodape__col h3{font-size:12px}
+  .nl-lp .nl-rodape__col a,.nl-lp .nl-rodape__col a:link,.nl-lp .nl-rodape__col a:visited{font-size:15px}
+  .nl-lp .nl-rodape__col a svg{width:13px}
+  .nl-lp .nl-rodape__base{flex-direction:column;align-items:flex-start;gap:16px;padding-top:24px}
+  .nl-lp .nl-rodape__base p{font-size:13px}
+  .nl-lp .nl-credito{gap:12px;font-size:12px}
+  .nl-lp .nl-credito span{width:100px}
+}
+</style>
+<div class="nl-lp" data-nl="rodape">
+  <footer class="nl-rodape nl-bleed-cor">
+    <div class="nl-wrap">
+      <div class="nl-rodape__topo">
+        <div class="nl-rodape__marca">
+          <span class="nl-rodape__logo" role="img" aria-label="Natlaser">{{SVG:nl-footer-natlaser}}</span>
+          <p>Da ideia à matéria.</p>
+          <a class="nl-btn" href="#e_3663498_5_179336174537651843" data-ir="form">Falar com especialista <span class="nl-btn__ico">{{ICO:seta}}</span></a>
+        </div>
+        <div class="nl-rodape__cols">
+          <div class="nl-rodape__col"><h3>Frentes</h3>
+            <a href="#frentes" data-ir="frentes" onclick="window.nlFrente&&nlFrente(0)">Projetos Especiais</a>
+            <a href="#frentes" data-ir="frentes" onclick="window.nlFrente&&nlFrente(1)">Comunicação Visual</a>
+            <a href="#frentes" data-ir="frentes" onclick="window.nlFrente&&nlFrente(2)">Premiações</a>
+            <a href="#frentes" data-ir="frentes" onclick="window.nlFrente&&nlFrente(3)">Ambientação</a>
+            <a href="#frentes" data-ir="frentes" onclick="window.nlFrente&&nlFrente(4)">Brindes Corporativos</a>
+          </div>
+          <div class="nl-rodape__col"><h3>Navegação</h3>
+            <a href="#frentes" data-ir="frentes">Frentes de atuação</a>
+            <a href="#por-que" data-ir="por-que">Por que a Natlaser</a>
+            <a href="#projetos" data-ir="projetos">Projetos realizados</a>
+            <a href="#e_3663498_5_179336174537651843" data-ir="form">Contato</a>
+          </div>
+          <div class="nl-rodape__col"><h3>Redes</h3>
+            <a href="https://www.instagram.com/natlaser.oficial/" target="_blank" rel="noopener">Instagram {{ICO:externo}}</a>
+            <a href="https://www.facebook.com/natlaser.oficial" target="_blank" rel="noopener">Facebook {{ICO:externo}}</a>
+          </div>
+        </div>
+      </div>
+      <div class="nl-rodape__base">
+        <p>© 2026 Natlaser. Todos os direitos reservados.</p>
+        <div class="nl-credito">Desenvolvido por <span role="img" aria-label="V4 Borges &amp; Co">{{SVG:nl-v4-borges}}</span></div>
+      </div>
+    </div>
+  </footer>
+</div>

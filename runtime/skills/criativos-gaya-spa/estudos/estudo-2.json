@@ -1,0 +1,203 @@
+{
+  "id": "gaya-spa-es2",
+  "titulo": "Gaya Spa – Aniversário com preço De/Por em moldura clássica",
+  "origem": "magnific_gere-essa-imagem-em-1080x_rlCanrZxtc.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/2.jpg",
+  "fundo": "linear-gradient(135deg, #E6D8C6 0%, #F0E3D4 100%)",
+  "cores": [
+    "#F0E3D4",
+    "#E6D8C6",
+    "#323319",
+    "#2F3A22",
+    "#947A59",
+    "#C0AD95"
+  ],
+  "adotar": [
+    "Barra de preço dividida: claro e riscado de um lado, verde-oliva com preço branco do outro",
+    "Nome do serviço sozinho na linha, em serifada caixa alta ocupando ~85% da largura",
+    "Condições da oferta sempre com ícone de linha em círculo dourado",
+    "Foto do procedimento em ação, com luz quente, sangrando pela borda e fundida ao bege",
+    "Dourado só em ornamentos e palavras-chave, verde-oliva no texto principal"
+  ],
+  "evitar": [
+    "Motivo da promoção maior que o nome do serviço",
+    "Mais de 6 blocos de texto ou texto menor que 18px (em 1080px de largura)",
+    "Peça sem CTA e sem canal de agendamento ou vale-presente",
+    "Formatos fora do padrão Meta (usar 1080x1350 ou 1080x1920)"
+  ],
+  "tags": [
+    "day spa",
+    "estética facial",
+    "microagulhamento",
+    "preço de-por",
+    "promoção de aniversário",
+    "verde-oliva e dourado",
+    "moldura ornamental",
+    "serifada caixa alta",
+    "oferta com prazo",
+    "feed 4:5"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Aniversário com preço De/Por em moldura clássica",
+    "tipo_peca": "ad feed",
+    "formato_px": "896x1200 (proporção 3:4; o nome do arquivo indica que a ideia era 1080x1440)",
+    "pecas": 1,
+    "segmento": "Day spa estética",
+    "objetivo": "venda direta de procedimento com prazo (agendamento ou voucher)",
+    "conceito": "O aniversário da marca justifica um desconto com prazo em um procedimento só (microagulhamento), em clima de spa de luxo bege e dourado.",
+    "composicao": "Coluna central e simétrica nos 45% de cima: logo (y≈30–135), moldura ornamental com cantos recortados e losangos de 4 pontas (y≈165–380), nome do serviço em caixa alta de ponta a ponta (y≈405–470), subtítulo entre fios horizontais e mais duas linhas de benefício. A metade de baixo vira um grid assimétrico: à esquerda, a barra de preço De/Por (x≈60–775, y≈605–738) e uma coluna de 3 ícones em círculo com divisórias finas. À direita, a foto da cliente em perfil e a mão com dermapen, que sangra pela borda direita. Fecha com uma faixa de 3 benefícios em cartão claro (y≈1045–1145) e um rodapé verde-oliva. A leitura segue esta ordem: ANIVERSÁRIO, MICROAGULHAMENTO, 200, condições. Quase não sobra respiro: só as folhas nos cantos (palmeira no alto à esquerda, ramo em marca d'água no alto à direita, folhagem embaixo) quebram a rigidez.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serifada clássica de caixa alta, tipo Cinzel / Trajan Pro",
+        "tamanho_px": 72,
+        "peso_estilo": "SemiBold, caixa alta, degradê dourado",
+        "cor": "#9A7448",
+        "observacao": "'ANIVERSÁRIO' é o maior texto da peça e fica dentro da moldura. O gancho é a data comemorativa, não o serviço."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica, tipo Montserrat",
+        "tamanho_px": 24,
+        "peso_estilo": "Medium, caixa alta, tracking ~300",
+        "cor": "#3A3A22",
+        "observacao": "'PROMOÇÃO DE' e 'GAYA SPA' (dourado) ficam acima e abaixo da headline, como num selo."
+      },
+      {
+        "papel": "headline",
+        "fonte": "Serifada de caixa alta, tipo Cinzel / Playfair Display SC",
+        "tamanho_px": 56,
+        "peso_estilo": "Bold, caixa alta",
+        "cor": "#2F3520",
+        "observacao": "O nome do serviço ocupa quase toda a largura útil (~780px). Uma palavra longa só funciona porque é a única na linha."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Montserrat / Poppins",
+        "tamanho_px": 20,
+        "peso_estilo": "SemiBold, caixa alta, tracking ~100",
+        "cor": "#8E6A42",
+        "observacao": "O subtítulo do benefício técnico fica entre dois fios dourados finos."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Inter / Montserrat",
+        "tamanho_px": 20,
+        "peso_estilo": "Regular, caixa baixa, centralizado",
+        "cor": "#2A2A1E",
+        "observacao": "Benefício emocional em 2 linhas"
+      },
+      {
+        "papel": "preço",
+        "fonte": "Serifada didone, tipo Playfair Display / Bodoni",
+        "tamanho_px": 88,
+        "peso_estilo": "Regular/Medium, numerais",
+        "cor": "#FFFFFF",
+        "observacao": "'200' em branco no bloco verde. O '350' vem no mesmo tamanho, em verde-escuro, com risco dourado na diagonal. 'DE R$' e 'POR R$' entram empilhados em ~20px serifado."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Montserrat",
+        "tamanho_px": 18,
+        "peso_estilo": "Regular caixa alta + Bold nas datas",
+        "cor": "#2A2A1E",
+        "observacao": "Condições ao lado de ícones de linha em círculos de ~60px com contorno dourado. Na faixa final, os benefícios aparecem em ~15px."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#F0E3D4",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#E6D8C6",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#323319",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#2F3A22",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#947A59",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#C0AD95",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      }
+    ],
+    "tecnicas": [
+      "moldura ornamental com cantos chanfrados e losangos de 4 pontas como selo da campanha",
+      "headline em dourado com degradê sutil (efeito de metal)",
+      "barra de preço dividida: metade clara com preço riscado e metade verde-oliva com o preço novo em branco",
+      "preço antigo riscado em diagonal dourada",
+      "fios horizontais finos ladeando o subtítulo",
+      "ícones de linha em círculos com contorno dourado e divisórias de 1px",
+      "foto sangrando pela borda direita e fundida ao bege com degradê",
+      "folhagem desfocada nos cantos e ramo em marca d'água (opacidade ~20%)",
+      "faixa de benefícios em cartão com 3 colunas e divisórias verticais",
+      "luz quente de vela no canto inferior direito reforçando o clima"
+    ],
+    "oferta": "Microagulhamento de R$ 350 por R$ 200. Válido de 22/06 a 20/07, pagamento via Pix, agendamentos de segunda a quinta-feira.",
+    "copy": {
+      "headlines": [
+        "Promoção de Aniversário Gaya Spa",
+        "Microagulhamento",
+        "Renovação e estímulo de colágeno",
+        "Pele mais firme, uniforme e rejuvenescida de dentro para fora."
+      ],
+      "ctas": [],
+      "padrao": "[Motivo da promoção] + [NOME DO SERVIÇO] + [benefício técnico] + [benefício sensorial em 1 frase] + De R$X por R$Y + 3 condições com ícone (prazo / pagamento / dias) + 3 benefícios emocionais"
+    },
+    "fotografia": "Mulher de ~30–40 anos, de olhos fechados e relaxada, deitada de perfil (rosto virado para a esquerda) com a cabeça sobre uma toalha enrolada. Mãos de profissional com luva branca aplicam o dermapen na testa. Luz quente e difusa, fundo desfocado com velas e plantas, tons bege e pêssego e pele suave. Recorte em plano próximo (rosto e ombro), ocupando o terço inferior direito. A imagem tem cara de IA: bonita, mas genérica.",
+    "funciona": [
+      "Preço De/Por bem legível: o bloco verde com '200' em branco é o ponto de maior contraste da peça",
+      "As condições (prazo, Pix, dias da semana) ficam explícitas e escaneáveis com ícones, o que reduz dúvidas no direct",
+      "A paleta oliva, dourado e bege conversa com o Brand Kit (#48492E, #C9B791, #ECE9DF) e passa ar de spa premium",
+      "Mostrar o procedimento sendo feito (dermapen + luva) passa segurança técnica, e a expressão relaxada tira o medo da agulha"
+    ],
+    "enfraquece": [
+      "Excesso de informação: 9 blocos de texto em uma peça de feed. A faixa de benefícios e o subtítulo poderiam sair e o miolo respiraria",
+      "'ANIVERSÁRIO' compete com 'MICROAGULHAMENTO' em tamanho, e o serviço, que é o que vende, fica em segundo plano. Também não há CTA nem canal de agendamento/link",
+      "O formato 896x1200 está fora do padrão (deveria ser 1080x1350 ou 1440), o texto pequeno do rodapé (~15px) some no celular e o terracota #A04A2A do kit não aparece"
+    ],
+    "nota": 7,
+    "nota_motivo": "Oferta clara, preço com contraste forte e visual coerente com a marca. Perde pontos pela densidade de texto, pela falta de CTA, pela hierarquia dividida entre o motivo e o serviço e pelo formato fora do padrão.",
+    "receita": "Fundo #F0E3D4 com folhagem desfocada nos cantos. Logo centralizado no topo e um selo/moldura dourada com o motivo da campanha em tamanho menor que o do serviço. Nome do serviço em serifada caixa alta verde #2F3A22 ocupando toda a largura, com o benefício técnico entre fios dourados logo abaixo. Na metade de baixo, a barra De (riscado) / Por (bloco verde com preço em branco), 2–3 condições com ícones em círculo à esquerda e a foto do procedimento sangrando à direita. Fechar com um CTA em pílula ('Agende pelo site' / 'Garanta seu vale-presente') no rodapé verde.",
+    "adotar": [
+      "Barra de preço dividida: claro e riscado de um lado, verde-oliva com preço branco do outro",
+      "Nome do serviço sozinho na linha, em serifada caixa alta ocupando ~85% da largura",
+      "Condições da oferta sempre com ícone de linha em círculo dourado",
+      "Foto do procedimento em ação, com luz quente, sangrando pela borda e fundida ao bege",
+      "Dourado só em ornamentos e palavras-chave, verde-oliva no texto principal"
+    ],
+    "evitar": [
+      "Motivo da promoção maior que o nome do serviço",
+      "Mais de 6 blocos de texto ou texto menor que 18px (em 1080px de largura)",
+      "Peça sem CTA e sem canal de agendamento ou vale-presente",
+      "Formatos fora do padrão Meta (usar 1080x1350 ou 1080x1920)"
+    ],
+    "tags": [
+      "day spa",
+      "estética facial",
+      "microagulhamento",
+      "preço de-por",
+      "promoção de aniversário",
+      "verde-oliva e dourado",
+      "moldura ornamental",
+      "serifada caixa alta",
+      "oferta com prazo",
+      "feed 4:5"
+    ]
+  }
+}

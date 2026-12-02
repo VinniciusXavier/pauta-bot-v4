@@ -1,0 +1,188 @@
+{
+  "id": "gaya-spa-es6",
+  "titulo": "Gaya Spa – Story 'Uma pausa': mão na pele e serif fina",
+  "origem": "STORIES 2.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/6.jpg",
+  "fundo": "linear-gradient(135deg, #443525 0%, #1E1A11 100%)",
+  "cores": [
+    "#1E1A11",
+    "#443525",
+    "#6A5E4F",
+    "#F2C6AE",
+    "#F5CBB4",
+    "#F3EDE6"
+  ],
+  "adotar": [
+    "Fotos de toque e textura, sem rosto, com tratamento quente e dessaturado",
+    "Uma única palavra-benefício gigante em serif fina, com o restante em sans pequena",
+    "CTA como o único elemento claro e sólido da peça",
+    "Usar #ECE9DF ou #C9B791 do Brand Kit no lugar do pêssego para destaques",
+    "Sempre incluir um gatilho de conversão (vale-presente, horário, preço ou data comemorativa)"
+  ],
+  "evitar": [
+    "Tracking negativo em texto corrido: manter 0 ou mais e espaço normal entre palavras",
+    "Ligaduras e kerning que deformem a headline ('umna')",
+    "Exportar fora de 1080x1920",
+    "Story de performance sem oferta ou motivo para agir agora"
+  ],
+  "tags": [
+    "story",
+    "spa",
+    "bem-estar",
+    "serif-hairline",
+    "foto-sangrada",
+    "pilulas",
+    "close-de-maos",
+    "tom-quente",
+    "agendamento",
+    "premium"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Story 'Uma pausa': mão na pele e serif fina",
+    "tipo_peca": "story",
+    "formato_px": "941x1672 (9:16, exportado fora do padrão 1080x1920)",
+    "pecas": 1,
+    "segmento": "day spa",
+    "objetivo": "agendamento (tráfego para reserva)",
+    "conceito": "Uma massagem em close fechado e o convite emocional 'seu corpo merece uma pausa' transformam o descanso em algo que você merece, não em um serviço técnico.",
+    "composicao": "Foto sangrada ocupando 100% do quadro, com o assunto (mãos massageando as costas) entre y≈25% e 60%. Eixo central único: logo num círculo branco de ~140px no topo (centro em y≈15%) e um bloco de texto centralizado entre y≈55% e 80%. A leitura desce em quatro níveis: pílula escura com o kicker, headline gigante, pílula de apoio com contorno fino e pílula CTA preenchida. Os últimos ~20% ficam vazios e escuros, o que serve de área segura para o sticker de link e a barra de resposta. Não há grid lateral, tudo está centralizado. O escurecimento global da foto faz o papel de fundo para o texto.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serif display de alto contraste, fina e condensada, em caixa baixa (semelhante a Gloock Light, Hatton ou Bodoni Moda Thin). É um PNG achatado, sem metadado de fonte",
+        "tamanho_px": 170,
+        "peso_estilo": "light/hairline, caixa baixa, tracking apertado, quase em ligadura",
+        "cor": "#F2C6AE",
+        "observacao": "Ocupa ~70% da largura. O 'm' e o 'a' quase se fundem e 'uma' pode ser lido como 'umna'. É o elemento de maior peso visual"
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica (semelhante a Urbanist, Outfit ou Poppins)",
+        "tamanho_px": 34,
+        "peso_estilo": "regular, tracking negativo",
+        "cor": "#F3EDE6",
+        "observacao": "É o kicker 'Seu corpo merece', dentro de uma pílula escura translúcida (~#2A2219 a 70%) que encosta na headline"
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Mesma sans geométrica",
+        "tamanho_px": 25,
+        "peso_estilo": "regular, tracking muito negativo",
+        "cor": "#F3EDE6",
+        "observacao": "Duas linhas centralizadas numa caixa arredondada escura com contorno de 1px (~#6A5E4F). O espaçamento entre palavras fica comprimido demais"
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Mesma sans geométrica",
+        "tamanho_px": 31,
+        "peso_estilo": "semibold/bold, tracking negativo",
+        "cor": "#48492E",
+        "observacao": "Pílula preenchida #F5CBB4 com brilho/sombra suave em volta. É o único bloco claro sólido, por isso puxa o clique"
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Logo Gaya: 'gaya' em serif suave e 'SPA' em serif com palmeira",
+        "tamanho_px": 40,
+        "peso_estilo": "logotipo",
+        "cor": "#48492E / #C98A6A",
+        "observacao": "Dentro de um círculo branco #FFFFFF de ~140px, centralizado no topo"
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#1E1A11",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#443525",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#6A5E4F",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#F2C6AE",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#F5CBB4",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#F3EDE6",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#48492E",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "foto sangrada escurecida com overlay quente (~35-45%) para servir de fundo ao texto",
+      "close de mãos em ação (massagem) em vez de rosto, que gera sensação tátil",
+      "contraste de pares: serif hairline gigante com sans geométrica pequena",
+      "pílulas arredondadas em três estilos: escura sólida, escura com contorno e clara preenchida (CTA)",
+      "headline em caixa baixa com tracking apertado, quase uma ligadura",
+      "logo em selo circular branco no topo",
+      "glow suave atrás da pílula do CTA",
+      "zona inferior vazia reservada para o sticker de link"
+    ],
+    "oferta": "",
+    "copy": {
+      "headlines": [
+        "Seu corpo merece uma pausa"
+      ],
+      "ctas": [
+        "Agende agora sua experiência."
+      ],
+      "padrao": "Kicker de merecimento ('Seu corpo merece'), depois a palavra-benefício em destaque ('uma pausa'), depois uma lista do que está incluído (massagens, rituais, atmosfera) e por fim um CTA imperativo que chama o serviço de 'experiência'"
+    },
+    "fotografia": "Mulher adulta (25-40 anos) de bruços, costas nuas com tatuagem, e mãos de terapeuta com esmalte escuro e vermelho massageando. Close fechado e cortado, sem rostos. Pouca profundidade de campo, com o fundo desfocado. Luz natural lateral suave. Tratamento quente e dessaturado, em tons de pele âmbar e marrom, com sombras esmagadas e grão leve, num visual editorial e analógico.",
+    "funciona": [
+      "O close tátil de mãos na pele comunica o serviço em menos de 1 segundo, sem precisar de texto",
+      "A serif hairline gigante em pêssego dá sofisticação e se separa da foto pelo tamanho, não pela cor",
+      "A hierarquia de pílulas deixa claro o que é contexto, explicação e ação. O CTA claro é o único sólido",
+      "O terço inferior vazio respeita a UI do Stories e a área do sticker de link"
+    ],
+    "enfraquece": [
+      "Não há oferta, preço, vale-presente nem urgência. Para performance, o story só gera desejo e não dá motivo para agir agora",
+      "O tracking negativo na sans cola as palavras ('Massagensterapêuticas', 'rituaisde') e a headline vira 'umna pausa', o que prejudica a leitura em 2 segundos",
+      "O pêssego #F2C6AE está fora do Brand Kit (#C9B791, #A04A2A, #ECE9DF) e briga com o tom de pele, além de o export em 941x1672 não seguir o padrão 1080x1920"
+    ],
+    "nota": 7,
+    "nota_motivo": "A direção de arte é madura e tem cara de marca premium, com foto e tipografia bem casadas. Perde pontos como peça de performance: falta oferta ou gancho de conversão, há erros de espaçamento que atrapalham a leitura e a paleta foge do Brand Kit.",
+    "receita": "Use uma foto sangrada de mãos em ação (massagem, pedras, óleo, toalha) em close sem rosto, com overlay escuro quente de ~40%. Coloque o logo em um círculo branco no topo. Entre 55% e 80% da altura, centralize: um kicker sans em pílula escura ('Você merece'), uma palavra-benefício gigante em serif hairline caixa baixa (≈18% da largura de altura), duas linhas de apoio em caixa contornada e o CTA em pílula clara sólida com a oferta ('Vale-presente a partir de R$X | Agende'). Deixe os 20% inferiores livres para o link.",
+    "adotar": [
+      "Fotos de toque e textura, sem rosto, com tratamento quente e dessaturado",
+      "Uma única palavra-benefício gigante em serif fina, com o restante em sans pequena",
+      "CTA como o único elemento claro e sólido da peça",
+      "Usar #ECE9DF ou #C9B791 do Brand Kit no lugar do pêssego para destaques",
+      "Sempre incluir um gatilho de conversão (vale-presente, horário, preço ou data comemorativa)"
+    ],
+    "evitar": [
+      "Tracking negativo em texto corrido: manter 0 ou mais e espaço normal entre palavras",
+      "Ligaduras e kerning que deformem a headline ('umna')",
+      "Exportar fora de 1080x1920",
+      "Story de performance sem oferta ou motivo para agir agora"
+    ],
+    "tags": [
+      "story",
+      "spa",
+      "bem-estar",
+      "serif-hairline",
+      "foto-sangrada",
+      "pilulas",
+      "close-de-maos",
+      "tom-quente",
+      "agendamento",
+      "premium"
+    ]
+  }
+}

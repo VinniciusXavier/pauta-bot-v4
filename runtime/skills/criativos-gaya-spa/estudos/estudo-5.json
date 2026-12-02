@@ -1,0 +1,172 @@
+{
+  "id": "gaya-spa-es5",
+  "titulo": "Gaya Spa – Dia dos Namorados casal de roupão",
+  "origem": "1080X1350 POST 3.PNG · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/5.jpg",
+  "fundo": "linear-gradient(135deg, #E2C2AC 0%, #DCAD8E 100%)",
+  "cores": [
+    "#DCAD8E",
+    "#E2C2AC",
+    "#3F4A24",
+    "#906646",
+    "#472E18",
+    "#FFFFFF"
+  ],
+  "adotar": [
+    "Fotos reais do espaço com roupão branco e luz quente",
+    "Headline serifada grande em verde-oliva da marca",
+    "Copy em paralelismo de duas frases curtas antes do CTA",
+    "Tarja da data ou ocasião sobreposta ao topo da headline",
+    "Logo em selo circular centralizado no topo"
+  ],
+  "evitar": [
+    "Usar o nome da marca como headline no lugar da oferta",
+    "CTA em tom próximo ao fundo, pois a pílula tem de contrastar (#A04A2A ou #12130A)",
+    "Fundo pêssego e ornamentos 3D genéricos fora do Brand Kit",
+    "Texto de apoio em caixa translúcida de baixo contraste"
+  ],
+  "tags": [
+    "day spa",
+    "dia dos namorados",
+    "casal",
+    "vale-presente",
+    "serif alto contraste",
+    "degradê",
+    "foto real",
+    "sazonal",
+    "bem-estar",
+    "verde-oliva"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Dia dos Namorados casal de roupão",
+    "tipo_peca": "post",
+    "formato_px": "1080x1350",
+    "pecas": 1,
+    "segmento": "Day spa",
+    "objetivo": "venda (reserva/vale-presente de data sazonal)",
+    "conceito": "Casal de roupão num abraço íntimo dentro do spa; o Dia dos Namorados vira motivo para presentear com bem-estar a dois.",
+    "composicao": "Grid central e simétrico em 4:5. A foto ocupa uns 70% da altura (0–950px) e se dissolve num degradê pêssego que sobe da base até mais ou menos y=700. Leitura de cima para baixo: logo em círculo branco (~120px de diâmetro, centralizado em x=540, y=115), depois o rosto do casal no terço superior-central (beijo em ~x=600, y=450), a tarja 'Dia dos namorados' (x=225–635, y=810–845), a headline 'Gaya Spa' sangrando quase a largura toda (x=70–1010, y=830–1060), a caixa de texto translúcida com cantos arredondados (x=65–1010, y=1072–1190) e por fim a pílula de CTA sobreposta à borda inferior da caixa (x=198–876, y=1165–1220). Folhagem verde-escura cortada nos cantos superior direito e inferior esquerdo emoldura a cena na diagonal. Dois objetos 3D dourados (tipo pedra/gota) aparecem nas pontas da headline. Sobra uns 130px de respiro pêssego vazio abaixo do CTA.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serif display de alto contraste e hastes finas (parecida com Gloock/Bodoni Moda; o arquivo é PNG achatado, então confirme no original)",
+        "tamanho_px": 260,
+        "peso_estilo": "Regular, alto contraste, caixa alta e baixa",
+        "cor": "#3F4A24",
+        "observacao": "Usa o nome da marca como headline. O 'G' e o 'p' descem além da linha de base e sobrepõem a tarja. O impacto visual é bom, mas a frase não diz nada sobre a oferta."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica (estilo Montserrat)",
+        "tamanho_px": 30,
+        "peso_estilo": "Regular",
+        "cor": "#FFFFFF",
+        "observacao": "Tarja 'Dia dos namorados' em retângulo verde #3F4A24 com cantos levemente arredondados, encaixada sobre o topo da headline."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica (estilo Montserrat)",
+        "tamanho_px": 30,
+        "peso_estilo": "Regular",
+        "cor": "#FFFFFF",
+        "observacao": "Duas linhas centralizadas dentro de uma caixa marrom translúcida (#472E18 a ~50%) com contorno verde fino. O contraste sobre o pêssego fica no limite."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Sans geométrica (estilo Montserrat)",
+        "tamanho_px": 36,
+        "peso_estilo": "Bold/ExtraBold, caixa alta",
+        "cor": "#FFFFFF",
+        "observacao": "Pílula em degradê caramelo (#906646→#C69471) sem contorno. Como fica próxima demais da cor do fundo, perde destaque."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#DCAD8E",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#E2C2AC",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#3F4A24",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#906646",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#472E18",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      }
+    ],
+    "tecnicas": [
+      "degradê pêssego subindo da base que funde a foto com a área de texto",
+      "headline gigante com o nome da marca sangrando a largura",
+      "tarja sólida sobreposta à headline",
+      "caixa de texto translúcida arredondada com CTA em pílula encaixada na borda",
+      "folhagem verde recortada nos cantos como moldura",
+      "objetos 3D dourados flutuando como ornamento",
+      "logo em selo circular branco no topo central"
+    ],
+    "oferta": "",
+    "copy": {
+      "headlines": [
+        "Gaya Spa",
+        "Dia dos namorados"
+      ],
+      "ctas": [
+        "RESERVE SUA EXPERIÊNCIA"
+      ],
+      "padrao": "Data sazonal + marca. Benefício em paralelismo ('Dois corpos relaxados. Uma conexão renovada.') + verbo de presente ('Presenteie o amor de vocês com…') + CTA de reserva."
+    },
+    "fotografia": "Casal adulto: ela com uns 30 anos, coque e argola dourada; ele com uns 50, grisalho. Os dois usam roupão waffle branco e estão de costas ou perfil, num abraço com o rosto encostado. É uma cena real do spa, com teto de palha, parede branca com fitas de LED verticais e arranjo de helicônias à esquerda. A luz é quente e difusa, o plano é médio fechado do quadril para cima e o tratamento puxa para o pêssego/âmbar com baixa saturação. A expressão de cumplicidade transmite intimidade sem sensualidade explícita.",
+    "funciona": [
+      "A foto real do ambiente com casal de roupão vende a experiência e o espaço ao mesmo tempo",
+      "O paralelismo 'Dois corpos relaxados. Uma conexão renovada.' é curto e emocional",
+      "O degradê integra foto e texto sem caixa dura e mantém o clima acolhedor",
+      "A headline serifada em verde dá status de marca premium"
+    ],
+    "enfraquece": [
+      "Não tem oferta, preço, nem menção a vale-presente ou prazo. A headline gasta o espaço mais nobre com o nome da marca em vez do benefício",
+      "O CTA em caramelo sobre fundo pêssego tem pouco contraste e não salta. A caixa translúcida também deixa o texto de apoio difícil de ler",
+      "O fundo pêssego (#DCAD8E) e os ornamentos 3D dourados fogem do Brand Kit (#48492E, #C9B791, #ECE9DF, #A04A2A) e deixam a peça com cara de template genérico"
+    ],
+    "nota": 6,
+    "nota_motivo": "A foto e o clima estão certos para a data, e a copy de apoio é boa. Mas a peça não tem gancho comercial: falta a oferta (vale-presente/pacote casal), o CTA é fraco e a paleta se desvia da marca.",
+    "receita": "Use uma foto real de casal ou cliente no ambiente Gaya, com o rosto no terço superior, e funda a base num degradê para #ECE9DF ou #C9B791. Escreva a headline em serifa de alto contraste em #48492E com o BENEFÍCIO ou a oferta ('Day Spa a Dois'), deixando o nome da marca no selo. Em seguida, uma linha de apoio em paralelismo e o CTA em pílula sólida #A04A2A com texto branco, mais uma linha de condição ('Vale-presente • compre online').",
+    "adotar": [
+      "Fotos reais do espaço com roupão branco e luz quente",
+      "Headline serifada grande em verde-oliva da marca",
+      "Copy em paralelismo de duas frases curtas antes do CTA",
+      "Tarja da data ou ocasião sobreposta ao topo da headline",
+      "Logo em selo circular centralizado no topo"
+    ],
+    "evitar": [
+      "Usar o nome da marca como headline no lugar da oferta",
+      "CTA em tom próximo ao fundo, pois a pílula tem de contrastar (#A04A2A ou #12130A)",
+      "Fundo pêssego e ornamentos 3D genéricos fora do Brand Kit",
+      "Texto de apoio em caixa translúcida de baixo contraste"
+    ],
+    "tags": [
+      "day spa",
+      "dia dos namorados",
+      "casal",
+      "vale-presente",
+      "serif alto contraste",
+      "degradê",
+      "foto real",
+      "sazonal",
+      "bem-estar",
+      "verde-oliva"
+    ]
+  }
+}

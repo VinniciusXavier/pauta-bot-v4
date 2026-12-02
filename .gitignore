@@ -1,0 +1,34 @@
+# Dependências e saídas de build
+node_modules/
+dist/
+dist-servidor/
+release/
+saida/
+build/conhecimento-*/
+
+# Binários *Craft (.exe do Windows, 400+ MB) — copiados na hora de empacotar
+bin/
+
+# Saídas geradas pelo app (não vão no repositório nem no instalador)
+public/criativos/
+public/videos/
+public/lps/
+public/posts/
+public/fotos/
+public/navegador/
+public/vetores/
+public/documentos/
+public/audios/
+
+# Backups locais
+_backup-*/
+_backup*.ts
+
+# Segredos e coisas da máquina
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

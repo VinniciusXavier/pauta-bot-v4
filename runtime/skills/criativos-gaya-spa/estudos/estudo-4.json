@@ -1,0 +1,172 @@
+{
+  "id": "gaya-spa-es4",
+  "titulo": "Gaya Spa – Mês de Aniversário: cupom Botox + Limpeza de Pele",
+  "origem": "POST GAYA ANIVERSARIO.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/4.jpg",
+  "fundo": "linear-gradient(135deg, #F4CE93 0%, #FBF1E3 100%)",
+  "cores": [
+    "#FBF1E3",
+    "#F4CE93",
+    "#DDAF79",
+    "#8E4A30",
+    "#48492E",
+    "#C9B791"
+  ],
+  "adotar": [
+    "Oferta sempre dentro de um cupom picotado, centralizado e com ~75% da largura",
+    "Só o termo da oferta muda de cor (#48492E), nunca a frase inteira",
+    "Selo circular com linha fina e estrela de 4 pontas como marca de campanha",
+    "CTA em pílula #8E4A30 com sombra e verbo de posse em 1ª pessoa",
+    "Logo gigante sangrando pela borda como assinatura"
+  ],
+  "evitar": [
+    "Balões ou confetes de stock em dourado metálico saturado",
+    "Foto de fundo abaixo de ~30% de opacidade quando ela não comunica nada",
+    "Oferta sazonal sem prazo ou condição escrita",
+    "Fechar a arte sem revisar acentos e sinais soltos"
+  ],
+  "tags": [
+    "gaya-spa",
+    "aniversario",
+    "cupom-picotado",
+    "cross-sell",
+    "estetica",
+    "paleta-terracota-creme",
+    "serif-display",
+    "cta-pilula",
+    "oferta-percentual",
+    "feed-4x5"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Mês de Aniversário: cupom Botox + Limpeza de Pele",
+    "tipo_peca": "ad feed",
+    "formato_px": "1080x1350",
+    "pecas": 1,
+    "segmento": "day spa estética",
+    "objetivo": "venda (cross-sell com desconto)",
+    "conceito": "Um cupom de presente de aniversário: quem compra Botox ganha 50% OFF na Limpeza de Pele.",
+    "composicao": "Coluna única centralizada em 4 blocos verticais. 1) Selo circular no topo, entre y≈0 e 290, com cerca de 32% da largura e centralizado. 2) Cupom picotado no centro óptico, entre y≈370 e 660, com 77% da largura (x≈120–955); é o maior peso visual e a primeira leitura depois do selo. 3) Botão pílula do CTA logo abaixo, entre y≈750 e 840, com ~57% da largura e sombra projetada. 4) Logotipo 'gaya' gigante, cortado pela borda inferior e alinhado à direita, funcionando como assinatura e textura. Balões dourados em diagonal (estrelas no canto superior direito, balões redondos no inferior esquerdo) emolduram a peça e levam o olho em Z até o centro. Ao fundo, foto de rosto em close com opacidade ~10–15%, quase marca d'água, só na metade de cima. Há bastante respiro entre o CTA e o rodapé (~150px) e todo o texto é centralizado.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serif display de traço art nouveau, terminais curvos e 'e' com barra inclinada (família não identificada na ficha; parecida com Kaftan/Bogart/Gloock)",
+        "tamanho_px": 88,
+        "peso_estilo": "Regular, 3 linhas centralizadas, entrelinha ~1.0",
+        "cor": "#8E4A30",
+        "observacao": "O termo da oferta '50% OFF' muda de cor para verde-oliva #48492E e não ganha mais peso, só cor. Tem um sinal estranho (acento ou apóstrofo) sobre o 'na' da 2ª linha que parece erro de diagramação."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Serif de alto contraste e condensada (tipo Cormorant/Bodoni Light) em 'ANIVERSÁRIO'",
+        "tamanho_px": 52,
+        "peso_estilo": "Light, caixa-alta",
+        "cor": "#8E4A30",
+        "observacao": "Fica no meio do selo circular, cercado por linha fina de 1–2px e duas estrelinhas de 4 pontas."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Sans geométrica (tipo Montserrat/Josefin Sans) em 'MÊS DE' e 'GAYA SPA'",
+        "tamanho_px": 24,
+        "peso_estilo": "Light/Regular, caixa-alta, tracking ~300",
+        "cor": "#8E4A30",
+        "observacao": "Faz o contraponto do serif condensado dentro do selo."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "A mesma serif display da headline",
+        "tamanho_px": 40,
+        "peso_estilo": "Regular, caixa-alta, tracking apertado",
+        "cor": "#FBF1E3",
+        "observacao": "Texto claro sobre pílula #8E4A30 com raio total e sombra difusa escura (~30% de opacidade, deslocada para baixo)."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#FBF1E3",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#F4CE93",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#DDAF79",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#8E4A30",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#48492E",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#C9B791",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "Cupom com borda picotada (selo postal) e degradê horizontal #DDAF79 → #FED98A",
+      "Palavra da oferta em cor de contraste (verde-oliva) dentro de uma headline marrom",
+      "Selo circular de campanha com linha fina e estrelinhas de 4 pontas",
+      "Balões metálicos dourados recortados (PNG 3D) nos cantos opostos, em diagonal",
+      "Logotipo gigante sangrando pela borda inferior como assinatura",
+      "Foto de rosto em close quase transparente como textura de fundo",
+      "Botão pílula com sombra projetada para parecer clicável"
+    ],
+    "oferta": "Compre Botox e ganhe 50% OFF na Limpeza de Pele (campanha do Mês de Aniversário Gaya Spa; sem prazo nem condições escritas)",
+    "copy": {
+      "headlines": [
+        "Compre Botox e ganhe 50% OFF na Limpeza de Pele.",
+        "Mês de Aniversário Gaya Spa"
+      ],
+      "ctas": [
+        "GARANTIR MEU DESCONTO!"
+      ],
+      "padrao": "Selo da ocasião + 'Compre [serviço âncora] e ganhe [X% OFF] no [serviço complementar]' + CTA de posse em 1ª pessoa ('Garantir meu…')"
+    },
+    "fotografia": "Close lateral de um rosto feminino adulto (~30–40 anos), de olhos fechados e relaxado, com mão tocando a face (gesto de procedimento). Luz suave e difusa, sem contraste. A foto foi dessaturada e clareada até sobrar quase só textura (~10–15% de opacidade) sobre o creme e não carrega informação. Os únicos elementos 'fotográficos' fortes são os balões metálicos de stock em 3D.",
+    "funciona": [
+      "A oferta está inteira em uma frase dentro de um cupom: dá para entender em 2 segundos",
+      "Cor só na oferta (#48492E sobre marrom) cria um ponto de foco sem pesar",
+      "A paleta creme, caramelo e terracota segura o tom premium de spa mesmo numa promoção",
+      "O CTA em 1ª pessoa, num botão com cara de clicável, puxa a ação"
+    ],
+    "enfraquece": [
+      "Os balões de stock em dourado metálico saturado (#F4CE93 brilhante) puxam a peça para festa infantil e brigam com o tom sofisticado do spa",
+      "A foto de fundo está tão apagada que não mostra nem o resultado nem o procedimento; falta pele, falta rosto, falta prova",
+      "Não há prazo, preço nem 'válido até' (a urgência do mês não aparece), e tem um sinal solto sobre o 'na' que parece erro"
+    ],
+    "nota": 6,
+    "nota_motivo": "A oferta é clara e bem hierarquizada, e o cupom é um bom recurso. Perde pontos pelos balões genéricos que baixam o posicionamento, pela foto inútil, pela falta de urgência ou prazo e por um erro de diagramação visível.",
+    "receita": "Fundo #FBF1E3 com um selo circular da campanha no topo (serif condensada + sans com tracking largo). No centro, um cupom picotado em degradê caramelo com a oferta em serif display #8E4A30 em 3 linhas e o número do desconto em #48492E. Abaixo, uma pílula #8E4A30 com CTA em 1ª pessoa e o logo gigante sangrando no rodapé. Troque os balões por um elemento do próprio spa (folhagem, toalha, pedras, laço de vale-presente) e use uma foto de pele real com pelo menos 40% de presença.",
+    "adotar": [
+      "Oferta sempre dentro de um cupom picotado, centralizado e com ~75% da largura",
+      "Só o termo da oferta muda de cor (#48492E), nunca a frase inteira",
+      "Selo circular com linha fina e estrela de 4 pontas como marca de campanha",
+      "CTA em pílula #8E4A30 com sombra e verbo de posse em 1ª pessoa",
+      "Logo gigante sangrando pela borda como assinatura"
+    ],
+    "evitar": [
+      "Balões ou confetes de stock em dourado metálico saturado",
+      "Foto de fundo abaixo de ~30% de opacidade quando ela não comunica nada",
+      "Oferta sazonal sem prazo ou condição escrita",
+      "Fechar a arte sem revisar acentos e sinais soltos"
+    ],
+    "tags": [
+      "gaya-spa",
+      "aniversario",
+      "cupom-picotado",
+      "cross-sell",
+      "estetica",
+      "paleta-terracota-creme",
+      "serif-display",
+      "cta-pilula",
+      "oferta-percentual",
+      "feed-4x5"
+    ]
+  }
+}

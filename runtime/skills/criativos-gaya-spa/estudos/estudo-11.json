@@ -1,0 +1,188 @@
+{
+  "id": "gaya-spa-es11",
+  "titulo": "Gaya Spa – Pausa sensorial com headline display rosé",
+  "origem": "POST 1.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/11.jpg",
+  "fundo": "linear-gradient(135deg, #74695B 0%, #211D11 100%)",
+  "cores": [
+    "#211D11",
+    "#74695B",
+    "#3E352D",
+    "#EFC3AE",
+    "#F2C9B4",
+    "#F3EEE6"
+  ],
+  "adotar": [
+    "Headline de no máximo 2 palavras em display de alto contraste, minúscula, ocupando 65–70% da largura",
+    "Rosto de olhos fechados no terço central e mãos da terapeuta entrando pela borda",
+    "Degradê da foto para cor sólida da marca no lugar de caixa sobre a foto",
+    "Logo em selo circular centralizado no topo",
+    "CTA em pill único com verbo e destino claro"
+  ],
+  "evitar": [
+    "Pêssego/rosé fora do Brand Kit: trocar por #C9B791 ou #ECE9DF",
+    "Empilhar mais de 3 camadas de texto ou mais de 1 tipo de caixa",
+    "Tracking negativo no texto corrido Light",
+    "CTA sem oferta ou sem canal (vale-presente/site)"
+  ],
+  "tags": [
+    "day spa",
+    "massagem",
+    "bem-estar",
+    "luz de velas",
+    "headline display",
+    "degradê para cor sólida",
+    "pill CTA",
+    "post 4:5",
+    "premium",
+    "agendamento"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Pausa sensorial com headline display rosé",
+    "tipo_peca": "post",
+    "formato_px": "1122x1402 (proporção 4:5, equivale a 1080x1350)",
+    "pecas": 1,
+    "segmento": "Day spa",
+    "objetivo": "Agendamento (lead/venda de experiência)",
+    "conceito": "Mostrar o momento exato do relaxamento (olhos fechados sob as mãos da terapeuta) e transformar o descanso numa 'pausa' que a pessoa merece.",
+    "composicao": "Divisão vertical em 2 blocos. Os 60% de cima são foto de ambiente com o rosto da cliente no centro óptico (y≈570, levemente à esquerda), as mãos entram pela direita e puxam o olhar até o rosto. Os 40% de baixo são uma área de texto criada por um degradê da foto para um taupe chapado (#6E6458 → #7A6F63). Tudo centralizado no eixo x=561. Leitura: logo em selo circular branco no topo (Ø≈135px, y≈125) → rosto → pill 'Seu corpo merece' → headline gigante 'uma pausa' (≈68% da largura) → caixa de apoio → pill de CTA. Margem lateral útil de ≈170px no bloco de texto. Os elementos de texto quase se encostam (gaps de 15–30px) e sobra respiro só embaixo do CTA (≈95px).",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Display sans de alto contraste com ascendentes e descendentes longas (estilo Glamour/Bigilla Sans/Hatton). Não veio na ficha, confirmar no arquivo aberto",
+        "tamanho_px": 170,
+        "peso_estilo": "Regular, minúsculas, traço fino x grosso, tracking apertado",
+        "cor": "#EFC3AE",
+        "observacao": "É a assinatura da peça. A descendente do 'p' invade a caixa de apoio e costura os dois blocos. Usar só com 1–2 palavras."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica (Montserrat/Poppins) – inferido",
+        "tamanho_px": 36,
+        "peso_estilo": "Light, sentence case",
+        "cor": "#F3EEE6",
+        "observacao": "Pré-headline 'Seu corpo merece' dentro de um pill #4A4038 com ~70% de opacidade. Faz a ponte de leitura até a headline."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica (Montserrat/Poppins) – inferido",
+        "tamanho_px": 28,
+        "peso_estilo": "Light, tracking negativo, 2 linhas centralizadas",
+        "cor": "#F3EEE6",
+        "observacao": "Fica numa caixa arredondada #3E352D (raio ≈24px) para garantir contraste. O tracking está apertado demais e as palavras grudam ('uma atmosfera que')."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Sans geométrica (Montserrat/Poppins) – inferido",
+        "tamanho_px": 32,
+        "peso_estilo": "Bold/ExtraBold, tracking negativo",
+        "cor": "#3B3A28",
+        "observacao": "Pill #F2C9B4 com leve brilho externo. Texto em oliva escuro, próximo de #48492E do Brand Kit."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Serif + script do logotipo (gaya / SPA)",
+        "tamanho_px": 30,
+        "peso_estilo": "Logo",
+        "cor": "#48492E",
+        "observacao": "'gaya' em oliva, 'SPA' em pêssego dentro de um círculo branco #FFFFFF. É o único branco puro da peça."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#211D11",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#74695B",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#3E352D",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#EFC3AE",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#F2C9B4",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#F3EEE6",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#48492E",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#967A61",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "degradê da foto para cor chapada criando zona de texto",
+      "headline display gigante em minúsculas",
+      "descendente da headline sobreposta à caixa de apoio",
+      "pré-headline em pill translúcido",
+      "texto de apoio em caixa arredondada escura semitransparente",
+      "CTA em pill pêssego com glow suave",
+      "logo em selo circular branco no topo",
+      "foto quente à luz de velas com vapor de difusor"
+    ],
+    "oferta": "",
+    "copy": {
+      "headlines": [
+        "Seu corpo merece uma pausa"
+      ],
+      "ctas": [
+        "Agende agora sua experiência."
+      ],
+      "padrao": "[Sujeito + 'merece'] + [benefício emocional em 1–2 palavras, gigante] → apoio listando serviço + atmosfera → CTA imperativo 'Agende agora' + 'experiência'"
+    },
+    "fotografia": "Mulher de 35–45 anos de bruços na maca, olhos fechados e sorriso leve, recebendo massagem nos ombros. As mãos da terapeuta entram pelo canto superior direito e a terapeuta não aparece. Plano médio, ângulo levemente frontal. Luz quente e baixa (≈2700K) de velas e vasos de cobre, fundo de madeira escura com toalhas enroladas, folhagem e vapor de difusor. Tratamento âmbar/sépia, pele dourada, sombras marrons profundas. Estética de imagem gerada por IA ou banco premium.",
+    "funciona": [
+      "A expressão de entrega (olhos fechados, sorriso) vende o resultado emocional antes de qualquer texto",
+      "A headline 'uma pausa' em display gigante cria hierarquia clara e um tom premium",
+      "A luz de velas e o cobre constroem uma atmosfera de spa sem precisar explicar",
+      "O degradê para taupe integra foto e texto sem corte seco"
+    ],
+    "enfraquece": [
+      "O pêssego #EFC3AE e o taupe não estão no Brand Kit (#48492E, #C9B791, #A04A2A, #ECE9DF), então a peça se afasta da identidade da Gaya",
+      "Sobram 4 camadas de texto empilhadas e 3 tipos de caixa (pill, caixa, pill), o que pesa o bloco inferior e aperta os espaçamentos",
+      "Não há gancho comercial (vale-presente, preço, ritual específico), e o CTA genérico não diz onde agendar (link/bio/site)"
+    ],
+    "nota": 7,
+    "nota_motivo": "Conceito e foto fortes, com hierarquia legível no feed. Perde pontos por desviar da paleta da marca, pelo excesso de contêineres de texto e pela ausência de oferta ou próximo passo concreto num cliente que vende por WooCommerce.",
+    "receita": "Foto quente de cliente em estado de relaxamento (olhos fechados) ocupando os 60% de cima e degradê para cor chapada da marca (#48492E ou #12130A) nos 40% de baixo. Pré-headline curta em pill + 1–2 palavras de benefício em display gigante minúscula em #C9B791 ou #ECE9DF. Uma linha de apoio sem caixa e CTA em pill #A04A2A com ação concreta ('Presenteie com um vale', 'Agende pelo site').",
+    "adotar": [
+      "Headline de no máximo 2 palavras em display de alto contraste, minúscula, ocupando 65–70% da largura",
+      "Rosto de olhos fechados no terço central e mãos da terapeuta entrando pela borda",
+      "Degradê da foto para cor sólida da marca no lugar de caixa sobre a foto",
+      "Logo em selo circular centralizado no topo",
+      "CTA em pill único com verbo e destino claro"
+    ],
+    "evitar": [
+      "Pêssego/rosé fora do Brand Kit: trocar por #C9B791 ou #ECE9DF",
+      "Empilhar mais de 3 camadas de texto ou mais de 1 tipo de caixa",
+      "Tracking negativo no texto corrido Light",
+      "CTA sem oferta ou sem canal (vale-presente/site)"
+    ],
+    "tags": [
+      "day spa",
+      "massagem",
+      "bem-estar",
+      "luz de velas",
+      "headline display",
+      "degradê para cor sólida",
+      "pill CTA",
+      "post 4:5",
+      "premium",
+      "agendamento"
+    ]
+  }
+}

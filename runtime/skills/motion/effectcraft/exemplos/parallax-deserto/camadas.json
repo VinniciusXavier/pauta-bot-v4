@@ -1,0 +1,45 @@
+{
+  "foto": "foto.png",
+  "largura": 1152,
+  "altura": 2048,
+  "camDist": 1500.0,
+  "camadas": [
+    {
+      "arquivo": "layer_00_longe.png",
+      "profundidade": 0.004,
+      "z": 1393.8,
+      "escalaPct": 192.9,
+      "pixels": 1034793
+    },
+    {
+      "arquivo": "layer_01_meio1.png",
+      "profundidade": 0.42,
+      "z": 811.7,
+      "escalaPct": 154.1,
+      "pixels": 130634
+    },
+    {
+      "arquivo": "layer_02_meio2.png",
+      "profundidade": 0.676,
+      "z": 453.1,
+      "escalaPct": 130.2,
+      "pixels": 171163
+    },
+    {
+      "arquivo": "layer_03_meio3.png",
+      "profundidade": 0.881,
+      "z": 166.9,
+      "escalaPct": 111.1,
+      "pixels": 366047
+    },
+    {
+      "arquivo": "layer_04_perto.png",
+      "profundidade": 0.988,
+      "z": 17.5,
+      "escalaPct": 101.2,
+      "pixels": 656659
+    }
+  ],
+  "dollyMaxPx": 428.1,
+  "dica": "camera x de -dolly/2 a +dolly/2, Point of Interest acompanhando, ease in-out; z da camera = -camDist"
+}

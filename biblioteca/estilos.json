@@ -1,0 +1,3180 @@
+{
+ "schema": "agencia/biblioteca-estilos@1",
+ "origem": "Estudo de criativos V4 Borges&Co (C:/estudos-criativos), 30/11/2026",
+ "familias": {
+  "A": "Neon industrial",
+  "B": "Saúde clara e acolhedora",
+  "C": "Preto e amarelo (alerta/varejo)",
+  "D": "Cor institucional chapada + palavra gigante",
+  "E": "Clean de produto em off-white",
+  "G": "Varejo de oferta agressivo",
+  "H": "Luxo editorial",
+  "I": "Especialista/autoridade pessoal",
+  "J": "Saúde sensível",
+  "K": "Evento/infoproduto"
+ },
+ "estilos": [
+  {
+   "id": "social-media-magna-tech",
+   "cliente": "Magna Tech",
+   "segmento": "impressoras DTF / sublimação, B2B",
+   "pasta": "Social Media",
+   "familia": "A. Neon industrial",
+   "palavras": [
+    "impressoras",
+    "magna",
+    "sublimacao",
+    "tech"
+   ],
+   "paleta": [
+    "#00FD0C",
+    "#8BF900",
+    "#3FFF3F",
+    "#0E310E",
+    "#083D06",
+    "#214720"
+   ],
+   "estilo": "Paleta: verde-neon `#00FD0C` (destaque e CTA; variações `#8BF900`, `#3FFF3F`) · verde-escuro de fundo `#0E310E` / `#083D06` / `#214720` · branco `#FFFFFF` · quase-preto `#121311` (texto dentro do botão verde). Variante clara (2026): fundo `#EBFFEC`/branco com título preto e palavra-chave em verde `#6BF570`. Fontes: Morganite Black (título condensado ultra-alto, caixa alta; 100–540 pt) + Montserrat (Bold/Regular/Italic para apoio, 32–60 pt). Nos posts 2026 o apoio parece uma geométrica (Montserrat/Sora). Hierarquia/composição: título gigante condensado empilhado em 2–4 linhas, uma ou duas palavras trocadas para verde-neon (ou em itálico \"REAL\"); linha de apoio curta; botão retangular verde-neon com texto escuro em caixa alta (\"GARANTA SEU LUCRO\", \"FALE AGORA COM UM ESPECIALISTA\"). Logo \"MAGNA TECH\" pequeno no topo centralizado. Carrossel panorâmico (PSD 4320×1350 = 4 slides) com grupos `0"
+  },
+  {
+   "id": "social-media-laboratorio-oswaldo-cruz",
+   "cliente": "Laboratório Oswaldo Cruz (Juína)",
+   "segmento": "laboratório de análises clínicas",
+   "pasta": "Social Media",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "analises",
+    "clinicas",
+    "cruz",
+    "exames",
+    "juina",
+    "laboratorio",
+    "oswaldo",
+    "saude"
+   ],
+   "paleta": [
+    "#F8560D",
+    "#D56125",
+    "#DB6B2F",
+    "#002A26",
+    "#18332F",
+    "#103630"
+   ],
+   "estilo": "Paleta: laranja `#F8560D` / `#D56125` / `#DB6B2F` (dominante) · verde-petróleo escuro `#002A26` / `#18332F` / `#103630` · branco e creme `#FFF7F2` / `#FFEEE7`. 2025 usava verde-sálvia `#BCC9AC` / `#D0DEBC` + teal `#45CABB`. Campanhas temáticas trocam o acento: rosa `#E777AB` (Outubro Rosa), azul (Novembro Azul). Fontes: Inter (Bold/ExtraBold/SemiBold, Italic) em tudo; título em sentence case, peso 700–800, entrelinha apertada. Script manuscrito só em datas (\"feliz dia do *cliente*\"). Hierarquia/composição: título 2–4 linhas com 1–2 palavras em laranja; corpo curto Inter Regular; CTA botão retangular pequeno (laranja ou petróleo) \"Agende sua coleta\", \"Entre em contato conosco\". Grandes círculos/arcos laranja cortando as bordas; palavra gigante vazada/cortada no rodapé (\"ação\", \"hep\"). Logo \"6C Laboratório Oswaldo Cruz Juína\" no topo ou rodapé. Foto: banco de imagem/IA de pessoas (médico, "
+  },
+  {
+   "id": "social-media-magna-fit",
+   "cliente": "Magna Fit",
+   "segmento": "equipamentos de academia, B2B (\u0001",
+   "pasta": "Social Media",
+   "familia": "A. Neon industrial",
+   "palavras": [
+    "academia",
+    "equipamentos",
+    "magna"
+   ],
+   "paleta": [
+    "#00FF00",
+    "#00B300",
+    "#2EBF2F",
+    "#00302C",
+    "#002A26",
+    "#000C01"
+   ],
+   "estilo": "Paleta: verde-neon `#00FF00` / `#00B300` / `#2EBF2F` · verde muito escuro/petróleo `#00302C` / `#002A26` · preto esverdeado `#000C01` / `#1C201C` · branco. Datas: amarelo/verde Brasil. Fontes: Orbitron Black (título tech, caixa alta, larga) + Montserrat Italic/BoldItalic (apoio, com palavras-chave em verde). Algumas peças usam grotesca extra-black (tipo Archivo Black) em blocos \"PER/FOR/MAN/CE\". Hierarquia/composição: título em caixa alta em linhas curtas alternando branco/verde (\"MAIS CONFORTO, MAIS RESULTADOS, MAIS LUCRO!\"); \"+/–\" como ícones tipográficos; texto apoio itálico; CTA em botão de contorno arredondado (\"FALE COM A GENTE\", \"SALVE PARA NÃO ESQUECER\"). Seta diagonal fina ↗ como assinatura. Logo \"equipamentos magnafit\" pequeno. Foto: equipamento recortado (render do catálogo, ex. \"MF-C121 Extensora\") ou ambiente de academia escuro com luzes neon verdes; overlay verde e granulaç"
+  },
+  {
+   "id": "social-media-hubs-contabilidade",
+   "cliente": "Hubs Contabilidade",
+   "segmento": "contabilidade digital para PME",
+   "pasta": "Social Media",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "contabilidade",
+    "digital",
+    "hubs"
+   ],
+   "paleta": [
+    "#FEDA0A",
+    "#FCD70B",
+    "#F5DC34",
+    "#1D1B12",
+    "#231F10",
+    "#212119"
+   ],
+   "estilo": "Paleta: amarelo `#FEDA0A` / `#FCD70B` / `#F5DC34` (marca) · preto quente `#1D1B12` / `#231F10` / `#212119` · branco · bege `#E1DDC7` em peças de vídeo. Fontes: Nexa (Black + ExtraLight) no PSD de reels; posts estáticos usam geométrica larga e redonda tipo Nexa/Gilroy Black em sentence case. Hierarquia/composição: logo \"Hub$\" (o \"s\" é uma moeda amarela) centralizado no topo; título 2–3 linhas, palavra-chave em amarelo; apoio pequeno; CTA pílula amarela com texto preto + seta (\"Fale com nossos especialistas! >\", \"Quero uma proposta\"). Meia-lua/círculo amarelo gigante no rodapé ou na borda, linha fina amarela curva cruzando. Foto: forte presença de gente da equipe (fotos de estúdio com fundo escuro, luz lateral, câmera Sony .ARW) para capas de Reels; mockup de notebook com gráfico; objetos 3D amarelos (moeda) desfocados. Recorrentes: capa de Reels = retrato + caixa de vidro escura com borda"
+  },
+  {
+   "id": "social-media-hospital-sao-francisco",
+   "cliente": "Hospital São Francisco",
+   "segmento": "HSF, Campo Formoso",
+   "pasta": "Social Media",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "campo",
+    "formoso",
+    "francisco",
+    "hospital"
+   ],
+   "paleta": [
+    "#01426F",
+    "#013764",
+    "#003361",
+    "#00A7F3",
+    "#01A7F2",
+    "#0A9FE6"
+   ],
+   "estilo": "Paleta: azul-marinho `#01426F` / `#013764` / `#003361` · azul-ciano `#00A7F3` / `#01A7F2` / `#0A9FE6` · branco · azul-claro `#64BDDC`. Datas mudam acento (lilás `#EDDFFF`/`#624661` Novembro Roxo/prematuros). Fontes: Montserrat (Bold para título, MediumItalic para nomes/especialidades, ExtraBold); script manuscrito em palavras emocionais (\"humanizado\"). Hierarquia/composição: título sentence-case azul/branco 2–3 linhas com palavra destacada em ciano; palavra gigante cortada na base (\"oncologia\", \"novembro\", \"trombose\") como textura; botão quadrado com seta →. Peça fixa \"Agenda da Semana\": carrossel 8640×1350 (8 slides) com título \"Dia DD/MM\" e grade de cartões ciano por médico (\"Dr. Nome – Especialidade\"). Foto: fotos reais do hospital/equipe (smart objects de celular) + stock de pacientes; sobreposição de textura de ruído; recorte em retângulo ocupando metade superior. Recorrentes: logo "
+  },
+  {
+   "id": "social-media-templates-prontos",
+   "cliente": "TEMPLATES PRONTOS",
+   "segmento": "zips de PSD editável comprados, por segmento",
+   "pasta": "Social Media",
+   "familia": null,
+   "palavras": [
+    "comprados",
+    "editavel",
+    "prontos",
+    "segmento",
+    "templates",
+    "zips"
+   ],
+   "paleta": [
+    "#1E5BE8",
+    "#FFC800",
+    "#B5E61D",
+    "#F26522"
+   ],
+   "estilo": "Segmentos: advocacia, clínica, banco/maquininha, autoescola, contabilidade, curso/odonto, PVC/construção, energia solar, idiomas, elevador, academia, imobiliária, madeireira, escola. Subpastas por cliente guardam os templates usados como base (Hubs, Incasa, ProEducação, Escal, adm.doctor, Mlabb, Brasil PVC, Catarinaço). Padrão comum (é o \"DNA\" de onde os clientes V4 partem): pessoa de stock recortada sorrindo/apontando ocupando 50–60% da peça · card arredondado de cor sólida com título 3–4 linhas · palavra-chave em cor de destaque ou bold · rodapé com \"SUALOGO\", telefone, endereço, ícones sociais · palavra gigante cortada no fundo (\"escola\", \"auto escola\"). Paletas típicas: azul royal `#1E5BE8` + branco (contabilidade, clínica, banco); amarelo `#FFC800` + preto/azul (autoescola, escola, PVC); verde-lima `#B5E61D` + verde escuro (solar); laranja `#F26522` (imobiliária); neon verde 3D (fit"
+  },
+  {
+   "id": "social-media-v4-borges-co",
+   "cliente": "V4 Borges & Co",
+   "segmento": "perfil próprio da unidade",
+   "pasta": "Social Media",
+   "familia": null,
+   "palavras": [
+    "borges",
+    "perfil",
+    "proprio",
+    "unidade"
+   ],
+   "paleta": [
+    "#E9100B",
+    "#FE0008",
+    "#FB1A15",
+    "#2D2D2D",
+    "#F1DCDC"
+   ],
+   "estilo": "Paleta: vermelho V4 `#E9100B` / `#FE0008` / `#FB1A15` · grafite `#2D2D2D` · branco · rosa-claro `#F1DCDC` (marca-texto atrás do destaque). Fontes: Morganite Black/Bold (título condensado caixa alta) + Montserrat Regular/Bold (apoio). Composição: carrossel 5 slides (PSD 5400×1350) alternando fundos branco / grafite / vermelho; logo \"V4 Borges&Co\" no topo à esquerda + contador \"1/5\" à direita; título gigante com trecho em vermelho sobre faixa rosa; pílula vermelha com subtítulo; \"Arraste para saber mais\" + gesto; listas com bolinha vermelha numerada (\"ERRO #1\"). Foto: fotos de equipe de estúdio, fundo vermelho com o \"4\" da V4 gigante, roupa preta/social; eventos (NRR Day, premiações) com luz vermelha. Formatos: carrossel 1080×1350, story/podcast 1080×1920, PPT 1920×1080 (aniversários, contratações), muitos vídeos (cortes de podcast, NRR). Tom: consultivo-provocativo de marketing (\"Por que "
+  },
+  {
+   "id": "social-media-minha-casa-solar",
+   "cliente": "Minha Casa Solar",
+   "segmento": "bombas, kits e inversores solares, e-commerce",
+   "pasta": "Social Media",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "bombas",
+    "casa",
+    "commerce",
+    "inversores",
+    "kits",
+    "minha",
+    "solar",
+    "solares"
+   ],
+   "paleta": [
+    "#FFDA3E",
+    "#F9E54A",
+    "#EFFF00",
+    "#009D7F",
+    "#296345"
+   ],
+   "estilo": "Paleta: amarelo `#FFDA3E`/`#F9E54A`, amarelo-lima `#EFFF00`, verde `#009D7F`/`#296345`, preto nas ofertas de Black Friday. Fonte: Neulis Alt (Black/Bold/Regular). É varejo de oferta: produto recortado e preço gigante (\"R$1.189,01 no pix\"), selo \"X\" de comparação, título 2 cores. Formatos 1080×1350, carrossel 3240×1350, mailing 1000×1000, banner 1080×540. Tom: promo, urgência (\"Última chance de garantir preço de Black\"). Nomes: `ANO/MM. Mês/SEMANA N/…psd`, `SM SEMANA N.psd`."
+  },
+  {
+   "id": "social-media-adm-doctor",
+   "cliente": "adm.doctor",
+   "segmento": "gestão financeira/contábil para médicos PJ",
+   "pasta": "Social Media",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "contabil",
+    "doctor",
+    "financeira",
+    "gestao",
+    "medicos"
+   ],
+   "paleta": [
+    "#0F1F30",
+    "#3F9BA9",
+    "#456B7D",
+    "#82B4BD"
+   ],
+   "estilo": "Paleta: azul-marinho `#0F1F30`, teal `#3F9BA9`/`#456B7D`/`#82B4BD`, branco. Fonte: Inter (Bold/Italic/Light). Círculos teal grandes cortando o quadro, palavra gigante vazada, numeração \"01/02\", objetos 3D (porquinho com estetoscópio, escudo com check) e mockup do app no celular. Título com 1 palavra gigante (\"ATRASA\"). CTA pílula escura \"Baixe o APP da adm.doctor!\". Nomes: `MM.MÊS/DD.MM/EDITÁVEL/SM_DD.MM.psd` (mesmo padrão do Lab Oswaldo Cruz)."
+  },
+  {
+   "id": "social-media-brasil-pvc",
+   "cliente": "Brasil PVC",
+   "segmento": "forros/drywall/ambientes",
+   "pasta": "Social Media",
+   "familia": "A. Neon industrial",
+   "palavras": [
+    "ambientes",
+    "brasil",
+    "drywall",
+    "forros"
+   ],
+   "paleta": [
+    "#0D221D",
+    "#011C17",
+    "#00A336",
+    "#02A242",
+    "#FAE44E"
+   ],
+   "estilo": "Paleta: verde-floresta escuro `#0D221D`/`#011C17`, verde vivo `#00A336`/`#02A242`, amarelo da logo `#FAE44E`, bege de ambiente. Composição: ambiente decorado (foto) + bloco verde, número/ano gigante cortado (\"2025\", \"13º\"), sentence case branco com destaque verde/amarelo, botão de contorno amarelo. Nomes: `[DDMM] Título longo/Carrossel_Titulo-Hifens_0N.jpg`, `Feed_Titulo.jpg`."
+  },
+  {
+   "id": "social-media-arca-brindes",
+   "cliente": "Arca Brindes",
+   "segmento": "brindes personalizados",
+   "pasta": "Social Media",
+   "familia": "E. Clean de produto em off-white",
+   "palavras": [
+    "arca",
+    "brindes",
+    "personalizados"
+   ],
+   "paleta": [
+    "#F9F9F9",
+    "#F48011",
+    "#CB711D"
+   ],
+   "estilo": "Paleta: fundo off-white `#F9F9F9`, laranja `#F48011`/`#CB711D`, preto. Fontes: Poppins (Bold/Regular/Light) + Alex Brush (script laranja: \"estratégia vencedora?\"). Produto (canecas, canetas) recortado com sombra; ícones ✗/✓ comparativos; carrossel didático de técnicas (\"SUBLIMAÇÃO\", \"TAMPOGRAFIA\")."
+  },
+  {
+   "id": "social-media-mlabb",
+   "cliente": "Mlabb",
+   "segmento": "laboratório de cosméticos/suplementos terceirizado",
+   "pasta": "Social Media",
+   "familia": null,
+   "palavras": [
+    "cosmeticos",
+    "laboratorio",
+    "mlabb",
+    "suplementos",
+    "terceirizado"
+   ],
+   "paleta": [
+    "#00C427",
+    "#72C946",
+    "#245891",
+    "#173444"
+   ],
+   "estilo": "Paleta: verde `#00C427`/`#72C946`, azul `#245891`/`#173444`. Fontes: Baloo 2 ExtraBold + Bai Jamjuree. Capas de destaque em gradiente azul→verde com ícone branco; card escuro arredondado sobre foto de laboratório; palavra quebrada \"TEN/DÊN/CIA\"."
+  },
+  {
+   "id": "social-media-catarinaco",
+   "cliente": "Catarinaço",
+   "segmento": "telhas metálicas/termoacústicas",
+   "pasta": "Social Media",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "catarinaco",
+    "metalicas",
+    "telhas",
+    "termoacusticas"
+   ],
+   "paleta": [
+    "#00837C",
+    "#198981",
+    "#FFB600",
+    "#F8B304",
+    "#FFF0CC"
+   ],
+   "estilo": "Paleta: teal `#00837C`/`#198981`, amarelo `#FFB600`/`#F8B304`, creme `#FFF0CC`. Fonte: Montserrat (Black/ExtraBold/Medium/Italic). Cantos com blocos amarelos, mockup de celular com mensagens/timeline, cards brancos com ícone amarelo, setas \">>>>\". Carrossel 5800×1350 (\"3 Mitos sobre Telhas Metálicas\"). Tom técnico-industrial (\"Tecnologia não é argumento. É critério técnico.\")."
+  },
+  {
+   "id": "social-media-gb-advogados",
+   "cliente": "GB Advogados",
+   "segmento": "recuperação de dívidas",
+   "pasta": "Social Media",
+   "familia": null,
+   "palavras": [
+    "advogados",
+    "dividas",
+    "recuperacao"
+   ],
+   "paleta": [
+    "#124849",
+    "#356462",
+    "#CBB37F"
+   ],
+   "estilo": "Paleta: verde-petróleo `#124849`/`#356462`, dourado `#CBB37F`. Fontes: Kanit (Bold/Regular) + Montserrat BoldItalic. Foto de advogado com overlay petróleo, título caixa alta branco/dourado. Tom sóbrio."
+  },
+  {
+   "id": "social-media-vaio-comercial",
+   "cliente": "Vaio Comercial",
+   "segmento": "distribuidor de aço",
+   "pasta": "Social Media",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "comercial",
+    "distribuidor",
+    "vaio"
+   ],
+   "paleta": [
+    "#B10015",
+    "#A10014",
+    "#0E0002"
+   ],
+   "estilo": "Paleta: vermelho `#B10015`/`#A10014`, preto `#0E0002`, branco. Sentence case bold branco com palavra em vermelho, foto (contêiner, aperto de mão) com overlay vermelho/preto, número grande (\"13,5%\"), botão preto. Tom B2B de dados de mercado (antidumping, glossário). Nomes: `images/Titulo-Hifens_Carrossel_0N.jpg`, `Titulo_Feed.jpg`."
+  },
+  {
+   "id": "social-media-escal",
+   "cliente": "Escal",
+   "segmento": "elevadores e escadas rolantes",
+   "pasta": "Social Media",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "elevadores",
+    "escadas",
+    "escal",
+    "rolantes"
+   ],
+   "paleta": [
+    "#00A8CA",
+    "#00ACD4",
+    "#316F9E"
+   ],
+   "estilo": "Paleta: ciano `#00A8CA`/`#00ACD4`, azul `#316F9E`, branco. Título caixa alta extra-bold branco, card arredondado ciano sobre foto de elevador, palavra \"ESCAL\"/\"ECONO\" gigante cortada, botão azul com seta. Séries \"MITO X VERDADE\", \"CHECKLIST\"."
+  },
+  {
+   "id": "social-media-proeducacao",
+   "cliente": "ProEducação",
+   "segmento": "formação de professores/educação",
+   "pasta": "Social Media",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "educacao",
+    "formacao",
+    "proeducacao",
+    "professores"
+   ],
+   "paleta": [
+    "#184385",
+    "#2D3B81",
+    "#FEC400"
+   ],
+   "estilo": "Paleta: azul-royal `#184385`/`#2D3B81`, amarelo `#FEC400`. Fonte: Nunito (Black/ExtraBold). Ano/palavra gigante cortada (\"2026\", \"METODOLOGIA\"), pirâmide 3D, foto de sala de aula com card amarelo. Muitos vídeos (.MOV)."
+  },
+  {
+   "id": "social-media-triace-pack",
+   "cliente": "Triace Pack",
+   "segmento": "embalagens e envase",
+   "pasta": "Social Media",
+   "familia": "E. Clean de produto em off-white",
+   "palavras": [
+    "embalagens",
+    "envase",
+    "pack",
+    "triace"
+   ],
+   "paleta": [
+    "#F2EFED",
+    "#DB6B2F",
+    "#F96B27",
+    "#414141"
+   ],
+   "estilo": "Paleta: off-white `#F2EFED`, laranja `#DB6B2F`/`#F96B27`, grafite `#414141`, preto. Fontes: Sora (Regular/SemiBold/Bold) + Ubuntu. Fotos de produto/mão em fundo claro, texto curvo em arco, botão laranja com seta. Projetos de Premiere (.prproj) e WAV: faz vídeo também."
+  },
+  {
+   "id": "social-media-incasa-moveis",
+   "cliente": "Incasa Móveis",
+   "segmento": "móveis planejados",
+   "pasta": "Social Media",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "incasa",
+    "moveis",
+    "planejados"
+   ],
+   "paleta": [
+    "#036BE6",
+    "#CAD672",
+    "#A7C59C"
+   ],
+   "estilo": "Paleta: azul elétrico `#036BE6`, verde-lima `#CAD672`/`#A7C59C`, branco. Formas geométricas lima gigantes (arcos e \"O\"), palavra repetida em eco (\"Sofisticação ×4\"), produto recortado, botão lima pequeno. Nomes `[DDMM] Título/…`, `images/Titulo_Carrossel_0N.jpg`."
+  },
+  {
+   "id": "social-media-emiguel-uniformes",
+   "cliente": "Emiguel Uniformes",
+   "segmento": "uniformes e estamparia DTF desde 1964",
+   "pasta": "Social Media",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "desde",
+    "emiguel",
+    "estamparia",
+    "uniformes"
+   ],
+   "paleta": [
+    "#003666",
+    "#014370",
+    "#38A9BF",
+    "#00B2D8"
+   ],
+   "estilo": "Paleta: azul-marinho `#003666`/`#014370`, ciano `#38A9BF`/`#00B2D8`, branco. Título condensado caixa alta (estilo Bebas/Anton) branco com destaque ciano, nome \"EMIGUEL\" gigante cortado, linha tracejada curva, botão de contorno, print de WhatsApp como prova social. Tom: tradição + tecnologia."
+  },
+  {
+   "id": "social-media-loterica-ponto-da-sorte",
+   "cliente": "Lotérica Ponto da Sorte",
+   "segmento": "",
+   "pasta": "Social Media",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "loterica",
+    "ponto",
+    "sorte"
+   ],
+   "paleta": [
+    "#009FD1",
+    "#317395",
+    "#F2CB03",
+    "#EF8B01"
+   ],
+   "estilo": "Paleta: azul-ciano `#009FD1`/`#317395`, amarelo `#F2CB03`, laranja `#EF8B01`, branco. Fonte: Inter (Black/ExtraBold/Bold). Título em caixa alta com destaque amarelo; elementos 3D (moedas douradas, número \"16\" em 3D, cédulas, volante da Mega-Sena) desfocados nos cantos; recortes de notícia como prova; botão amarelo ou laranja com texto escuro. Tom: sorte, prova de prêmio, FOMO (\"A sorte já mora aqui, falta você\")."
+  },
+  {
+   "id": "social-media-magna-gym",
+   "cliente": "Magna Gym",
+   "segmento": "academia premium em Franca",
+   "pasta": "Social Media",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "academia",
+    "franca",
+    "magna",
+    "premium"
+   ],
+   "paleta": [
+    "#5D4F44",
+    "#8F8F8F",
+    "#EFEDEC"
+   ],
+   "estilo": "Paleta: taupe/marrom `#5D4F44`, cinza `#8F8F8F`, off-white `#EFEDEC`, preto. Fontes: Black Mango (display serifada/condensada em caixa alta: \"CHEGOU EM FRANCA!\") + Montserrat Italic/Light Italic (corpo). Visual de inauguração premium: ícone linear do aparelho, logo \"M\" monograma, formas em listras/molduras geométricas, foto noturna da fachada, convite com data e hora em caixa de contorno (\"Quarta | 10.06 | 10h\"). Tom: exclusividade (\"Você é nosso convidado(a)\")."
+  },
+  {
+   "id": "growth-masters-org-ze",
+   "cliente": "Org.Zé",
+   "segmento": "organização de e-sports / Free Fire",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "fire",
+    "free",
+    "organizacao",
+    "sports"
+   ],
+   "paleta": [
+    "#FF3B1F"
+   ],
+   "estilo": "Paleta: preto + vermelho-laranja `#FF3B1F`, brilho/glow vermelho. Logo em brasão \"ZÉ\". Ícones chapados vermelhos dentro de círculo com texto girando em volta (\"ORG ZÉ • ORG ZÉ\"), número de prova (\"240 MIL CLIENTES\"), mascote 3D (dragão de Natal). Maioria do material é MP4. Tom gamer."
+  },
+  {
+   "id": "growth-masters-evoltx",
+   "cliente": "EvoltX",
+   "segmento": "motos e patinetes elétricos",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "eletricos",
+    "evoltx",
+    "motos",
+    "patinetes"
+   ],
+   "paleta": [
+    "#262729",
+    "#2DBE2D"
+   ],
+   "estilo": "Material quase todo do cliente: fotos de produto com fundo removido, fichas técnicas, manual, tabela \"Requisitos legais\" (✓/✗ por modelo), catálogo. Paleta: preto/cinza `#262729`, branco, verde de destaque `#2DBE2D` em selos. Formato catálogo 2000×1200 e feed 2160×2700. Tom informativo e técnico (autonomia, potência, \"PRONTA ENTREGA\")."
+  },
+  {
+   "id": "growth-masters-dermplastica",
+   "cliente": "Dermplástica",
+   "segmento": "dermatologia + cirurgia plástica",
+   "pasta": "Growth Masters",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "cirurgia",
+    "dermatologia",
+    "dermplastica",
+    "plastica"
+   ],
+   "paleta": [
+    "#F7EEEC",
+    "#EFE4E3",
+    "#AD8E84",
+    "#D9A48C",
+    "#704A37",
+    "#6A5E59"
+   ],
+   "estilo": "Paleta: nude/rosado `#F7EEEC`/`#EFE4E3`, terracota `#AD8E84`/`#D9A48C`, marrom `#704A37`, texto taupe `#6A5E59`. Fontes: Noto Serif SemiBold/Bold (título serifado elegante) + Red Hat Text (corpo). Composição: logo pequeno no topo, título serifado de 2–3 linhas, retrato (médicos ou modelo de pele) em quadro de cantos arredondados, CTA pílula de contorno (\"Descobrir Meu Plano de Tratamento\"). Selos de prova social: \"+15 anos de experiência combinada\", \"★★★★★ 4.9 Google\". Tamanho 1792×2432 (gerado por IA) e 1080×1350. Tom premium e de segurança (\"Sua segurança não é negociável\")."
+  },
+  {
+   "id": "growth-masters-guilherme-gabriel",
+   "cliente": "Guilherme Gabriel",
+   "segmento": "mentoria para vender em marketplace",
+   "pasta": "Growth Masters",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "gabriel",
+    "guilherme",
+    "marketplace",
+    "mentoria",
+    "vender"
+   ],
+   "paleta": [
+    "#FFC21A"
+   ],
+   "estilo": "Anúncio de infoproduto: retrato do especialista ao centro, fundo escuro (biblioteca/xadrez/laranja ou azul-petróleo), logos de marketplaces (Shopee, Mercado Livre, Amazon, TikTok Shop) flutuando em cards com valores de venda. Título caixa alta extra-bold branco + amarelo `#FFC21A`, botão de contorno amarelo \"COMENTE AQUI EMBAIXO\". CTA de comentário (\"comenta GRUPO/QUERO\"). Tom de mentor (\"Não é o produto, é o método\")."
+  },
+  {
+   "id": "growth-masters-maria-candida-confeccao",
+   "cliente": "Maria Cândida Confecção",
+   "segmento": "pijamas e moda casa",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "candida",
+    "casa",
+    "confeccao",
+    "maria",
+    "moda",
+    "pijamas"
+   ],
+   "paleta": [
+    "#D5BB9F",
+    "#94694C"
+   ],
+   "estilo": "Material de identidade (MIV: cartão, sacola, tag com logo script \"Maria Cândida\" em cobre/dourado sobre preto e branco) e ensaio de IA para e-commerce (Magnific: modelos em quarto bege, luz natural, lençol de linho). Paleta: bege/areia `#D5BB9F`, marrom `#94694C`, preto, cobre. Ainda não tem criativos de anúncio; base para lifestyle quente e natural."
+  },
+  {
+   "id": "growth-masters-cechet",
+   "cliente": "Cechet",
+   "segmento": "implementos rodoviários e carretas",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "carretas",
+    "cechet",
+    "implementos",
+    "rodoviarios"
+   ],
+   "paleta": [
+    "#00C35A"
+   ],
+   "estilo": "Desenho técnico de carreta, foto de produto em fundo preto, vendedor com prancheta à frente de caminhões, overlay verde `#00C35A` sobre porto e contêineres. Paleta: verde vivo + preto. Ainda em fase de assets."
+  },
+  {
+   "id": "growth-masters-piemonte-marcenaria",
+   "cliente": "Piemonte Marcenaria",
+   "segmento": "móveis planejados",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "marcenaria",
+    "moveis",
+    "piemonte",
+    "planejados"
+   ],
+   "paleta": [
+    "#1F3A33",
+    "#2ED47A"
+   ],
+   "estilo": "Paleta: verde-garrafa escuro `#1F3A33`, verde-menta de destaque `#2ED47A`, branco, madeira. Foto de ambiente planejado ocupando a peça + card verde-escuro translúcido de cantos arredondados com título branco e linha em verde-menta, pílula verde \"Peça seu orçamento pelo WhatsApp\" com ícone. Logo em ícone pequeno no topo. Tom: sem surpresa, sem atraso (\"Do projeto à entrega\")."
+  },
+  {
+   "id": "growth-masters-sorvetes-mana",
+   "cliente": "Sorvetes Maná",
+   "segmento": "sorvete para revenda B2B",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "mana",
+    "revenda",
+    "sorvete",
+    "sorvetes"
+   ],
+   "paleta": [
+    "#BD0D25",
+    "#FFB800",
+    "#FFDD9B"
+   ],
+   "estilo": "Paleta: vermelho `#BD0D25`, amarelo/laranja `#FFB800`, creme `#FFDD9B`, branco. Fontes: Degular Semibold + Neulis Alt Italic/ExtraBold. Logo \"Sorvetes Maná\" em escudo de sorvete; foto real do freezer no comércio, potes empilhados, faixa diagonal amarela com título vermelho (\"É VERÃO!\", \"VENDA O ANO TODO!\"); CTA pílula vermelha. Material bruto grande (CR3, HEIC, Premiere). Tom: lucro para o comerciante (\"Exclusivo para estabelecimentos comerciais\")."
+  },
+  {
+   "id": "growth-masters-magna-fit",
+   "cliente": "Magna Fit",
+   "segmento": "equipamentos de academia, B2B",
+   "pasta": "Growth Masters",
+   "familia": "A. Neon industrial",
+   "palavras": [
+    "academia",
+    "equipamentos",
+    "magna"
+   ],
+   "paleta": [
+    "#00B300"
+   ],
+   "estilo": "Mesmo DNA do social media (verde `#00B300` sobre preto ou verde), com fontes de anúncio: Morganite Black, Akira Expanded, Orbitron, Neulis Alt e Montserrat MediumItalic. Ads de oferta: equipamento recortado + preço \"R$15.240\" + selo \"20% OFF\", título condensado \"CADA ESPAÇO É ÚNICO / MUDA TUDO!\". Banco enorme de renders de equipamento (`00. Máquinas e Equipamentos/<linha>/`)."
+  },
+  {
+   "id": "growth-masters-dra-ana-flavia",
+   "cliente": "Dra. Ana Flávia",
+   "segmento": "odontologia e harmonização orofacial",
+   "pasta": "Growth Masters",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "flavia",
+    "harmonizacao",
+    "odontologia",
+    "orofacial"
+   ],
+   "paleta": [
+    "#F3EEE6",
+    "#C39F51",
+    "#494949"
+   ],
+   "estilo": "Paleta: creme/bege `#F3EEE6`, dourado `#C39F51`, grafite `#494949`. Fontes: script/serifa display (Relationship of Melodrame) para o destaque \"Natural\" + Poppins Light/SemiBold/Italic. Antes/depois em dois cards lado a lado com etiquetas \"Antes/Depois\", título serifado com segunda linha em dourado, rodapé dourado em caixa alta \"ENTRE EM CONTATO E AGENDE O SEU HORÁRIO\". Criança sorrindo recortada para ortodontia. Tom delicado e premium."
+  },
+  {
+   "id": "growth-masters-hubs-contabilidade",
+   "cliente": "Hubs Contabilidade",
+   "segmento": "contabilidade digital para PME",
+   "pasta": "Growth Masters",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "contabilidade",
+    "digital",
+    "hubs",
+    "para"
+   ],
+   "paleta": [
+    "#FDEC29",
+    "#FED900"
+   ],
+   "estilo": "Mesmo DNA do social (amarelo `#FDEC29`/`#FED900` + preto). Fontes nos ads: Sora, Lato, Poppins, Figtree. Notebook ou celular com loja online, meia-lua amarela gigante, preço \"R$199,90/mês\", CTA pílula (\"Solicitar migração!\", \"Quero uma proposta\"). PSD panorâmico 2260×1920 com várias peças."
+  },
+  {
+   "id": "growth-masters-gaya-spa",
+   "cliente": "Gaya Spa",
+   "segmento": "spa e estética",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "estetica",
+    "gaya"
+   ],
+   "paleta": [
+    "#444928",
+    "#91492D",
+    "#D1C5B8",
+    "#B2906D",
+    "#F8F4F0"
+   ],
+   "estilo": "Paleta: verde-oliva `#444928`, terracota `#91492D`, areia `#D1C5B8`/`#B2906D`, creme `#F8F4F0`. Fontes: Brevia (Light/Bold/Italic) + SS Big Bang (script em \"uma pausa\"). Foto de massagem/rosto com luz quente, arco em terracota, folhas de palmeira nas bordas (promo de aniversário), tabela de preço \"DE R$200 POR R$150\" em cards verde-escuros. Tom: pausa, cuidado, ritual."
+  },
+  {
+   "id": "growth-masters-dental-free",
+   "cliente": "Dental Free",
+   "segmento": "distribuidora de materiais odontológicos",
+   "pasta": "Growth Masters",
+   "familia": "E. Clean de produto em off-white",
+   "palavras": [
+    "dental",
+    "distribuidora",
+    "free",
+    "materiais",
+    "odontologicos"
+   ],
+   "paleta": [
+    "#1A2550",
+    "#4CAF50"
+   ],
+   "estilo": "Paleta: azul-marinho `#1A2550`, branco, verde `#4CAF50` (CTA), cinza claro. Produto recortado grande (resinas, dentina, cerâmica), forma azul curva cortando o fundo branco, nome do produto em azul bold (\"Resina Estelite Omega\"), botão verde retangular. Tom técnico para protético/dentista."
+  },
+  {
+   "id": "growth-masters-barateiro-acessorios",
+   "cliente": "Barateiro Acessórios",
+   "segmento": "acessórios e peças automotivas",
+   "pasta": "Growth Masters",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "acessorios",
+    "acessórios",
+    "automotivas",
+    "barateiro",
+    "criativos",
+    "mesmos",
+    "peças",
+    "premium",
+    "studio"
+   ],
+   "paleta": [
+    "#FFB000",
+    "#E30613"
+   ],
+   "estilo": "Paleta: amarelo-laranja `#FFB000`, preto, vermelho `#E30613` (botão de WhatsApp). Curvas pretas como \"estrada\" cruzando o fundo amarelo, peça ou carro recortado, título preto bold em pergunta-dor (\"Bateu o carro?\", \"Farol quebrado? A gente tem.\"), card preto arredondado, pílula vermelha \"Peça seu orçamento\". Logo \"Grupo Barateiro\" no rodapé."
+  },
+  {
+   "id": "growth-masters-gold-grill",
+   "cliente": "Gold Grill",
+   "segmento": "hamburgueria/restaurante",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "gold",
+    "grill",
+    "hamburgueria",
+    "restaurante"
+   ],
+   "paleta": [],
+   "estilo": "Fotos de produto em fundo branco recortado (burgers na tábua de madeira, pratos executivos): cardápio e catálogo para iFood. Sem peça de anúncio na amostra."
+  },
+  {
+   "id": "growth-masters-villa-castanieri",
+   "cliente": "Villa Castanieri",
+   "segmento": "espaço para casamentos/eventos",
+   "pasta": "Growth Masters",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "casamentos",
+    "castanieri",
+    "espaco",
+    "eventos",
+    "villa"
+   ],
+   "paleta": [
+    "#01271D",
+    "#FFEAD4"
+   ],
+   "estilo": "Paleta: verde-floresta `#01271D`, off-white, pêssego `#FFEAD4`. Fontes: Roxborough CF (serifada elegante), Abhaya Libre, Poppins Light/SemiBold, Montserrat. Foto editorial de casamento (noiva, árvore, pôr do sol), \"SIM\" gigante em serifa com aspas, monograma \"V\" fantasma ao fundo, botão verde pequeno. Tom romântico e de luxo (\"Mais que organização, criamos memórias\")."
+  },
+  {
+   "id": "growth-masters-clinica-de-psicologia-tatiane-mosso",
+   "cliente": "Clínica de Psicologia Tatiane Mosso",
+   "segmento": "clínica de psicologia",
+   "pasta": "Growth Masters",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "clinica",
+    "clínica",
+    "mosso",
+    "psicologia",
+    "tatiane"
+   ],
+   "paleta": [
+    "#EDE6DD",
+    "#5B3FA0"
+   ],
+   "estilo": "Paleta: bege/areia `#EDE6DD`, roxo `#5B3FA0` (CTA e destaques), taupe. Fonte serifada leve (título) + sans. Retrato de psicóloga/paciente recortado, borboleta (logo) em linha como forma gigante ao fundo, palavra-chave em itálico roxo, botão pílula roxo. Palavras fantasma em serifa (\"Estresse / Ansiedade\"). Tom: alto padrão, \"não é espaço para amadorismo\"."
+  },
+  {
+   "id": "growth-masters-canastra-boats",
+   "cliente": "Canastra Boats",
+   "segmento": "pontoons/barcos",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "barcos",
+    "boats",
+    "canastra",
+    "pontoons"
+   ],
+   "paleta": [
+    "#1F3A3A"
+   ],
+   "estilo": "Paleta: verde-petróleo escuro `#1F3A3A`, branco, gelo. Foto aérea do barco na água, título caixa alta bold branco em pergunta com a cidade variável (\"…PREÇO JUSTO EM CURITIBA? / BELO HORIZONTE? / BRASÍLIA?\"): anúncio geolocalizado por variação. Linhas de montanha (logo) no rodapé. Variante serifada \"A Varanda Flutuante Perfeita\"."
+  },
+  {
+   "id": "growth-masters-atlas-coberturas",
+   "cliente": "Atlas Coberturas",
+   "segmento": "galpões infláveis/lonados para obra e safra",
+   "pasta": "Growth Masters",
+   "familia": null,
+   "palavras": [
+    "atlas",
+    "coberturas",
+    "galpoes",
+    "inflaveis",
+    "lonados",
+    "obra",
+    "safra"
+   ],
+   "paleta": [
+    "#09356D"
+   ],
+   "estilo": "Paleta: azul-marinho `#09356D`, branco, céu azul, terra. Fontes: Eina (01 Regular/Bold, 03 Bold) + Obvia Expanded (Bold). Card branco arredondado sobre foto do galpão/obra, título azul com faixa marca-texto azul em trecho (\"obras demoradas\", \"não espera\"), selo \"100\" circular, botão azul pílula com seta (\"ALUGUE SEU GALPÃO AGORA!\"). Tom de dor e solução (\"A safra chegou e faltou espaço?\")."
+  },
+  {
+   "id": "growth-masters-rafaela-salomao",
+   "cliente": "Rafaela Salomão",
+   "segmento": "calçados femininos, e-commerce",
+   "pasta": "Growth Masters",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "calcados",
+    "commerce",
+    "femininos",
+    "rafaela",
+    "salomao"
+   ],
+   "paleta": [
+    "#FFEDB9",
+    "#E5D5C3"
+   ],
+   "estilo": "Paleta: off-white, creme `#FFEDB9`/`#E5D5C3`, nude, vermelho pequeno no CTA. Fontes: Montserrat Light/Regular/ExtraBold + Adobe Handwriting Ernie (script). Modelo ou sapato em fundo claro com muito respiro, serifa bold \"Seu par ainda espera por você!\", tarja vermelha \"Compre agora com frete grátis!\". Remarketing de carrinho. Nomes: `ANO/MM.MÊS/DD.MM_OBJETIVO/NN.RAFAELA SALOMÃO_1x1_G.SEGUIDORES.png` (objetivo e formato no nome)."
+  },
+  {
+   "id": "projetos-paralisados-territorio-epi",
+   "cliente": "Território EPI",
+   "segmento": "EPIs, B2B e varejo",
+   "pasta": "Projetos Paralisados",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "epis",
+    "territorio",
+    "varejo"
+   ],
+   "paleta": [
+    "#FFC20E"
+   ],
+   "estilo": "Preto + amarelo `#FFC20E` + laranja; logo em forma de mapa da África com capacete. Gilroy Heavy/Light. Produto (capa de chuva, bota PVC) recortado sobre preto com triângulo amarelo, título caixa alta amarelo/branco (\"CAPAS DE CHUVA\", \"PROTEJA-SE\"). Tom: segurança, custo-benefício."
+  },
+  {
+   "id": "projetos-paralisados-outlet-do-marceneiro",
+   "cliente": "Outlet do Marceneiro",
+   "segmento": "ferramentas e insumos de marcenaria",
+   "pasta": "Projetos Paralisados",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "ferramentas",
+    "insumos",
+    "marcenaria",
+    "marceneiro",
+    "outlet"
+   ],
+   "paleta": [
+    "#F5B700"
+   ],
+   "estilo": "Fundo grafite com textura escura, amarelo `#F5B700`, branco. Gotham Bold. Produto (brocas, fresas, cola Jowat) com preço em destaque (\"R$ 113,75\"), selo circular \"OUTLET DO MARCENEIRO\" em laranja, título caixa alta branco + 2ª linha amarela. Tom: oferta de varejo técnico."
+  },
+  {
+   "id": "projetos-paralisados-orcade",
+   "cliente": "Orcade",
+   "segmento": "calçados e bolsas femininos",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "bolsas",
+    "calcados",
+    "femininos",
+    "orcade"
+   ],
+   "paleta": [
+    "#C8553D",
+    "#E8A0A8"
+   ],
+   "estilo": "Terracota/laranja-queimado `#C8553D`, rosa `#E8A0A8`, creme. Serifada fina (Abhaya Libre) + script (\"escolha o seu estilo\"). Produto em cenário de areia/terracota, logo serifado \"ORCADE\" fino no rodapé, \"FRETE GRÁTIS\" sóbrio. Tom: moda editorial."
+  },
+  {
+   "id": "projetos-paralisados-veromoc",
+   "cliente": "Veromoc",
+   "segmento": "calçados femininos confortáveis",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "calcados",
+    "confortaveis",
+    "femininos",
+    "veromoc"
+   ],
+   "paleta": [
+    "#8B1E2D"
+   ],
+   "estilo": "Preto/marrom escuro, vinho `#8B1E2D` (Natal), off-white, nude. Montserrat + Droidiga (script). Black November com sapato flutuando sobre fundo escuro e preço riscado, cupom \"FIDELIDADE10\" em pílula de contorno, script \"Exclusivo\". Tom: premium acessível."
+  },
+  {
+   "id": "projetos-paralisados-feet-life",
+   "cliente": "Feet Life",
+   "segmento": "sandálias e chinelos",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "chinelos",
+    "feet",
+    "life",
+    "sandalias"
+   ],
+   "paleta": [
+    "#E8B23A",
+    "#F5B596"
+   ],
+   "estilo": "Amarelo-mostarda `#E8B23A`, pêssego `#F5B596`, preto. Modelo sorridente segurando o produto, preço \"R$72,90\" em verde, \"Black Week\" serifado bold, régua de benefícios (5% OFF, frete grátis, 10x sem juros, 1ª troca). Tom: varejo alegre."
+  },
+  {
+   "id": "projetos-paralisados-versatil-moveis-planejados",
+   "cliente": "Versátil Móveis Planejados",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "moveis",
+    "planejados",
+    "versatil"
+   ],
+   "paleta": [
+    "#F2C200"
+   ],
+   "estilo": "Grafite/preto + amarelo `#F2C200`. Foto de cozinha planejada escura com logo \"V\" script branco, título caixa alta branco + destaque amarelo (\"MONTE A SUA COZINHA DOS SONHOS! 24X SEM JUROS\"). Tom: sonho e parcelamento."
+  },
+  {
+   "id": "projetos-paralisados-cacto-treinamentos",
+   "cliente": "Cacto Treinamentos",
+   "segmento": "academia/treinamento funcional",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "academia",
+    "cacto",
+    "funcional",
+    "treinamento",
+    "treinamentos"
+   ],
+   "paleta": [
+    "#FF5A1F"
+   ],
+   "estilo": "Preto + laranja `#FF5A1F`. Display condensado caixa alta (\"COMECE HOJE!\", \"NÃO SOMOS UMA ACADEMIA\") com contorno; foto de treino em P&B ou escurecida, bloco laranja com logo \"cacto\" no rodapé esquerdo. Tom: provocação e energia."
+  },
+  {
+   "id": "projetos-paralisados-caio-dagher-advogado",
+   "cliente": "Caio Dagher Advogado",
+   "segmento": "direito bancário",
+   "pasta": "Projetos Paralisados",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "advogado",
+    "bancario",
+    "caio",
+    "dagher",
+    "direito"
+   ],
+   "paleta": [
+    "#C9A35B"
+   ],
+   "estilo": "Preto + dourado `#C9A35B`, branco. Serifada clássica + sans fina; retrato de advogado em terno, balança/martelo, logo em brasão. Carrossel \"5 benefícios dos bancários\" com numeração dourada. Tom: autoridade sóbria."
+  },
+  {
+   "id": "projetos-paralisados-15-18-19-20-moto-chefe-lojas-de-scooter",
+   "cliente": "15, 18, 19, 20. Moto Chefe (lojas de scooters elétricas: Araruama, Barra, Baixada, Niterói) / Ventane Motors",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "araruama",
+    "baixada",
+    "barra",
+    "chefe",
+    "eletricas",
+    "lojas",
+    "moto",
+    "motors",
+    "niteroi",
+    "scooters",
+    "ventane"
+   ],
+   "paleta": [],
+   "estilo": "Cada loja tem uma pele: Barra azul-céu e praia; Baixada verde Natal e azul-noite; Niterói amarelo + preto (\"VEM QUE TEM\", \"SCOOTER NA PROMO\", gíria local \"BROTA RAPAZIADINHA\"); Araruama/Ventane clean, cinza/branco, nome do modelo em caixa alta gigante (\"MILANO\", \"ROMA\", \"WIND\"). Comum: scooter recortada em cenário (praia, cidade, estrada), selo \"BLACK NOVEMBER\", preço \"DE R$12.500 POR R$10.000 À VISTA\" em amarelo, benefícios em tarjas (\"NÃO PRECISA DE CNH\", \"100% ELÉTRICA\"). Tom: oferta e estilo de vida."
+  },
+  {
+   "id": "projetos-paralisados-casa-do-cafe",
+   "cliente": "Casa do Café",
+   "segmento": "insumos agrícolas para cafeicultura",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "agricolas",
+    "cafe",
+    "cafeicultura",
+    "casa",
+    "insumos"
+   ],
+   "paleta": [
+    "#0E7A3A",
+    "#C9A25B"
+   ],
+   "estilo": "Verde-folha `#0E7A3A`, dourado `#C9A25B`, preto (datas). Serifada didone com floreios + script (\"Feliz Natal\", \"Ano Novo\"); conteúdo técnico (\"FERRUGEM DO CAFÉ\") com foto macro da folha. Tom: tradição rural."
+  },
+  {
+   "id": "projetos-paralisados-iga-instituto-gastronomico-das-americas",
+   "cliente": "IGA Instituto Gastronômico das Américas",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "americas",
+    "gastronomico",
+    "instituto"
+   ],
+   "paleta": [],
+   "estilo": "Branco + vermelho/laranja; chef (Jacquin) recortado com prato, serifada bold em branco (\"Desperte seu talento culinário\"); muitas fotos reais de cozinha e alunos."
+  },
+  {
+   "id": "projetos-paralisados-cheia-de-graca-boutique",
+   "cliente": "Cheia de Graça Boutique",
+   "segmento": "moda feminina",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "boutique",
+    "cheia",
+    "feminina",
+    "graca",
+    "moda"
+   ],
+   "paleta": [
+    "#8B3A4A"
+   ],
+   "estilo": "Fundos neutros por estação (cinza-claro, bege, vinho `#8B3A4A`, terracota), modelo de corpo inteiro recortada. Serifada leve/espaçada (\"BRILHE COM CONFIANÇA\") + condensada bold (\"APROVEITE ANTES QUE ACABE!\"), \"%\" gigante em serifa, preço parcelado \"4x de R$62,25\". Tom: boutique acessível."
+  },
+  {
+   "id": "projetos-paralisados-tunicar-auto-pecas",
+   "cliente": "Tunicar Auto Peças",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "auto",
+    "pecas",
+    "tunicar"
+   ],
+   "paleta": [
+    "#E30613",
+    "#1E4FA0"
+   ],
+   "estilo": "Vermelho `#E30613` dominante, azul-royal `#1E4FA0` alternado, branco. Condensada caixa alta pesada (\"DURABILIDADE E CONFIANÇA\", \"OFERTAS EXCLUSIVAS\"). Peças (pistão, filtros, engrenagens) recortadas em pilha, mecânico de macacão azul, régua de marcas parceiras. Logo em caixa branca no canto inferior direito. Tom: varejo técnico."
+  },
+  {
+   "id": "projetos-paralisados-good-grao",
+   "cliente": "Good Grão",
+   "segmento": "suplementos",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "good",
+    "grao",
+    "suplementos"
+   ],
+   "paleta": [
+    "#F7C600",
+    "#0F3C6E"
+   ],
+   "estilo": "Amarelo `#F7C600` + azul-marinho `#0F3C6E` + preto. Itálico bold caixa alta em tarjas inclinadas (\"SEUS SHAKES + NATURAIS\"), pote recortado, \"DE/POR\" com preço riscado, arco azul no topo com logo. Tom: promo de loja."
+  },
+  {
+   "id": "projetos-paralisados-presidente-motos",
+   "cliente": "Presidente Motos",
+   "segmento": "peças e acessórios moto",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "acessorios",
+    "moto",
+    "motos",
+    "pecas",
+    "presidente"
+   ],
+   "paleta": [
+    "#1E2A1A",
+    "#8BC53F"
+   ],
+   "estilo": "Verde-musgo escuro `#1E2A1A`, verde-lima `#8BC53F`, branco; capacetes e pneus recortados com sombra. Preço gigante em condensada branca (\"R$ 239,24\", \"74,90\"), card arredondado escuro, \"QUEIMA TOTAL DE ESTOQUE\", \"APROVEITE ANTES QUE ACABE\"."
+  },
+  {
+   "id": "projetos-paralisados-super-genio",
+   "cliente": "Super Gênio",
+   "segmento": "reforço escolar",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "escolar",
+    "genio",
+    "reforco",
+    "super"
+   ],
+   "paleta": [
+    "#E2215A",
+    "#29B6E8",
+    "#FFD200"
+   ],
+   "estilo": "Magenta `#E2215A`, ciano `#29B6E8`, amarelo `#FFD200`. Logo infantil multicolor; ondas coloridas, crianças recortadas com livros, cards com ícones. Tom: acolhedor e escolar."
+  },
+  {
+   "id": "projetos-paralisados-cafe-pds-cafe-ponta-da-serra",
+   "cliente": "Café PDS / Café Ponta da Serra",
+   "segmento": "cafés especiais, drip coffee",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "cafe",
+    "cafes",
+    "coffee",
+    "drip",
+    "especiais",
+    "ponta",
+    "serra"
+   ],
+   "paleta": [
+    "#4E5B2F",
+    "#F3E3C3",
+    "#C98F4E"
+   ],
+   "estilo": "Verde-oliva `#4E5B2F`, creme `#F3E3C3`, caramelo `#C98F4E`. Serifada (título \"Drip Coffee:\") + script; balões de linha desenhada à mão apontando benefícios (\"Saboroso\", \"Fácil de fazer\", \"Portátil\"); embalagem kraft e xícara de latte. Tom: artesanal e afetivo."
+  },
+  {
+   "id": "projetos-paralisados-quality",
+   "cliente": "Quality",
+   "segmento": "loteamentos e condomínios no sul de MG",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "condominios",
+    "loteamentos",
+    "quality"
+   ],
+   "paleta": [
+    "#0F6E73"
+   ],
+   "estilo": "Teal `#0F6E73`, verde, laranja, céu azul; família feliz ou engenheiro recortados, preço do lote \"R$192.000,00\" e \"Entrada de apenas R$3240\", checklist (segurança 24h, lazer), pino de localização. Tom: sonho da casa própria."
+  },
+  {
+   "id": "projetos-paralisados-pedcell",
+   "cliente": "PedCell",
+   "segmento": "acessórios de celular, delivery",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "acessorios",
+    "celular",
+    "delivery",
+    "pedcell"
+   ],
+   "paleta": [
+    "#00AEEF"
+   ],
+   "estilo": "Ciano `#00AEEF` + branco, formas líquidas/\"blobs\" azuis, preço gigante ciano com riscado (\"~~95~~ R$84,99\"), produto recortado. Logo em balão. Tom: promoção rápida."
+  },
+  {
+   "id": "projetos-paralisados-bigbull-brinquedos-pet",
+   "cliente": "BigBull Brinquedos Pet",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "bigbull",
+    "brinquedos"
+   ],
+   "paleta": [
+    "#4B2A8C",
+    "#FFC20E"
+   ],
+   "estilo": "Roxo `#4B2A8C` + amarelo `#FFC20E` + laranja. Berlin Sans FB Demi + Montserrat. Cães reais mordendo o brinquedo, faixa roxa diagonal \"Nossos amiguinhos aprovam!\" em amarelo. Tom: divertido B2B (lojista)."
+  },
+  {
+   "id": "projetos-paralisados-bee-it",
+   "cliente": "Bee IT",
+   "segmento": "consultoria TOTVS / ERP",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "consultoria",
+    "totvs"
+   ],
+   "paleta": [
+    "#0A2A5E",
+    "#1F6FD1",
+    "#F7931E"
+   ],
+   "estilo": "Azul-marinho `#0A2A5E` → azul `#1F6FD1`, laranja `#F7931E`, amarelo. Executivo/pessoa estressada recortada, hexágonos tech, título caixa alta bold (\"ACABE COM O RETRABALHO\" com itálico ciano), selo \"CANAL TOTVS\". Tom: corporativo de dor."
+  },
+  {
+   "id": "projetos-paralisados-oticket",
+   "cliente": "OTicket",
+   "segmento": "ingressos e gestão de eventos",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "eventos",
+    "gestao",
+    "ingressos",
+    "oticket"
+   ],
+   "paleta": [],
+   "estilo": "Preto profundo + dourado/gelo, ingresso VIP na mão com luz dramática, sans fina espaçada (\"Gestão 360°\"). Tom exclusivo (\"VOCÊ FOI SELECIONADO\")."
+  },
+  {
+   "id": "projetos-paralisados-inter-quality",
+   "cliente": "Inter Quality",
+   "segmento": "equipamentos respiratórios médicos",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "equipamentos",
+    "inter",
+    "medicos",
+    "quality",
+    "respiratorios"
+   ],
+   "paleta": [
+    "#00A3E0",
+    "#1565C0"
+   ],
+   "estilo": "Azul-ciano `#00A3E0` → azul `#1565C0`, pulmão como ícone, monitores recortados, checks em lista. Título caixa alta bold. Tom técnico-hospitalar."
+  },
+  {
+   "id": "projetos-paralisados-ibl-valores",
+   "cliente": "IBL Valores",
+   "segmento": "transporte de valores, carro-forte",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "carro",
+    "forte",
+    "transporte",
+    "valores"
+   ],
+   "paleta": [
+    "#F7941D"
+   ],
+   "estilo": "Preto + laranja `#F7941D` + branco. Carro-forte e estrela da logo, título bold (\"Transporte de JOIAS\" com palavra gigante laranja), cards laranja com ícones (escolta armada, veículos blindados), botão \"SAIBA MAIS >\". Tom: segurança máxima."
+  },
+  {
+   "id": "projetos-paralisados-comunidade-hodie",
+   "cliente": "Comunidade Hodie",
+   "segmento": "comunidade católica",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "catolica",
+    "comunidade",
+    "hodie"
+   ],
+   "paleta": [
+    "#A50E14"
+   ],
+   "estilo": "Vinho `#A50E14`, branco, serifada itálica/script (\"Chave PIX\", \"Evangelho do Dia\"); QR Code de doação em moldura arredondada. Tom: religioso."
+  },
+  {
+   "id": "projetos-paralisados-moldteclog",
+   "cliente": "Moldteclog",
+   "segmento": "logística e frete aéreo",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "aereo",
+    "frete",
+    "logistica",
+    "moldteclog"
+   ],
+   "paleta": [
+    "#0047BB",
+    "#8DC63F"
+   ],
+   "estilo": "Azul-royal `#0047BB` + verde-lima `#8DC63F` em chevrons diagonais, avião/caminhão/caixas recortados, itálico bold caixa alta (\"FRETE AÉREO\", \"MODALIDADE PRÓXIMO VOO\"), botão verde \"RESERVE AGORA\". Tom: agilidade."
+  },
+  {
+   "id": "projetos-paralisados-phonefacil",
+   "cliente": "PhoneFÁCIL",
+   "segmento": "consórcio/sorteio de iPhone e Samsung",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "consorcio",
+    "iphone",
+    "phonefacil",
+    "samsung",
+    "sorteio"
+   ],
+   "paleta": [],
+   "estilo": "Clean: fundo off-white ou madeira, celular em destaque, texto preto pequeno à esquerda (\"Ganhe um iPhone 15 PRO Max pagando apenas R$249\"), fotos de ganhadores como prova. Montserrat. Tom: oportunidade."
+  },
+  {
+   "id": "projetos-paralisados-ccp-virtual",
+   "cliente": "CCP Virtual",
+   "segmento": "ferramentas e EPIs, e-commerce",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "commerce",
+    "epis",
+    "ferramentas",
+    "virtual"
+   ],
+   "paleta": [
+    "#FF6A13"
+   ],
+   "estilo": "Laranja `#FF6A13` + preto + branco. Montserrat. Produto (bota Caterpillar, furadeira Makita) recortado com preço riscado, \"BLACK NOVEMBER\" em display com contorno laranja, faixa laranja com CTA. Tom: varejo industrial."
+  },
+  {
+   "id": "projetos-paralisados-vaporenge",
+   "cliente": "Vaporenge",
+   "segmento": "caldeiras, vasos de pressão, NR-13",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "caldeiras",
+    "pressao",
+    "vaporenge",
+    "vasos"
+   ],
+   "paleta": [
+    "#0E4D2A"
+   ],
+   "estilo": "Verde-escuro industrial `#0E4D2A` + branco, gota da logo. Profissional de capacete/EPI em foto de indústria com overlay verde, condensada caixa alta (\"ADEQUE-SE A NR-13\", \"QUEM CUIDA DA SEGURANÇA DA SUA INDÚSTRIA?\"), \"35 anos\" como prova. Tom: conformidade técnica."
+  },
+  {
+   "id": "projetos-paralisados-catabum",
+   "cliente": "Catabum",
+   "segmento": "brinquedos educativos",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "brinquedos",
+    "catabum",
+    "educativos"
+   ],
+   "paleta": [
+    "#FFC800"
+   ],
+   "estilo": "Amarelo-solar `#FFC800` com raios, logo multicolor infantil em script, crianças brincando, títulos em sans arredondada colorida. Tom: lúdico."
+  },
+  {
+   "id": "projetos-paralisados-aerotech-globe",
+   "cliente": "Aerotech / Globe",
+   "segmento": "motores pneumáticos",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "aerotech",
+    "globe",
+    "motores",
+    "pneumaticos"
+   ],
+   "paleta": [
+    "#1C4FA0"
+   ],
+   "estilo": "Azul-royal `#1C4FA0` + vermelho da logo Globe + branco. Condensada caixa alta (\"DESENVOLVEMOS MOTORES PNEUMÁTICOS SOB MEDIDA\"), motores recortados com setas e anotações técnicas tipo diagrama, cards arredondados. Tom: engenharia."
+  },
+  {
+   "id": "projetos-paralisados-blue-business-coworking",
+   "cliente": "Blue Business Coworking",
+   "segmento": "escritório virtual e endereço fiscal",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "blue",
+    "business",
+    "coworking",
+    "endereco",
+    "escritorio",
+    "fiscal",
+    "virtual"
+   ],
+   "paleta": [
+    "#0B1F4E"
+   ],
+   "estilo": "Azul-marinho `#0B1F4E` → royal, branco. Condensada bold enorme (\"Escritório Físico?\", \"Fiscal\"), executivo(a) sorridente recortado à direita, checklist com ✓. Tom: dor do empreendedor."
+  },
+  {
+   "id": "projetos-paralisados-adiplix",
+   "cliente": "Adiplix",
+   "segmento": "software de gestão para funerárias",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "adiplix",
+    "funerarias",
+    "gestao",
+    "software"
+   ],
+   "paleta": [
+    "#1745C2"
+   ],
+   "estilo": "Azul-royal `#1745C2` + branco, colaboradora de uniforme teal recortada, mockups de celular, card branco central com pílula azul (\"Confiança\"), botão de contorno com chevrons (\"> EXPERIMENTE AGORA! <\"). Tom: SaaS simples."
+  },
+  {
+   "id": "projetos-paralisados-vivagaz",
+   "cliente": "Vivagaz",
+   "segmento": "fornecimento de gás GLP",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "fornecimento",
+    "vivagaz"
+   ],
+   "paleta": [
+    "#0E3B22"
+   ],
+   "estilo": "Verde-escuro `#0E3B22` + verde-lima + branco; cilindros de gás recortados, galpão com overlay verde, título caixa alta branco. Grand Matilda Italic (datas, \"Feliz Natal\" dourado). Tom: B2B (restaurantes)."
+  },
+  {
+   "id": "projetos-paralisados-marques-industria",
+   "cliente": "Marques Indústria",
+   "segmento": "massa drywall e cimentícia",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "cimenticia",
+    "drywall",
+    "industria",
+    "marques",
+    "massa"
+   ],
+   "paleta": [
+    "#E30613"
+   ],
+   "estilo": "Vermelho `#E30613` + preto + branco. Condensada caixa alta (\"MAIS QUALIDADE MENOR CUSTO\", \"ESQUENTA BLACK FRIDAY\"), baldes de produto em pilha 3D, selo \"ATACADO\", tarja vermelha com CTA. Montserrat. Tom: atacado para lojista."
+  },
+  {
+   "id": "projetos-paralisados-odonto-bhz",
+   "cliente": "Odonto BHZ",
+   "segmento": "odontologia",
+   "pasta": "Projetos Paralisados",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "odonto",
+    "odontologia"
+   ],
+   "paleta": [
+    "#1F3FA0",
+    "#00B5E2"
+   ],
+   "estilo": "Azul-royal `#1F3FA0` + ciano `#00B5E2` + branco. Antes/depois lado a lado com etiquetas, dente 3D, script \"Odonto Bhz\", condensada caixa alta \"HARMONIZAÇÃO QUE REALÇA O MELHOR DE VOCÊ\". Tom: autoestima."
+  },
+  {
+   "id": "projetos-paralisados-nutricional-distribuidora",
+   "cliente": "Nutricional Distribuidora",
+   "segmento": "pet food para lojistas",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "distribuidora",
+    "food",
+    "lojistas",
+    "nutricional"
+   ],
+   "paleta": [
+    "#2F5246",
+    "#E8B04B"
+   ],
+   "estilo": "Verde-escuro `#2F5246` + creme + mostarda `#E8B04B`. Título branco com 2ª linha em mostarda/itálico, ícones de linha (cão e gato), sacos de ração empilhados, grãos flutuando. Tom: margem para o lojista (\"Quem compra da Nutricional vende mais\")."
+  },
+  {
+   "id": "projetos-paralisados-new-pecas",
+   "cliente": "New Peças",
+   "segmento": "peças agrícolas e de trator",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "agricolas",
+    "pecas",
+    "trator"
+   ],
+   "paleta": [
+    "#1E5BB8",
+    "#F7C600"
+   ],
+   "estilo": "Azul `#1E5BB8` + branco + amarelo `#F7C600`; círculo/onda azul, peça recortada (banco, painel), selo \"10% OFF\", tarja \"ESPECIALISTA EM PEÇAS AGRÍCOLAS\". Tom: atendimento técnico."
+  },
+  {
+   "id": "projetos-paralisados-macedo-soares-advogados-associados",
+   "cliente": "Macedo Soares Advogados Associados",
+   "segmento": "recrutamento de advogados associados",
+   "pasta": "Projetos Paralisados",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "advogados",
+    "associados",
+    "macedo",
+    "recrutamento",
+    "soares"
+   ],
+   "paleta": [
+    "#0B2A6B"
+   ],
+   "estilo": "Azul-marinho `#0B2A6B` + branco + azul-royal; serifada clássica fina (\"SEJA UM ASSOCIADO\"), advogados de terno recortados, marca-texto branco em trecho do título, pílula azul com ícone de WhatsApp. Tom: carreira e autonomia."
+  },
+  {
+   "id": "projetos-paralisados-isure",
+   "cliente": "iSURE",
+   "segmento": "benefícios corporativos: seguro de vida, saúde, odonto",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "beneficios",
+    "corporativos",
+    "isure",
+    "odonto",
+    "saude",
+    "seguro",
+    "vida"
+   ],
+   "paleta": [
+    "#2F4FA3"
+   ],
+   "estilo": "Grafite/marinho escuro, azul `#2F4FA3`, branco; equipe em foto de grupo fazendo \"joinha\", ícones de linha (dente, mãos com coração), Poppins ExtraLight/Medium, selo \"+20\". Tom: RH e retenção."
+  },
+  {
+   "id": "projetos-paralisados-gb-advogados",
+   "cliente": "GB Advogados",
+   "segmento": "versão de anúncio, ver também Social Media",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "advogados"
+   ],
+   "paleta": [
+    "#0E5C55"
+   ],
+   "estilo": "Verde-petróleo `#0E5C55` + dourado + branco; balança em selo circular, objetos 3D (contrato com lupa, check verde), empresário estressado entre papéis, título \"EMPRESÁRIO,\" gigante. Tom: dívida bancária."
+  },
+  {
+   "id": "projetos-paralisados-timber-mov",
+   "cliente": "Timber Mov",
+   "segmento": "móveis e estruturas de madeira, MLC",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "estruturas",
+    "madeira",
+    "moveis",
+    "timber"
+   ],
+   "paleta": [
+    "#F26B1D"
+   ],
+   "estilo": "Preto + laranja `#F26B1D` + madeira. MADE Okine Sans (Regular/Bold) + Lemon Milk. Foto arquitetônica de estrutura de madeira, título branco com palavra laranja (\"merece os melhores materiais\"). Tom: alto padrão."
+  },
+  {
+   "id": "projetos-paralisados-acestec-ecobrisa",
+   "cliente": "Acestec / Ecobrisa",
+   "segmento": "energia solar e climatizadores",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "acestec",
+    "climatizadores",
+    "ecobrisa",
+    "energia",
+    "solar"
+   ],
+   "paleta": [
+    "#F26522"
+   ],
+   "estilo": "Laranja `#F26522` + azul-royal + branco. Glancyr Bold. Conta de luz e painel solar, cédulas, título caixa alta com palavras laranja (\"CHEGA DE SURPRESA NA CONTA DE LUZ!\"), onda laranja e azul no rodapé, seta em quadrado laranja. Tom: economia."
+  },
+  {
+   "id": "projetos-paralisados-proeducacao",
+   "cliente": "ProEducação",
+   "segmento": "versão de anúncio",
+   "pasta": "Projetos Paralisados",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "proeducacao"
+   ],
+   "paleta": [
+    "#1E3FA0",
+    "#F5C400"
+   ],
+   "estilo": "Azul-royal `#1E3FA0` + amarelo `#F5C400` + branco. Nunito. Professor(a) com crachá, card branco de borda tracejada, \"SAVE THE DATE\" com giz, pote de balas. Tom: dor do professor (\"Sua aula termina e você sente que ninguém aprendeu?\")."
+  },
+  {
+   "id": "projetos-paralisados-sciampaglia-advocacia",
+   "cliente": "Sciampaglia Advocacia",
+   "segmento": "previdenciário",
+   "pasta": "Projetos Paralisados",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "advocacia",
+    "previdenciario",
+    "sciampaglia"
+   ],
+   "paleta": [],
+   "estilo": "Preto + dourado + off-white. Serifada caixa alta fina (\"FIQUE ATENTO A ESSES ERROS:\"), lista em caixas de contorno, depoimento com 5 estrelas, pílula dourada. Montserrat. Muitos vídeos (Premiere). Tom: informativo-jurídico."
+  },
+  {
+   "id": "projetos-paralisados-colegio-bento-quirino",
+   "cliente": "Colégio Bento Quirino",
+   "segmento": "ensino fundamental, médio e técnico",
+   "pasta": "Projetos Paralisados",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "bento",
+    "colegio",
+    "ensino",
+    "fundamental",
+    "medio",
+    "quirino",
+    "tecnico"
+   ],
+   "paleta": [
+    "#0B2E6B",
+    "#FFC20E"
+   ],
+   "estilo": "Azul-marinho `#0B2E6B` + amarelo `#FFC20E` + branco; monograma \"BQ\" gigante (College Bold, slab universitária), hashtag \"#Vem ser BENTINHO\" no topo, alunos sorridentes recortados com tarjas amarelas inclinadas (\"ENSINO MÉDIO + TÉCNICO\"). Tom: matrícula."
+  },
+  {
+   "id": "projetos-paralisados-triace",
+   "cliente": "Triace",
+   "segmento": "versão de anúncio, ver também Social Media",
+   "pasta": "Projetos Paralisados",
+   "familia": "E. Clean de produto em off-white",
+   "palavras": [
+    "triace"
+   ],
+   "paleta": [
+    "#F7931E"
+   ],
+   "estilo": "Off-white + laranja `#F7931E` + grafite; aperto de mão, laboratório, sachês. Sentence case com destaque laranja, pílula laranja \"Fale com nossos especialistas\"."
+  },
+  {
+   "id": "projetos-paralisados-escal",
+   "cliente": "Escal",
+   "segmento": "versão de anúncio, ver Social Media",
+   "pasta": "Projetos Paralisados",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "escal"
+   ],
+   "paleta": [
+    "#00AEEF"
+   ],
+   "estilo": "Ciano `#00AEEF` + marinho + verde do selo \"24 meses de garantia\". \"ESCAL\" gigante cortado no topo e na base, card azul com título caixa alta, foto de escada rolante/elevador. Sora + Loos Normal."
+  },
+  {
+   "id": "projetos-paralisados-use-esquadrias",
+   "cliente": "Use Esquadrias",
+   "segmento": "esquadrias de alumínio, alto padrão",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "alto",
+    "aluminio",
+    "esquadrias",
+    "padrao"
+   ],
+   "paleta": [
+    "#C9A45C"
+   ],
+   "estilo": "Foto arquitetônica (casa de madeira com piscina, porta pivotante preta, vista panorâmica), overlay escuro, branco + dourado `#C9A45C`. Montserrat + script Grayscale Signature (\"alta qualidade\"), botão de contorno. \"Sim! Ou 15% de desconto, você escolhe!\". Tom: luxo."
+  },
+  {
+   "id": "projetos-paralisados-duquia-advogados",
+   "cliente": "Duquia Advogados",
+   "segmento": "seguros negados e imobiliário",
+   "pasta": "Projetos Paralisados",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "advogados",
+    "duquia",
+    "imobiliario",
+    "negados",
+    "seguros"
+   ],
+   "paleta": [
+    "#B8955A"
+   ],
+   "estilo": "Preto/grafite + dourado `#B8955A` + off-white. Goudy Old Style (serifada) + Montserrat Black/Alternates. Retrato de cliente preocupado, monograma \"MD\" gigante fantasma, card escuro arredondado. Tom: \"Teve algum seguro negado?\"."
+  },
+  {
+   "id": "projetos-paralisados-dr-fabio-pontes",
+   "cliente": "Dr. Fábio Pontes",
+   "segmento": "neurologia, dor crônica",
+   "pasta": "Projetos Paralisados",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "cronica",
+    "fabio",
+    "neurologia",
+    "pontes"
+   ],
+   "paleta": [
+    "#1C2A5E",
+    "#00A9E0"
+   ],
+   "estilo": "Azul-marinho `#1C2A5E` + ciano `#00A9E0` + branco; paciente idoso(a) com mão na cabeça, card ciano com título branco em itálico (\"Sua dor crônica limita seu sucesso?\"), curva marinha no rodapé. Tom: médico empático."
+  },
+  {
+   "id": "projetos-paralisados-grupo-camp",
+   "cliente": "Grupo Camp",
+   "segmento": "blocos de concreto, concreto usinado; Directional",
+   "pasta": "Projetos Paralisados",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "blocos",
+    "camp",
+    "concreto",
+    "directional",
+    "grupo",
+    "usinado"
+   ],
+   "paleta": [
+    "#1E40AF",
+    "#FFD100"
+   ],
+   "estilo": "Azul-royal `#1E40AF` + amarelo `#FFD100` + cinza concreto. Palavra \"BLOCOS\" gigante cortada, blocos 3D recortados, caminhão betoneira, selos circulares amarelos. Tom: fornecedor de construtora."
+  },
+  {
+   "id": "projetos-paralisados-startec",
+   "cliente": "Startec",
+   "segmento": "eletrônicos e eletrodomésticos, varejo",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "eletrodomesticos",
+    "eletronicos",
+    "startec",
+    "varejo"
+   ],
+   "paleta": [
+    "#1E5BB8",
+    "#F7931E"
+   ],
+   "estilo": "Azul-royal `#1E5BB8` + laranja `#F7931E` + preto (Black Friday com fogo). Asap Condensed Black/Bold + Montserrat BoldItalic/Black. Grade de produtos com preço em tarja, \"É AGORA! SÓ NO PIX, PREÇO IMPOSSÍVEL!\", cadeira gamer e notebook. Paleta definida em swatches no próprio projeto. Tom: varejo agressivo."
+  },
+  {
+   "id": "projetos-paralisados-loterica-ponto-da-sorte",
+   "cliente": "Lotérica Ponto da Sorte",
+   "segmento": "versão de anúncio",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "loterica",
+    "ponto",
+    "sorte"
+   ],
+   "paleta": [
+    "#00A651",
+    "#1E6FD0"
+   ],
+   "estilo": "Verde-loteria `#00A651` / azul `#1E6FD0` + amarelo + dourado; bilhetes da Mega recortados, moedas e fogos, \"ÚLTIMAS COTAS!\" com contorno, tabela de bolões com preço. Mulher sorrindo com bilhete (\"Mega da Virada R$850 milhões\")."
+  },
+  {
+   "id": "projetos-paralisados-suins-alimentos",
+   "cliente": "Suins Alimentos",
+   "segmento": "bacon e defumados para revenda e lanchonetes",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "alimentos",
+    "bacon",
+    "defumados",
+    "lanchonetes",
+    "revenda",
+    "suins"
+   ],
+   "paleta": [
+    "#C8102E"
+   ],
+   "estilo": "Vermelho `#C8102E` + preto + branco; script bold \"Bacon\" gigante, embalagem/peça recortada, condensada caixa alta (\"CANSADO DE VENDER O MESMO QUE TODOS?\"), depoimentos de lanchonetes com estrelas. Poppins Bold/MediumItalic. Tom: diferenciação para o revendedor."
+  },
+  {
+   "id": "projetos-paralisados-sbc-vans",
+   "cliente": "SBC Vans",
+   "segmento": "peças para vans",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "pecas",
+    "vans"
+   ],
+   "paleta": [
+    "#E30613"
+   ],
+   "estilo": "Vermelho `#E30613` + branco + cinza; peças em grade, van, motoboy de entrega, barra inferior vermelha \"Comprar agora\", ícones com benefícios (Entrega rápida, 4 lojas físicas). Tom: \"Van parada? Prejuízo na certa!\"."
+  },
+  {
+   "id": "projetos-paralisados-awh-esquadrias",
+   "cliente": "AWH Esquadrias",
+   "segmento": "esquadrias premium, 35 anos",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "anos",
+    "esquadrias",
+    "premium"
+   ],
+   "paleta": [
+    "#2F6FD0"
+   ],
+   "estilo": "Foto arquitetônica com overlay azul-marinho/escuro, branco + azul `#2F6FD0` de destaque; Alexandria ExtraLight/Regular/SemiBold (fina e espaçada), selo \"35 anos\". Tom: \"Uma obra, um fornecedor de esquadrias, zero improviso\"."
+  },
+  {
+   "id": "projetos-paralisados-la-vie",
+   "cliente": "La Vie",
+   "segmento": "clínica de fertilidade",
+   "pasta": "Projetos Paralisados",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "clinica",
+    "fertilidade"
+   ],
+   "paleta": [
+    "#1F5C55",
+    "#E8746A"
+   ],
+   "estilo": "Verde-petróleo `#1F5C55` + rosa-salmão `#E8746A` + creme; casal ou gestante com luz quente, gradiente petróleo, título branco bold com última linha maior, barra inferior rosa com CTA (\"AGENDAR TELECONSULTA DISCRETA\"). Tom: sensível e discreto."
+  },
+  {
+   "id": "projetos-paralisados-valebrum",
+   "cliente": "Valebrum",
+   "segmento": "revenda O Boticário: recrutamento de revendedoras",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "boticario",
+    "recrutamento",
+    "revenda",
+    "revendedoras",
+    "valebrum"
+   ],
+   "paleta": [
+    "#A8D5BA",
+    "#2E5E4E"
+   ],
+   "estilo": "Verde-menta `#A8D5BA` + verde-escuro `#2E5E4E` + creme; serifada + script (\"renda extra\", \"Atenção\"), sacolas e perfumes do Boticário, \"50%\" gigante, lista com ícones. Tom: renda extra."
+  },
+  {
+   "id": "projetos-paralisados-magnagym",
+   "cliente": "MagnaGym",
+   "segmento": "anúncios de pré-venda, ver Social Media",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "anuncios",
+    "magnagym",
+    "venda"
+   ],
+   "paleta": [],
+   "estilo": "Preto/grafite + branco + dourado no selo \"EXCLUSIVO\"; condensada caixa alta (\"A MAGNAGYM NÃO É PARA TODOS.\", \"O GRUPO VIP ABRIU\"), atletas recortados, preço de fundador \"R$9,90\" em card, tabela de plano com ✓/✗. Tom: exclusividade e escassez."
+  },
+  {
+   "id": "projetos-paralisados-citycar",
+   "cliente": "Citycar",
+   "segmento": "proteção veicular",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "citycar",
+    "protecao",
+    "veicular"
+   ],
+   "paleta": [
+    "#0B2A6B",
+    "#E30613"
+   ],
+   "estilo": "Azul-marinho `#0B2A6B` + vermelho `#E30613` + branco; carro prata com escudo vermelho 3D, guincho, pessoa sorrindo, preço \"R$220/mês\" ou \"menos de R$3,00 por dia\", ícones (24h, roubo, colisão). Square721 BT + Helvetica. Tom: \"sem burocracia, sem robô\"."
+  },
+  {
+   "id": "projetos-paralisados-ferticlin",
+   "cliente": "Ferticlin",
+   "segmento": "reprodução humana",
+   "pasta": "Projetos Paralisados",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "ferticlin",
+    "humana",
+    "reproducao"
+   ],
+   "paleta": [],
+   "estilo": "Branco + vermelho/coral + lilás; médico em foto real com bebês (prova), ilustração 3D de FIV, depoimentos. Titillium (vários pesos). Tom: sonho e ciência."
+  },
+  {
+   "id": "projetos-paralisados-ghs-solucoes",
+   "cliente": "GHS Soluções",
+   "segmento": "lapidação de pisos de concreto",
+   "pasta": "Projetos Paralisados",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "concreto",
+    "lapidacao",
+    "pisos",
+    "solucoes"
+   ],
+   "paleta": [
+    "#0E8C8C"
+   ],
+   "estilo": "Teal `#0E8C8C` + preto + branco; o especialista (Gabriel Horstmann) de capacete e braços cruzados, card escuro arredondado com lista numerada, faixas diagonais teal, assinatura manuscrita. Tom: autoridade técnica pessoal (\"O especialista em pisos está aqui\")."
+  },
+  {
+   "id": "projetos-paralisados-campvasos",
+   "cliente": "Campvasos",
+   "segmento": "vasos, pedras e jardinagem",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "campvasos",
+    "jardinagem",
+    "pedras",
+    "vasos"
+   ],
+   "paleta": [
+    "#4CD137"
+   ],
+   "estilo": "Verde-limão `#4CD137` + verde-escuro + branco; produto (seixos, argila, vasos) em mão ou grade, logo \"cv\" com folha, selo \"%\" circular, título com fundo verde em tarja. Tom: varejo de jardim."
+  },
+  {
+   "id": "projetos-paralisados-iluminar",
+   "cliente": "Iluminar",
+   "segmento": "materiais e engenharia elétrica",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "eletrica",
+    "engenharia",
+    "iluminar",
+    "materiais"
+   ],
+   "paleta": [
+    "#1E3FA0",
+    "#FFD200"
+   ],
+   "estilo": "Azul-royal `#1E3FA0` + amarelo `#FFD200` + branco; eletricista de capacete, mapa do Brasil, raio, marca-texto amarelo sobre palavras (\"25 ANOS\"). Tom: experiência."
+  },
+  {
+   "id": "projetos-paralisados-dorpa",
+   "cliente": "Dorpa",
+   "segmento": "TI, nuvem e suporte para contadores",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "contadores",
+    "dorpa",
+    "nuvem",
+    "suporte"
+   ],
+   "paleta": [
+    "#1F5FE0"
+   ],
+   "estilo": "Azul-elétrico `#1F5FE0` → roxo neon, branco; servidores e nuvem com glow, executivo estressado, título bold com destaque magenta/roxo. Tom: tech B2B."
+  },
+  {
+   "id": "projetos-paralisados-metal-adm",
+   "cliente": "Metal ADM",
+   "segmento": "churrasqueiras e acessórios",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "acessorios",
+    "churrasqueiras",
+    "metal"
+   ],
+   "paleta": [
+    "#F26B1D"
+   ],
+   "estilo": "Azul-marinho + laranja `#F26B1D`; script brush (\"Venda Mais, Pague Menos\", \"Churrasco em Lucro!\"), espetos e carne na brasa, cupom com picote e QR (\"METAL7 – 7% de desconto\"). Tom: revenda e churrasco."
+  },
+  {
+   "id": "projetos-paralisados-odontoclinic",
+   "cliente": "Odontoclinic",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "odontoclinic"
+   ],
+   "paleta": [],
+   "estilo": "Azul-royal → ciano, branco; dentadura/implante 3D, pacientes sorrindo, círculo branco com título azul bold (\"Sorria com Confiança\"), pílula azul. Tom: autoestima."
+  },
+  {
+   "id": "projetos-paralisados-duckbill-cookies-cafe",
+   "cliente": "Duckbill Cookies & Café",
+   "segmento": "franquia",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "cafe",
+    "cookies",
+    "duckbill",
+    "franquia"
+   ],
+   "paleta": [
+    "#E30613"
+   ],
+   "estilo": "Vermelho `#E30613` + preto + branco; cookies com gotas em close, script (\"Você pode faturar até R$80 mil/mês\"), fundo de lettering preto e branco (doodle), fachada da loja. Tom: oportunidade de franquia."
+  },
+  {
+   "id": "projetos-paralisados-control-films",
+   "cliente": "Control Films",
+   "segmento": "películas automotivas e residenciais",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "automotivas",
+    "control",
+    "films",
+    "peliculas",
+    "residenciais"
+   ],
+   "paleta": [
+    "#0E1E4A"
+   ],
+   "estilo": "Azul-marinho `#0E1E4A` + ciano + prata; carros premium (BMW X7) e prédios espelhados, condensada itálica (\"PELÍCULAS DE ALTA PERFORMANCE\"), selos de marca de película. Tom: proteção e estilo."
+  },
+  {
+   "id": "projetos-paralisados-hiper-textil-panosul",
+   "cliente": "Hiper Têxtil / Panosul",
+   "segmento": "cama, mesa e banho para lojistas",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "banho",
+    "cama",
+    "hiper",
+    "lojistas",
+    "mesa",
+    "panosul",
+    "textil"
+   ],
+   "paleta": [],
+   "estilo": "Vermelho e azul da logo Panosul, produto têxtil em mesa de madeira, serifada itálica (\"Sua loja preparada para as vendas de inverno\"). Selo \"lojistas\"."
+  },
+  {
+   "id": "projetos-paralisados-obc-producoes",
+   "cliente": "OBC Produções",
+   "segmento": "eventos corporativos",
+   "pasta": "Projetos Paralisados",
+   "familia": "K. Evento/infoproduto",
+   "palavras": [
+    "corporativos",
+    "eventos",
+    "producoes"
+   ],
+   "paleta": [
+    "#F7A21B"
+   ],
+   "estilo": "Preto + dourado/laranja `#F7A21B`; foto da equipe com camisetas, palco iluminado, condensada caixa alta (\"SEU EVENTO DOS SONHOS\"), cantoneiras finas. Tom: experiência."
+  },
+  {
+   "id": "projetos-paralisados-bardoh",
+   "cliente": "Bardôh",
+   "segmento": "moda feminina, atacado",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "atacado",
+    "bardoh",
+    "feminina",
+    "moda"
+   ],
+   "paleta": [],
+   "estilo": "Editorial de moda; logo serifado espaçado \"BARDÔH\" branco sobre foto, cores da coleção (vermelho, creme, bege). \"COMPRE NO ATACADO\" discreto. Tom: luxo minimalista."
+  },
+  {
+   "id": "projetos-paralisados-gold-tassel",
+   "cliente": "Gold Tassel",
+   "segmento": "intercâmbio e bolsas de estudo",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "bolsas",
+    "estudo",
+    "gold",
+    "intercambio",
+    "tassel"
+   ],
+   "paleta": [
+    "#FFC20E"
+   ],
+   "estilo": "Preto + amarelo `#FFC20E` + magenta em datas; fotos de universidades e cidades (Harvard, Auckland, Bangkok), condensada caixa alta (\"BOLSAS DE ESTUDOS NOS ESTADOS UNIDOS\"), mapa com pinos. Tom: sonho acadêmico."
+  },
+  {
+   "id": "projetos-paralisados-cabana-alimentos",
+   "cliente": "Cabana Alimentos",
+   "segmento": "temperos e grãos para comércio",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "alimentos",
+    "cabana",
+    "comercio",
+    "graos",
+    "temperos"
+   ],
+   "paleta": [
+    "#D4A017",
+    "#5A6B2A"
+   ],
+   "estilo": "Mostarda `#D4A017` + verde-oliva `#5A6B2A` + terracota; especiarias em close (cúrcuma, chia, moqueca), serifada bold, faixa com padrão étnico (vermelho, verde e amarelo) no topo, tarja vermelha. Tom: \"Abasteça seu negócio com qualidade\"."
+  },
+  {
+   "id": "projetos-paralisados-controle-imoveis",
+   "cliente": "Controle Imóveis",
+   "segmento": "imobiliária, SC",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "controle",
+    "imobiliaria",
+    "imoveis"
+   ],
+   "paleta": [
+    "#0B2A6B"
+   ],
+   "estilo": "Azul-marinho `#0B2A6B` + azul-claro + branco; foto do prédio com nome do empreendimento em caixa alta (\"ALTAMIRO CHAVES\"), barra branca de ícones (quartos, banheiros, vagas, m²), card de vaga de emprego. Tom: informativo."
+  },
+  {
+   "id": "projetos-paralisados-lion-rolling-circus",
+   "cliente": "Lion Rolling Circus",
+   "segmento": "dichavadores e tabacaria",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "circus",
+    "dichavadores",
+    "lion",
+    "rolling",
+    "tabacaria"
+   ],
+   "paleta": [
+    "#FFD100",
+    "#0E8C8C"
+   ],
+   "estilo": "Amarelo `#FFD100` texturizado + teal `#0E8C8C` + magenta; produto recortado, bolas de futebol (campanha Copa), display arredondado bold com contorno (\"DICHAVA BOLA\"). Tom: irreverente."
+  },
+  {
+   "id": "projetos-paralisados-donna-flor-madeiras",
+   "cliente": "Donna Flor Madeiras",
+   "segmento": "mesas rústicas de madeira maciça",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "donna",
+    "flor",
+    "macica",
+    "madeira",
+    "madeiras",
+    "mesas",
+    "rusticas"
+   ],
+   "paleta": [
+    "#B5763A"
+   ],
+   "estilo": "Fundo cinza-claro ou foto de showroom + caramelo/cobre `#B5763A` + preto; % gigante em degradê (\"70% OFF\"), selo \"BOTA FORA\", \"CADEIRAS NÃO INCLUSAS\" em letra espaçada, card fosco translúcido. Tom: queima de estoque premium."
+  },
+  {
+   "id": "projetos-paralisados-fm-solucoes",
+   "cliente": "FM Soluções",
+   "segmento": "locação de impressoras e produtos de limpeza",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "impressoras",
+    "limpeza",
+    "locacao",
+    "produtos",
+    "solucoes"
+   ],
+   "paleta": [
+    "#4A1A7A"
+   ],
+   "estilo": "Roxo `#4A1A7A` + azul-royal + magenta; frasco de produto ou impressora recortados, título bold branco com tarja magenta (\"Happy hour da dona de casa\"). Tom: leve e direto."
+  },
+  {
+   "id": "projetos-paralisados-chb-sistemas",
+   "cliente": "CHB Sistemas",
+   "segmento": "gestão de fazendas",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "fazendas",
+    "gestao",
+    "sistemas"
+   ],
+   "paleta": [
+    "#1A2A5E",
+    "#F28C28"
+   ],
+   "estilo": "Azul-marinho `#1A2A5E` + laranja `#F28C28`; trator, produtor com tablet, mockup de app; caixa alta bold com destaque laranja (\"NO TEMPO CERTO DE TROCA?\"). Tom: agro-tech."
+  },
+  {
+   "id": "projetos-paralisados-ghaat",
+   "cliente": "Ghaat",
+   "segmento": "moda feminina em linho",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "feminina",
+    "ghaat",
+    "linho",
+    "moda"
+   ],
+   "paleta": [],
+   "estilo": "Off-white/areia + dourado; editorial de moda com muito respiro, serifada fina caixa alta + script (\"24 HORAS de frete grátis\", \"Vestido Delhi\"). Tom: slow fashion."
+  },
+  {
+   "id": "projetos-paralisados-baldochi-advocacia",
+   "cliente": "Baldochi Advocacia",
+   "segmento": "concursos públicos, TEA/TDAH, marketplaces",
+   "pasta": "Projetos Paralisados",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "advocacia",
+    "baldochi",
+    "concursos",
+    "marketplaces",
+    "publicos",
+    "tdah"
+   ],
+   "paleta": [
+    "#1E4A3C",
+    "#C48A4A"
+   ],
+   "estilo": "Verde-escuro `#1E4A3C` + caramelo `#C48A4A` + bege; \"?\" 3D gigante, pessoa preocupada em card arredondado, título com marca-texto caramelo (\"CNU?\"), linhas topográficas ao fundo. Tom: jurídico próximo."
+  },
+  {
+   "id": "projetos-paralisados-instituto-calandrini",
+   "cliente": "Instituto Calandrini",
+   "segmento": "cirurgia plástica e medicina estética",
+   "pasta": "Projetos Paralisados",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "calandrini",
+    "cirurgia",
+    "estetica",
+    "instituto",
+    "medicina",
+    "plastica"
+   ],
+   "paleta": [
+    "#0E1E4A",
+    "#F7A21B"
+   ],
+   "estilo": "Azul-marinho `#0E1E4A` + laranja/âmbar `#F7A21B` + branco; fotos reais de cirurgia e equipe, serifada itálica branca centralizada (\"Busque a diferença com quem tem a excelência!\"), antes e depois facial, parcelamento \"12x\". Tom: excelência médica."
+  },
+  {
+   "id": "projetos-paralisados-hidropress",
+   "cliente": "Hidropress",
+   "segmento": "sistemas hidráulicos agrícolas",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "agricolas",
+    "hidraulicos",
+    "hidropress",
+    "sistemas"
+   ],
+   "paleta": [
+    "#1E50C8"
+   ],
+   "estilo": "Azul-royal `#1E50C8` + branco + cinza-aço; trator azul, motor hidráulico recortado, itálico caixa alta, faixas diagonais, ícone \"PRONTA ENTREGA\". Tom: potência e durabilidade."
+  },
+  {
+   "id": "projetos-paralisados-leaders-connection",
+   "cliente": "Leaders Connection",
+   "segmento": "evento de liderança",
+   "pasta": "Projetos Paralisados",
+   "familia": "K. Evento/infoproduto",
+   "palavras": [
+    "connection",
+    "evento",
+    "leaders",
+    "lideranca"
+   ],
+   "paleta": [
+    "#0E3FBF"
+   ],
+   "estilo": "Azul-elétrico `#0E3FBF` → marinho + branco; palestrantes recortados com luz de palco, peça de xadrez, display condensado/itálico (\"ELEVE SUA LIDERANÇA A OUTRO PATAMAR\"), data gigante (\"14 JUN SAB\"). Tom: evento motivacional."
+  },
+  {
+   "id": "projetos-paralisados-maestria-em-lideranca",
+   "cliente": "Maestria em Liderança",
+   "segmento": "evento/palestra",
+   "pasta": "Projetos Paralisados",
+   "familia": "K. Evento/infoproduto",
+   "palavras": [
+    "evento",
+    "lideranca",
+    "maestria",
+    "palestra"
+   ],
+   "paleta": [
+    "#F26B1D"
+   ],
+   "estilo": "Laranja-fogo `#F26B1D` + preto + amarelo; palestrantes, caixa-preta com luz, faixa de fita de isolamento \"VAGAS LIMITADAS\", condensada bold (\"CHOQUE DE REALIDADE\"). Tom: urgência e provocação."
+  },
+  {
+   "id": "projetos-paralisados-otto-lt",
+   "cliente": "Otto LT",
+   "segmento": "inversores e nobreaks",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "inversores",
+    "nobreaks",
+    "otto"
+   ],
+   "paleta": [
+    "#FFD200"
+   ],
+   "estilo": "Amarelo `#FFD200` (cor do produto) + azul-royal + branco; produto amarelo recortado, preço em caixa azul (\"R$6.990,00\"), selo \"PRONTA ENTREGA\" com caminhão, 5 estrelas. Tom: energia segura."
+  },
+  {
+   "id": "projetos-paralisados-mediare",
+   "cliente": "Mediare",
+   "segmento": "plano de saúde",
+   "pasta": "Projetos Paralisados",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "mediare",
+    "plano",
+    "saude"
+   ],
+   "paleta": [
+    "#F28C28",
+    "#6BB536"
+   ],
+   "estilo": "Laranja `#F28C28` + verde `#6BB536` + branco; família, bebê, mãos em coração, título caixa alta laranja/verde, pílula verde. Tom: proteção familiar."
+  },
+  {
+   "id": "projetos-paralisados-dana-ka",
+   "cliente": "Dana.Ka",
+   "segmento": "moda feminina",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "dana",
+    "feminina",
+    "moda"
+   ],
+   "paleta": [],
+   "estilo": "Fundo cinza-quente de estúdio, modelo de corpo inteiro, tipografia mínima serifada espaçada, cores da peça como acento. Tom: elegante."
+  },
+  {
+   "id": "projetos-paralisados-mlabb",
+   "cliente": "Mlabb",
+   "segmento": "versão de anúncio; ver pasta 1",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "mlabb"
+   ],
+   "paleta": [
+    "#7AC943"
+   ],
+   "estilo": "Azul-petróleo + verde-lima `#7AC943` + vermelho dos gummies; pote de gummy na mão, ursinho 3D, depoimento de cliente em card de vidro, linha de produção. Tom: \"Grandes marcas confiam na Mlabb\"."
+  },
+  {
+   "id": "projetos-paralisados-interforma-equipamentos",
+   "cliente": "Interforma Equipamentos",
+   "segmento": "escoramento metálico para obras",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "equipamentos",
+    "escoramento",
+    "interforma",
+    "metalico",
+    "obras"
+   ],
+   "paleta": [
+    "#E30613"
+   ],
+   "estilo": "Foto industrial de estoque de peças de aço com overlay escuro; texto fino branco + linha vermelha `#E30613` bold (\"ESCOLHA A INTERFORMA\"), logo vermelho no rodapé. Tom: sóbrio, \"desde 1974\"."
+  },
+  {
+   "id": "projetos-paralisados-campo-verde-casa-construcao",
+   "cliente": "Campo Verde Casa & Construção",
+   "segmento": "",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "campo",
+    "casa",
+    "construcao",
+    "verde"
+   ],
+   "paleta": [
+    "#1E3FA0",
+    "#E30613"
+   ],
+   "estilo": "Azul-royal `#1E3FA0` + vermelho `#E30613` em pinceladas + branco; sacos de cimento e latas de tinta recortados, dono/vendedor com joinha, desenho a lápis do fundador, título branco com tarja vermelha (\"Aqui tem tudo!\", \"35 anos\"). Tom: loja de bairro de confiança."
+  },
+  {
+   "id": "projetos-paralisados-moveis-junco",
+   "cliente": "Móveis Junco",
+   "segmento": "móveis de área externa, fibra e madeira",
+   "pasta": "Projetos Paralisados",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "area",
+    "externa",
+    "fibra",
+    "junco",
+    "madeira",
+    "moveis"
+   ],
+   "paleta": [],
+   "estilo": "Fotos de ambiente externo luxuoso com overlay escuro, serifada fina branca (\"Exclusividade Natural\"), logo \"JUNCO\" laranja, preço grande serifado (\"R$1234,00\"), \"Grupo VIP\". Tom: design e natureza."
+  },
+  {
+   "id": "projetos-paralisados-brasil-pvc",
+   "cliente": "Brasil PVC",
+   "segmento": "versão de anúncio; ver pasta 1",
+   "pasta": "Projetos Paralisados",
+   "familia": "A. Neon industrial",
+   "palavras": [
+    "brasil"
+   ],
+   "paleta": [
+    "#0E7A3A",
+    "#FFE600"
+   ],
+   "estilo": "Verde `#0E7A3A` + amarelo `#FFE600` + listras de obra amarelo e preto; tabela de produtos com preço por item (\"FECHA MÊS MACEIÓ\"), selo de reciclagem, \"Construir com consciência é o FUTURO\"."
+  },
+  {
+   "id": "projetos-paralisados-metainer",
+   "cliente": "Metainer",
+   "segmento": "containers modulares e lojas em contêiner",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "containers",
+    "conteiner",
+    "lojas",
+    "metainer",
+    "modulares"
+   ],
+   "paleta": [
+    "#F26B1D",
+    "#1E3FA0"
+   ],
+   "estilo": "Laranja `#F26B1D` + azul-royal `#1E3FA0` + branco; contêiner recortado ou obra pronta, QR code grande (\"Avalie o nosso showroom\"), card laranja, selo \"OBRA LIMPA\". Tom: rapidez (\"Sua loja pronta em semanas\")."
+  },
+  {
+   "id": "projetos-paralisados-inti-energia",
+   "cliente": "Inti Energia",
+   "segmento": "energia solar por assinatura",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "assinatura",
+    "energia",
+    "inti",
+    "solar"
+   ],
+   "paleta": [
+    "#5DC21E"
+   ],
+   "estilo": "Verde-limão `#5DC21E` + branco + grafite; dinheiro queimando ou na lixeira (metáfora), ícones de fluxo (usina → distribuidora → empresa), executivo, pílula escura. Tom: economia de 25%."
+  },
+  {
+   "id": "projetos-paralisados-alpha-terraplanagem",
+   "cliente": "Alpha Terraplanagem",
+   "segmento": "locação de máquinas",
+   "pasta": "Projetos Paralisados",
+   "familia": null,
+   "palavras": [
+    "alpha",
+    "locacao",
+    "maquinas",
+    "terraplanagem"
+   ],
+   "paleta": [
+    "#F28C28"
+   ],
+   "estilo": "Marinho + laranja `#F28C28`; aperto de mão diante de retroescavadeira, condensada caixa alta laranja (\"LOCAÇÃO DE MÁQUINAS? TEMOS PRONTA-ENTREGA!\"), fotos de evento da equipe."
+  },
+  {
+   "id": "projetos-paralisados-arca-brindes",
+   "cliente": "Arca Brindes",
+   "segmento": "versão de anúncio; ver pasta 1",
+   "pasta": "Projetos Paralisados",
+   "familia": "E. Clean de produto em off-white",
+   "palavras": [
+    "arca",
+    "brindes"
+   ],
+   "paleta": [
+    "#F7931E"
+   ],
+   "estilo": "Laranja `#F7931E` + preto + branco; garrafas térmicas e kits recortados, script do logo, \"IMPACTO REAL\" gigante laranja, script \"Dia dos Pais\", card branco arredondado com \"Garantia de cobrir qualquer oferta da concorrência\"."
+  },
+  {
+   "id": "projetos-paralisados-medicina-em-foco",
+   "cliente": "Medicina em Foco",
+   "segmento": "clínica: check-up, colonoscopia, saúde LGBTQIA+",
+   "pasta": "Projetos Paralisados",
+   "familia": "B. Saúde clara e acolhedora",
+   "palavras": [
+    "check",
+    "clinica",
+    "colonoscopia",
+    "foco",
+    "lgbtqia",
+    "medicina",
+    "saude"
+   ],
+   "paleta": [],
+   "estilo": "Azul-royal → teal + gradiente arco-íris em campanhas de inclusão; coração 3D, médico com prancheta, título caixa alta bold, preço \"a partir de R$1.390\". Tom: acolhimento (\"Saúde com respeito e inclusão para todos\")."
+  },
+  {
+   "id": "projetos-paralisados-sigma-farma-carapicuiba",
+   "cliente": "Sigma Farma Carapicuíba",
+   "segmento": "farmácia",
+   "pasta": "Projetos Paralisados",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "carapicuiba",
+    "farma",
+    "farmacia",
+    "sigma"
+   ],
+   "paleta": [
+    "#E30613"
+   ],
+   "estilo": "Vermelho `#E30613` + azul-royal + amarelo; produto (Elseve, Eno, Babysec) recortado, selo circular vermelho de preço (\"R$27,99 CADA\"), display 3D \"OFERTAS IMPERDÍVEIS\", card de notificação de app com sino amarelo. Tom: varejo popular."
+  },
+  {
+   "id": "pontual-abyta",
+   "cliente": "Abytá",
+   "segmento": "incorporadora; empreendimento \"Nações Unidas\", HIS, Zona Sul de SP",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "abyta",
+    "empreendimento",
+    "incorporadora",
+    "nacoes",
+    "unidas",
+    "zona"
+   ],
+   "paleta": [
+    "#1B3156",
+    "#213E78",
+    "#F5C518",
+    "#C8102E"
+   ],
+   "estilo": "Paleta: azul-marinho `#1B3156`/`#213E78`, amarelo-ouro `#F5C518` (logo e preços), faixa vermelha `#C8102E` no topo (\"ANTECIPE-SE AO LANÇAMENTO\"), branco, ondas azuis em gradiente no fundo. Fontes: sans geométrica bold (logo em minúsculas arredondadas), display \"techno\" caixa alta para chamadas (\"MORE NA ZONA SUL E ESTEJA CONECTADO A TUDO\"), preço em extra-bold com \"R$\" pequeno. Composição de anúncio imobiliário: faixa de urgência no topo, logo + \"1 E 2 DORMS.\" em caixa com contorno, render da torre ou do interior decorado, preço \"a partir de R$219mil\", selo \"ATÉ 100% FINANCIADO\", pino de localização com os pontos próximos (Estação/Terminal Santo Amaro, Marginal Pinheiros), rodapé com régua de logos (incorporadora, RIVA, Prefeitura de SP, HIS2/R2V) e texto legal miúdo. Formatos: Meta Ads feed 1080×1080, 1080×1440 e story 1080×1920, em variações A/B/C/D. Tom: lançamento, urgência, preço e "
+  },
+  {
+   "id": "pontual-requestia",
+   "cliente": "Requestia",
+   "segmento": "software ITSM/ESM",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "itsm",
+    "requestia",
+    "software"
+   ],
+   "paleta": [
+    "#1F4FD8",
+    "#FF7A1A"
+   ],
+   "estilo": "Azul-royal `#1F4FD8` + laranja `#FF7A1A` (CTA) + branco; profissional de TI sorrindo com notebook, arco azul atrás, título bold com marca-texto azul (\"Falta só um passo\"), pílula laranja. Tom: SaaS B2B."
+  },
+  {
+   "id": "pontual-eterliv",
+   "cliente": "ETERLIV",
+   "segmento": "estética/beleza premium, Paraguai; peças em espanhol e português",
+   "pasta": "Pontual",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "beleza",
+    "espanhol",
+    "estetica",
+    "eterliv",
+    "paraguai",
+    "pecas",
+    "portugues",
+    "premium"
+   ],
+   "paleta": [
+    "#8A5A3C"
+   ],
+   "estilo": "Marrom-caramelo `#8A5A3C` → bege, dourado; serifada fina caixa alta espaçada (\"RESULTADO\", \"EL FUTURO DE TU PIEL\"), retrato close de pele luminosa, aparelho na mão. Tom: luxo minimalista."
+  },
+  {
+   "id": "pontual-harmonia-contabilidade",
+   "cliente": "Harmonia Contabilidade",
+   "segmento": "",
+   "pasta": "Pontual",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "contabilidade",
+    "harmonia"
+   ],
+   "paleta": [
+    "#0E2A5C",
+    "#E30613"
+   ],
+   "estilo": "Azul-marinho `#0E2A5C` + vermelho `#E30613` (CTA) + branco; sócio de terno em retrato de estúdio, card azul com título caixa alta (\"VOCÊ CONFIA 100% NOS NÚMEROS…?\"), gráfico 3D. Tom: contabilidade estratégica."
+  },
+  {
+   "id": "pontual-incasa",
+   "cliente": "InCasa",
+   "segmento": "móveis; ver Incasa na pasta 1",
+   "pasta": "Pontual",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "incasa",
+    "moveis"
+   ],
+   "paleta": [
+    "#1F4FD8",
+    "#C5D86D"
+   ],
+   "estilo": "Aqui em outra pele: azul-royal `#1F4FD8` + verde-lima `#C5D86D`, foto do móvel em ambiente, título azul bold + itálico cinza, tarja azul \"Eleve o design da sua sala.\"."
+  },
+  {
+   "id": "pontual-qualyjet-saneamento",
+   "cliente": "QualyJet Saneamento",
+   "segmento": "desassoreamento/dragagem",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "desassoreamento",
+    "dragagem",
+    "qualyjet",
+    "saneamento"
+   ],
+   "paleta": [],
+   "estilo": "Prints de WhatsApp (cliente oculto); criativo: lagoa vista de cima + card azul translúcido arredondado (\"Sua licença ambiental em risco por assoreamento?\")."
+  },
+  {
+   "id": "pontual-accure",
+   "cliente": "Accure",
+   "segmento": "contabilidade para infoprodutores",
+   "pasta": "Pontual",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "accure",
+    "contabilidade",
+    "infoprodutores"
+   ],
+   "paleta": [
+    "#0D3B3A",
+    "#3FD6B0"
+   ],
+   "estilo": "Verde-petróleo escuro `#0D3B3A` + verde-água `#3FD6B0` + branco; especialista em retrato com expressão (dedo na boca, pensativo), ícones 3D (moedas, código), título leve + bold (\"Crescer rápido no Digital / tem um Risco\"), pílula verde. Tom: alerta fiscal."
+  },
+  {
+   "id": "pontual-profasa",
+   "cliente": "Profasa",
+   "segmento": "ferramentas de dobra e estampagem",
+   "pasta": "Pontual",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "dobra",
+    "estampagem",
+    "ferramentas",
+    "profasa"
+   ],
+   "paleta": [
+    "#FFD400"
+   ],
+   "estilo": "Preto + amarelo `#FFD400`; foto industrial (dobradeira, laser), card hexagonal com borda amarela \"ENGENHARIA RESOLVE.\", condensada caixa alta. Tom técnico."
+  },
+  {
+   "id": "pontual-bv-books",
+   "cliente": "BV Books",
+   "segmento": "bíblias, editora",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "biblias",
+    "books",
+    "editora"
+   ],
+   "paleta": [],
+   "estilo": "Preto + off-white + dourado; bíblia em capa de couro sobre fundo escuro ou claro, serifada caixa alta (\"KING JAMES NÃO É TUDO IGUAL.\"). Tom: clássico."
+  },
+  {
+   "id": "pontual-arina",
+   "cliente": "Arina",
+   "segmento": "distribuidora de produtos alimentícios",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "alimenticios",
+    "arina",
+    "distribuidora",
+    "produtos"
+   ],
+   "paleta": [
+    "#1E5B3A",
+    "#F2B71B"
+   ],
+   "estilo": "Verde-escuro `#1E5B3A` + amarelo-trigo `#F2B71B` + creme; logo com espigas, saco de farinha recortado, caminhão, serifada sóbria (\"Não troque lucro por preço baixo.\"). Tom: parceria B2B."
+  },
+  {
+   "id": "pontual-innovadrones",
+   "cliente": "Innovadrones",
+   "segmento": "drones agrícolas",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "agricolas",
+    "drones",
+    "innovadrones"
+   ],
+   "paleta": [
+    "#2E8B3A",
+    "#A6CE39"
+   ],
+   "estilo": "Verde `#2E8B3A` + verde-lima `#A6CE39` + céu; drone sobre lavoura, produtor com chapéu, condensada caixa alta (\"ESTE DRONE SE PAGA.\"), botão verde. Tom: ROI rural, \"Fale com um produtor\"."
+  },
+  {
+   "id": "pontual-instituto-fd",
+   "cliente": "Instituto FD",
+   "segmento": "psicanálise e cura emocional",
+   "pasta": "Pontual",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "cura",
+    "emocional",
+    "instituto",
+    "psicanalise"
+   ],
+   "paleta": [
+    "#7A1E2C"
+   ],
+   "estilo": "Vinho `#7A1E2C` + rosé + bege; mulher (fundadora) em retrato editorial, serifada didone itálica caixa alta (\"CURA EMOCIONAL\", \"PESO EMOCIONAL\"), palavra gigante fantasma em rosa. Tom: introspectivo."
+  },
+  {
+   "id": "pontual-sig-servicos-medicos",
+   "cliente": "Sig Serviços Médicos",
+   "segmento": "cuidado de idosos e saúde mental",
+   "pasta": "Pontual",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "cuidado",
+    "idosos",
+    "medicos",
+    "mental",
+    "saude",
+    "servicos"
+   ],
+   "paleta": [
+    "#5B2A86",
+    "#2BD1C0"
+   ],
+   "estilo": "Roxo `#5B2A86` + teal/menta `#2BD1C0` + branco; foto emocional (mãos dadas, pessoa exausta) com overlay roxo, título branco com 2ª frase em menta, pílula menta ou roxa. Tom: \"Cuidar de quem você ama está te esgotando?\"."
+  },
+  {
+   "id": "pontual-atcus",
+   "cliente": "ATCUS",
+   "segmento": "presentes artesanais e decoração afetiva",
+   "pasta": "Pontual",
+   "familia": "E. Clean de produto em off-white",
+   "palavras": [
+    "afetiva",
+    "artesanais",
+    "atcus",
+    "decoracao",
+    "presentes"
+   ],
+   "paleta": [],
+   "estilo": "Bege/kraft + marrom + off-white; produto artesanal em cenário quente (vela, placa de madeira pintada), serifada (\"Presentes que fogem do óbvio.\"), botão de contorno com ícone. Tom: afetivo e artesanal."
+  },
+  {
+   "id": "pontual-recanto-da-feliz-idade",
+   "cliente": "Recanto da Feliz Idade",
+   "segmento": "residencial para idosos",
+   "pasta": "Pontual",
+   "familia": "J. Saúde sensível",
+   "palavras": [
+    "feliz",
+    "idade",
+    "idosos",
+    "recanto",
+    "residencial"
+   ],
+   "paleta": [
+    "#8E4FC2"
+   ],
+   "estilo": "Roxo `#8E4FC2` + lilás + branco; logo com coração e script, idosa em poltrona com luz suave, card roxo com texto branco, pílula branca. Tom: acolhimento."
+  },
+  {
+   "id": "pontual-bergamaschi-e-bozzo",
+   "cliente": "Bergamaschi e Bozzo",
+   "segmento": "BMBZ Sociedade de Advogados",
+   "pasta": "Pontual",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "advogados",
+    "bergamaschi",
+    "bmbz",
+    "bozzo",
+    "sociedade"
+   ],
+   "paleta": [
+    "#E8A04B"
+   ],
+   "estilo": "Off-white + laranja/âmbar `#E8A04B` + grafite; sócios em retrato dentro de cards arredondados com etiqueta de nome, condensada caixa alta laranja (\"SÓCIOS FUNDADORES!\"), arco/cápsula com foto de escritório, ícones circulares laranja. Tom: institucional jurídico moderno."
+  },
+  {
+   "id": "pontual-nexusintegra",
+   "cliente": "NexusIntegra",
+   "segmento": "consultoria tributária",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "consultoria",
+    "nexusintegra",
+    "tributaria"
+   ],
+   "paleta": [
+    "#2A0E4A",
+    "#5FD3A0"
+   ],
+   "estilo": "Roxo-escuro `#2A0E4A` + verde-menta `#5FD3A0` + preto; mockups de dashboard com glow roxo e neon. Logo em losango. Tom: tech fiscal."
+  },
+  {
+   "id": "pontual-seleta-imobiliaria",
+   "cliente": "Seleta Imobiliária",
+   "segmento": "Seleta Insider, investimento imobiliário",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "imobiliaria",
+    "imobiliario",
+    "insider",
+    "investimento",
+    "seleta"
+   ],
+   "paleta": [
+    "#F2C200",
+    "#D4F000"
+   ],
+   "estilo": "Preto/grafite + amarelo `#F2C200` + verde-limão `#D4F000` em uma variação; barras de gráfico da logo como forma gigante, corretor de terno, prédios de alto padrão (Itapema), condensada caixa alta. Tom: acesso exclusivo (\"O acesso ao ecossistema é gratuito, restrito é você\")."
+  },
+  {
+   "id": "pontual-mgo-molas",
+   "cliente": "MGO Molas",
+   "segmento": "molas e peças de moto",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "molas",
+    "moto",
+    "pecas"
+   ],
+   "paleta": [
+    "#E31E24"
+   ],
+   "estilo": "Grafite + vermelho `#E31E24` + branco; peça recortada em fundo escuro ou ficha branca com borda vermelha (código da peça), selo hexagonal \"ÍNDICE ZERO DE RETRABALHO\", condensada caixa alta, botão vermelho \"BAIXAR CATÁLOGO\". Tom: técnico de distribuidor."
+  },
+  {
+   "id": "pontual-cofama",
+   "cliente": "Cofama",
+   "segmento": "máquinas de corte de espuma",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "cofama",
+    "corte",
+    "espuma",
+    "maquinas"
+   ],
+   "paleta": [
+    "#E30613"
+   ],
+   "estilo": "Foto real de fábrica com máquina laranja + faixa branca inferior, vermelho `#E30613` em tarja (\"RETALHOS DE ESPUMA?\"), botão vermelho com seta ↘. Tom: dor de desperdício."
+  },
+  {
+   "id": "pontual-lino-geradores",
+   "cliente": "Lino Geradores",
+   "segmento": "locação de geradores",
+   "pasta": "Pontual",
+   "familia": "C. Preto e amarelo (alerta/varejo)",
+   "palavras": [
+    "geradores",
+    "lino",
+    "locacao"
+   ],
+   "paleta": [
+    "#FFC20E"
+   ],
+   "estilo": "Amarelo `#FFC20E` + preto + branco; gerador amarelo recortado em galpão/evento, título preto bold (\"Precisa de gerador agora?\"), número verde \"30 a 500 kVA\", marca-texto amarelo, selo \"+30 anos\". Tom: urgência e confiança."
+  },
+  {
+   "id": "pontual-taurus-maquinas",
+   "cliente": "Taurus Máquinas",
+   "segmento": "tratores importados",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "importados",
+    "maquinas",
+    "taurus",
+    "tratores"
+   ],
+   "paleta": [
+    "#E31E24"
+   ],
+   "estilo": "Preto + vermelho `#E31E24` + laranja do trator; trator recortado em campo, condensada caixa alta (\"TR-80. 80 CV. 4X4. A PARTIR DE R$210.000\"), selos de garantia. Tom: oferta técnica."
+  },
+  {
+   "id": "pontual-melato-metais",
+   "cliente": "Melato Metais",
+   "segmento": "perfis de alumínio",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "aluminio",
+    "melato",
+    "metais",
+    "perfis"
+   ],
+   "paleta": [
+    "#0E1A33",
+    "#2F6FE0"
+   ],
+   "estilo": "Azul-marinho `#0E1A33` + azul `#2F6FE0` + branco; perfil de alumínio 3D recortado com selo de check azul, estoque industrial escurecido, título caixa alta branco (\"SEU CLIENTE NOTOU QUE A COR MUDOU ENTRE LOTES?\"), pílula azul. Logo monograma \"MM\" em círculo + serifada espaçada. Tom: dor técnica."
+  },
+  {
+   "id": "pontual-aw-realty",
+   "cliente": "AW Realty",
+   "segmento": "imóveis de alto padrão, SP",
+   "pasta": "Pontual",
+   "familia": "H. Luxo editorial",
+   "palavras": [
+    "alto",
+    "imoveis",
+    "padrao",
+    "realty"
+   ],
+   "paleta": [],
+   "estilo": "Foto arquitetônica de luxo (interior com vista, torre com jardins), azul profundo, sans leve grande em sentence case (\"O padrão que você procurava\", \"Em São Paulo, alguns imóveis não precisam de argumento\"). Papelaria preta. Tom: discreto e de luxo."
+  },
+  {
+   "id": "pontual-osd-industria",
+   "cliente": "OSD Indústria",
+   "segmento": "tanques/estruturas para petróleo",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "estruturas",
+    "industria",
+    "petroleo",
+    "tanques"
+   ],
+   "paleta": [
+    "#F26B1D"
+   ],
+   "estilo": "Preto + laranja `#F26B1D`; peça técnica fotografada em close, condensada caixa alta \"ENGENHARIA DE PRECISÃO\", botão laranja. Prints do atendimento."
+  },
+  {
+   "id": "pontual-mega-fish-embarcacoes",
+   "cliente": "Mega Fish Embarcações",
+   "segmento": "barcos de alumínio",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "aluminio",
+    "barcos",
+    "embarcacoes",
+    "fish",
+    "mega"
+   ],
+   "paleta": [
+    "#1F6FB5"
+   ],
+   "estilo": "Foto de barco em água turquesa, azul `#1F6FB5` + branco, itálico extra-bold caixa alta (\"A SUA MELHOR EXPERIÊNCIA\", \"GIGANTE\"), botão azul escuro pequeno. Tom: lazer em família."
+  },
+  {
+   "id": "pontual-dermic",
+   "cliente": "Dermic",
+   "segmento": "dermatologia: hidradenite, psoríase",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "dermatologia",
+    "dermic",
+    "hidradenite",
+    "psoriase"
+   ],
+   "paleta": [],
+   "estilo": "Paleta clínica cinza-azulada/fria ou terracota conforme a foto; foto clínica da pele ou da equipe de jaleco, título branco bold à esquerda, botão cinza retangular. Tom: especialistas (\"Junta médica com 11 especialistas\")."
+  },
+  {
+   "id": "pontual-mania-de-troca",
+   "cliente": "Mania de Troca",
+   "segmento": "app de compra e venda local",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "compra",
+    "local",
+    "mania",
+    "troca",
+    "venda"
+   ],
+   "paleta": [
+    "#1F4FD8",
+    "#F26B1D"
+   ],
+   "estilo": "Azul-royal `#1F4FD8` + laranja `#F26B1D` + branco; formas geométricas (quartos de círculo, quadrados) nas bordas, mockup de celular com mapa, casas, pessoas reais. Botão laranja \"BAIXAR APLICATIVO GRÁTIS\". Tom: comunidade."
+  },
+  {
+   "id": "pontual-supermercado-cortez",
+   "cliente": "Supermercado Cortez",
+   "segmento": "",
+   "pasta": "Pontual",
+   "familia": "G. Varejo de oferta agressivo",
+   "palavras": [
+    "cortez",
+    "supermercado"
+   ],
+   "paleta": [
+    "#1F7A3A",
+    "#F7931E"
+   ],
+   "estilo": "Verde `#1F7A3A` + laranja `#F7931E` + amarelo-ouro; hortifrúti em explosão, sacola de pão, título bold verde/amarelo (\"HORTIFRÚTI PADRÃO OURO CORTEZ!\"), pílula laranja \"Ver ofertas no WhatsApp\"."
+  },
+  {
+   "id": "pontual-star-oeste-do-parana",
+   "cliente": "Star Oeste do Paraná",
+   "segmento": "proteção veicular",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "oeste",
+    "parana",
+    "protecao",
+    "star",
+    "veicular"
+   ],
+   "paleta": [
+    "#FF6A13"
+   ],
+   "estilo": "Azul-marinho noturno + laranja `#FF6A13` + branco; família feliz ao lado do carro ao pôr do sol, condensada caixa alta (\"PROTEJA SEU VEÍCULO SEM PESAR NO BOLSO.\" com \"BOLSO\" espaçado), caminhão em estrada, pílula laranja \"Simular minha proteção\". Tom: família e economia."
+  },
+  {
+   "id": "pontual-fann-beauty",
+   "cliente": "Fann Beauty",
+   "segmento": "cosméticos capilares profissionais",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "beauty",
+    "capilares",
+    "cosmeticos",
+    "fann",
+    "profissionais"
+   ],
+   "paleta": [
+    "#6A1FB5",
+    "#E0157A"
+   ],
+   "estilo": "Roxo `#6A1FB5` → magenta `#E0157A` + branco; frascos da linha recortados, cabeleireira com cliente, serifada itálica bold magenta (\"Não perca nenhum atendimento\", \"Fature além da agenda!\"), pílula magenta. Há peças com marcações de revisão (A/B/C) do cliente."
+  },
+  {
+   "id": "pontual-pedro-henrique-de-oliveira",
+   "cliente": "Pedro Henrique de Oliveira",
+   "segmento": "advogado previdenciário, auxílio-acidente",
+   "pasta": "Pontual",
+   "familia": "I. Especialista/autoridade pessoal",
+   "palavras": [
+    "acidente",
+    "advogado",
+    "auxilio",
+    "henrique",
+    "oliveira",
+    "pedro",
+    "previdenciario"
+   ],
+   "paleta": [
+    "#0D4A73",
+    "#F28C28"
+   ],
+   "estilo": "Azul-petróleo/oceano `#0D4A73` + laranja `#F28C28` (CTA) + bege em variação clara; advogado careca de terno ou trabalhador acidentado (gesso, capacete), serifada (título \"Seu acidente deixou uma sequela?\" com 2ª linha em laranja), monograma \"P\" gigante fantasma, pílula laranja \"Avalie seu direito\". Tom: direito do trabalhador."
+  },
+  {
+   "id": "pontual-atlas-coberturas",
+   "cliente": "Atlas Coberturas",
+   "segmento": "versão Pontual, armazenagem",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "armazenagem",
+    "atlas",
+    "coberturas",
+    "pontual"
+   ],
+   "paleta": [
+    "#09356D"
+   ],
+   "estilo": "Mesmo DNA da pasta 2 (marinho `#09356D` + branco), mas aqui com foto ocupando tudo e card ou rodapé azul: galpão branco inflável em campo e interior com luz azul, ícone circular de motor, pílula azul de contorno. Tom: continuidade operacional (\"Sua armazenagem não pode parar porque um motor parou\")."
+  },
+  {
+   "id": "pontual-holam-tour",
+   "cliente": "Holam Tour",
+   "segmento": "agência de viagens; LP do Vinicius",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "agencia",
+    "holam",
+    "tour",
+    "viagens",
+    "vinicius"
+   ],
+   "paleta": [
+    "#1F5FE0"
+   ],
+   "estilo": "Azul `#1F5FE0` + rosa/lilás (variação gradiente pôr do sol) + branco; família ou casal de mochila em foto lifestyle, condensada caixa alta branca (\"VIAJAR É APROVEITAR!\", \"39 ANOS PLANEJANDO SONHOS.\"), mão segurando moldura polaroid com a Torre Eiffel, pílula azul \"Planeje sua viagem\". Tom: sonho e confiança."
+  },
+  {
+   "id": "pontual-mercado-fotografico",
+   "cliente": "Mercado Fotográfico",
+   "segmento": "equipamentos de foto e vídeo; LP do Vinicius",
+   "pasta": "Pontual",
+   "familia": "D. Cor institucional chapada + palavra gigante",
+   "palavras": [
+    "equipamentos",
+    "foto",
+    "fotografico",
+    "mercado",
+    "video",
+    "vinicius"
+   ],
+   "paleta": [
+    "#0B2530",
+    "#1FA8E0"
+   ],
+   "estilo": "Azul-petróleo escuro `#0B2530` + ciano `#1FA8E0` + branco; lente e câmera em close com luz azul, palavra gigante cortada ao fundo (\"SETUP\", \"LENTE CERTA\" em ciano bold), selo circular da logo, botão de contorno com ícone de WhatsApp/seta. Tom: técnico-aspiracional (\"Sua próxima câmera começa com a escolha certa\")."
+  },
+  {
+   "id": "pontual-aksel-voa",
+   "cliente": "Aksel / Voa",
+   "segmento": "IA para médicos",
+   "pasta": "Pontual",
+   "familia": null,
+   "palavras": [
+    "aksel",
+    "medicos"
+   ],
+   "paleta": [
+    "#6B2FD6",
+    "#1A0B2E"
+   ],
+   "estilo": "Roxo `#6B2FD6` → violeta escuro `#1A0B2E` + branco + lilás; médico sorridente de jaleco, sans geométrica bold com underscore de cursor (\"economize_\"), card branco tipo cupom com picote, \"25% OFF em 12x sem juros\", pílulas roxas, texto em monoespaçada miúda ao fundo. Tom: SaaS em Black Friday."
+  }
+ ]
+}

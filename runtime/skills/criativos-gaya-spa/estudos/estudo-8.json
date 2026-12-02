@@ -1,0 +1,170 @@
+{
+  "id": "gaya-spa-es8",
+  "titulo": "Gaya Spa – pergunta de dor + carimbo de aniversário em fundo oliva",
+  "origem": "POST GAYA FUNDO VERDE.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/8.jpg",
+  "fundo": "linear-gradient(135deg, #DCD5C8 0%, #484B2F 100%)",
+  "cores": [
+    "#484B2F",
+    "#DCD5C8",
+    "#F3ECDF",
+    "#48492E",
+    "#A04A2A",
+    "#9F8D77"
+  ],
+  "adotar": [
+    "Headline em forma de pergunta que expõe a dor de adiar o autocuidado",
+    "Terracota #A04A2A só no CTA",
+    "Selo picotado como container da oferta (remete a vale-presente)",
+    "Fotos de olhos fechados, luz quente e muito verde natural",
+    "Logotipo gigante cortado no rodapé como assinatura"
+  ],
+  "evitar": [
+    "Anunciar evento ou oportunidade sem dizer qual é o benefício concreto",
+    "Deixar a ação sazonal sem prazo visível",
+    "Publicar sem revisar espaços duplos e quebras de linha no texto de apoio"
+  ],
+  "tags": [
+    "day spa",
+    "bem-estar",
+    "fundo oliva",
+    "serif display",
+    "selo picotado",
+    "carrossel falso",
+    "pergunta de dor",
+    "aniversário da marca",
+    "CTA pílula",
+    "marca d'água logo"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – pergunta de dor + carimbo de aniversário em fundo oliva",
+    "tipo_peca": "ad feed",
+    "formato_px": "1080x1350",
+    "pecas": 1,
+    "segmento": "Day spa",
+    "objetivo": "agendamento (conversão via WooCommerce) com gancho sazonal de aniversário",
+    "conceito": "Uma pergunta que faz a pessoa admitir que vem adiando o próprio cuidado, e o Mês de Aniversário do spa como o motivo para agendar agora.",
+    "composicao": "Grid central simétrico em 4 faixas horizontais sobre fundo sólido #484B2F. 1) Logo centralizado no topo (x≈470–610, y≈30–95, ~13% da largura). 2) Headline centralizada em 2 linhas (y≈170–340), com cerca de 130px de margem lateral. 3) Faixa de 3 fotos (y≈400–905): a do meio fica inteira e centralizada (≈425x365px, cantos levemente arredondados, ~8px), e as laterais sangram para fora do canvas, sugerindo um carrossel e passando a ideia de que há mais serviços. 4) Selo/cartão de borda picotada tipo selo postal (x≈145–915, y≈765–1028) sobrepõe a base das fotos em cerca de 140px e amarra as duas metades da peça. CTA em pílula centralizada (x≈230–842, y≈1087–1180) com sombra projetada suave. No rodapé, o logotipo 'gaya' gigante cortado em cream (y>1210) funciona como marca d'água e fecha a base. Ordem de leitura: headline → foto central → selo → CTA. O espaço vazio fica concentrado entre a headline e as fotos e ao redor do CTA, o que deixa a peça respirar mesmo com bastante informação.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serif display de alto contraste com ligaduras estilizadas (ex.: 'nt', 'mp'), na linha da Recoleta/Gloock. A ficha não traz o nome real",
+        "tamanho_px": 88,
+        "peso_estilo": "Regular, caixa alta e baixa, entrelinha apertada (~1.0)",
+        "cor": "#DCD5C8",
+        "observacao": "O tom cream sobre o oliva tem contraste moderado e soa elegante, sem gritar. O par 'você / cuidado' fica no fim de cada linha e reforça o foco no leitor."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica arredondada (provável Lexend ou Poppins)",
+        "tamanho_px": 34,
+        "peso_estilo": "1ª linha em Bold (nome do evento), restante em Regular",
+        "cor": "#48492E",
+        "observacao": "Centralizado dentro do selo. O negrito só em 'O Mês de Aniversário do Gaya Spa' cria uma hierarquia interna de 2 níveis."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Mesma serif display da headline",
+        "tamanho_px": 44,
+        "peso_estilo": "Regular, CAIXA ALTA",
+        "cor": "#F3ECDF",
+        "observacao": "Pílula #A04A2A com raio total e sombra difusa (~0 12px 30px, preto a 35%). É o único elemento quente da peça, então é para onde o olho vai."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Logotipo Gaya (lettering)",
+        "tamanho_px": 300,
+        "peso_estilo": "Wordmark ampliado e cortado",
+        "cor": "#F3ECDF",
+        "observacao": "Marca d'água cortada na borda inferior (~10% da altura visível). Assina a marca sem ocupar a hierarquia."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#484B2F",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#DCD5C8",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#F3ECDF",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#48492E",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#A04A2A",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#9F8D77",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "fundo sólido oliva da marca, sem textura",
+      "faixa de 3 fotos com as laterais sangrando (efeito carrossel em peça única)",
+      "cartão com borda picotada de selo postal sobrepondo as fotos",
+      "negrito parcial só no nome do evento",
+      "CTA em pílula terracota com sombra projetada como único ponto de cor quente",
+      "logotipo gigante cortado no rodapé como marca d'água",
+      "serif display com ligaduras para dar tom sofisticado"
+    ],
+    "oferta": "Mês de Aniversário do Gaya Spa. A peça não traz desconto, preço, prazo nem condição.",
+    "copy": {
+      "headlines": [
+        "Há quanto tempo você adia o seu cuidado?",
+        "O Mês de Aniversário do Gaya Spa trouxe a oportunidade que faltava para você se cuidar."
+      ],
+      "ctas": [
+        "AGENDE O SEU HORÁRIO"
+      ],
+      "padrao": "Pergunta de dor/culpa ('há quanto tempo você adia...') → evento sazonal como motivo ('o Mês de X trouxe a oportunidade que faltava') → CTA imperativo de agendamento"
+    },
+    "fotografia": "Mulheres de 25 a 35 anos, com diversidade de tom de pele e de cabelo, sempre de olhos fechados e expressão de relaxamento (banho de imersão com flores e laranja desidratada, máscara de argila, corpo enrolado em toalha com bowls de sais). Luz natural quente e difusa, com bastante verde de plantas tropicais e texturas naturais (pedra, madeira, algodão). Enquadramento em plano médio e close, com o sujeito centralizado. Tratamento quente e levemente dessaturado, coerente com o oliva e o cream.",
+    "funciona": [
+      "A pergunta de abertura gera identificação imediata com a dor real do público, que adia o autocuidado.",
+      "Paleta fechada em oliva e cream, com o terracota só no CTA: o ponto de clique fica óbvio.",
+      "A faixa de fotos com as laterais sangrando mostra variedade de serviços sem poluir.",
+      "O selo picotado dá cara de 'convite/vale' e conversa com o produto de vale-presente."
+    ],
+    "enfraquece": [
+      "Não há oferta concreta (desconto, brinde, prazo). 'A oportunidade que faltava' promete e não entrega nada, e o CTA perde força.",
+      "Sem urgência nem data-limite do Mês de Aniversário.",
+      "Erros de acabamento no selo: espaço duplo em 'para  você' e quebra de linha desequilibrada."
+    ],
+    "nota": 7,
+    "nota_motivo": "Direção de arte consistente com a marca e bem hierarquizada, mas a copy chama para uma 'oportunidade' que não aparece na peça. Para performance, falta o gatilho de oferta e prazo.",
+    "receita": "Fundo sólido #484B2F, logo pequeno no topo e headline-pergunta de dor em serif display cream (~88px, 2 linhas). Faixa de 3 fotos de relaxamento, com a central inteira e as laterais sangrando, e um selo picotado #F3ECDF sobreposto trazendo a oferta concreta (ex.: '20% OFF no Day Spa até 30/11' em bold). CTA em pílula #A04A2A em caixa alta e o logotipo gigante cortado no rodapé.",
+    "adotar": [
+      "Headline em forma de pergunta que expõe a dor de adiar o autocuidado",
+      "Terracota #A04A2A só no CTA",
+      "Selo picotado como container da oferta (remete a vale-presente)",
+      "Fotos de olhos fechados, luz quente e muito verde natural",
+      "Logotipo gigante cortado no rodapé como assinatura"
+    ],
+    "evitar": [
+      "Anunciar evento ou oportunidade sem dizer qual é o benefício concreto",
+      "Deixar a ação sazonal sem prazo visível",
+      "Publicar sem revisar espaços duplos e quebras de linha no texto de apoio"
+    ],
+    "tags": [
+      "day spa",
+      "bem-estar",
+      "fundo oliva",
+      "serif display",
+      "selo picotado",
+      "carrossel falso",
+      "pergunta de dor",
+      "aniversário da marca",
+      "CTA pílula",
+      "marca d'água logo"
+    ]
+  }
+}

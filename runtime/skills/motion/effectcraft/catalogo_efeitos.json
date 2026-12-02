@@ -1,0 +1,595 @@
+{
+ "_leia": "Catálogo de efeitos aprovados da motion-effectcraft. receita é relativa à pasta da skill. basico=true: efeito simples (cartão, pílula, carimbo, janela); no máximo 40% das cenas. alternativa=true: vem de referencias/alternativas-de-motion; pelo menos uma cena do vídeo precisa usar. base=true: texto cinético base, pode repetir. impacto=true: a cena exige sfx no mapa.",
+ "efeitos": [
+  {
+   "id": "texto_cinetico_base",
+   "nome": "Texto cinético base: mola amortecida, linha que se recentraliza a cada palavra",
+   "receita": "referencias/receitas.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": true,
+   "impacto": false
+  },
+  {
+   "id": "mola_icone_pop",
+   "nome": "Ícone que nasce de 55% com mola e giro de 9° (pop)",
+   "receita": "referencias/receitas.md",
+   "tipo": "ícone",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "camera_voo_troca",
+   "nome": "Câmera 3D parada com voo só na troca de cena + borrão de velocidade",
+   "receita": "referencias/receitas.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "cena_sai_apagando",
+   "nome": "A cena que sai apaga em 0,3 s com ease-in",
+   "receita": "referencias/receitas.md",
+   "tipo": "saída",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "borrao_velocidade",
+   "nome": "Borrão radial de velocidade no meio da troca",
+   "receita": "referencias/receitas.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "brilho_destaque",
+   "nome": "Destaque em cor + brilho (Glow) na palavra-chave",
+   "receita": "referencias/receitas.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "glitch_destaque",
+   "nome": "Glitch curto (0,45 s) com separação de cor só no destaque",
+   "receita": "referencias/receitas.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "contador_frase_literal",
+   "nome": "Contador que rola dentro da frase literal (10 até 99)",
+   "receita": "referencias/receitas.md",
+   "tipo": "dado",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "mapa_satelite_paradas",
+   "nome": "Mapa de satélite que mergulha: continente, país, estado",
+   "receita": "referencias/receitas.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "video_ia_liquido",
+   "nome": "Vídeo de IA integrado ao texto (líquido que sobe e cobre)",
+   "receita": "referencias/receitas.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "moldura_glossario",
+   "nome": "Foto real em moldura de glossário que gira em 3D e assenta com mola",
+   "receita": "referencias/receitas.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "camera_25d_recortes",
+   "nome": "Câmera 2,5D passando entre recortes PNG em Z com profundidade de campo",
+   "receita": "referencias/tutoriais/camera-3d.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "track_camera_grudar",
+   "nome": "Texto ou logo grudado em vídeo filmado (tracking de câmera)",
+   "receita": "referencias/tutoriais/camera-primeiros-testes.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "voo_foto_em_foto",
+   "nome": "Voo de foto em foto parando de frente em cada uma (câmera de um nó)",
+   "receita": "referencias/tutoriais/camera-3d-pt.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "rack_focus_dolly_orbita",
+   "nome": "Rack focus, dolly zoom (vertigem) ou órbita",
+   "receita": "referencias/tutoriais/camera-3d.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "mapa_cidade_a_cidade",
+   "nome": "Mapa inclinado com a câmera indo de cidade em cidade e rota que se desenha",
+   "receita": "referencias/tutoriais/camera-3d-pt.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "tremor_impacto",
+   "nome": "Tremor de impacto (wiggle com decaimento, frequência 15 a 25)",
+   "receita": "referencias/tutoriais/camera-3d.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "texto_3d_extrusao",
+   "nome": "Texto ou forma 3D com extrusão, luz e sombra",
+   "receita": "referencias/tutoriais/camera-3d.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "quique_apple",
+   "nome": "Quique Apple (inertial bounce) em texto, número ou forma",
+   "receita": "referencias/tutoriais/apple-saas.md",
+   "tipo": "entrada",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "letras_caindo_quique",
+   "nome": "Letras caindo uma a uma com quique (animador de texto)",
+   "receita": "referencias/tutoriais/apple-saas.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "ilha_dinamica",
+   "nome": "Ilha Dinâmica: ponto que vira pílula com conteúdo (anima o tamanho)",
+   "receita": "referencias/tutoriais/apple-saas.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "fundo_degrade_vivo",
+   "nome": "Fundo degradê vivo estilo SaaS (3 manchas desfocadas)",
+   "receita": "referencias/tutoriais/apple-saas.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "palavra_zoom_blur",
+   "nome": "Palavra que entra grande e desfocada e segue encolhendo (zoom-blur)",
+   "receita": "referencias/tutoriais/apple-saas.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "preset_texto_transicao",
+   "nome": "Presets prontos de texto e transição do EffectCraft",
+   "receita": "referencias/tutoriais/geral.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "vidro_fosco",
+   "nome": "Vidro fosco: ajuste com blur, matte arredondado e película branca",
+   "receita": "referencias/tutoriais/geral.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "light_sweep",
+   "nome": "Reflexo passando (CC Light Sweep)",
+   "receita": "referencias/tutoriais/glow-anime.md",
+   "tipo": "entrada",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "brilho_anime_glint",
+   "nome": "Palavra que brilha, número que reluz, estrela pchim (brilho anime)",
+   "receita": "referencias/tutoriais/glow-anime.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "logo_se_desenha",
+   "nome": "Logo que se desenha com Trim Path e se preenche",
+   "receita": "referencias/tutoriais/logo-e-recursos.md",
+   "tipo": "ícone",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "troca_voando_camera",
+   "nome": "Troca de cena voando pela câmera com pico de velocidade",
+   "receita": "referencias/tutoriais/logo-e-recursos.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "grifo_pincel_tremido",
+   "nome": "Grifo a pincel com tremida em loop (círculo, sublinhado, risco)",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "caixa_que_varre",
+   "nome": "Caixa que varre por trás da palavra (vermelha ou limão)",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "seta_giz_animada",
+   "nome": "Seta de giz animada (Doodles) de um ponto a outro",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "ícone",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "coroa_3d_giro",
+   "nome": "Coroa 3D que desce, paira e gira, com bloom justo",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "ícone",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "dano_minecraft",
+   "nome": "Foto que pisca vermelho, vai a preto e cinza, leva tranco e ganha o X",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "entrada",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "pista_estalo",
+   "nome": "Pista ou traçado que entra num estalo de 130 ms com o nome",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "lente_rgb",
+   "nome": "Lente RGB leve no vídeo inteiro (separação de canais)",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "estalo_zoom_borrao",
+   "nome": "Estalo de zoom com borrão nos impactos (número, ano, nome)",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "câmera",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "recorte_degrade_base",
+   "nome": "Pessoa recortada com degradê da cor do fundo na base e nome grande",
+   "receita": "referencias/v2-dopaminergico/DIRETRIZES.md",
+   "tipo": "tela",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "onda_de_palavras",
+   "nome": "Onda de palavras com mola vertical pouco amortecida (frase passa torta e alinha)",
+   "receita": "referencias/mercury-contabil/MAPA.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "troca_de_cor_zoom",
+   "nome": "Troca de cor da tela: zoom 100 a 112%, desfoque e cor nova subindo",
+   "receita": "referencias/mercury-contabil/MAPA.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "saida_para_cima_desfoque",
+   "nome": "Saída para cima acelerando, com desfoque de movimento",
+   "receita": "referencias/mercury-contabil/MAPA.md",
+   "tipo": "saída",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "costura_inundacao",
+   "nome": "Costura de inundação: objeto cresce, cobre o quadro e encolhe na cena seguinte",
+   "receita": "referencias/prompt-motion.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "costura_morph_conteiner",
+   "nome": "Morph de contêiner: o cartão ou pílula muda de forma e vira o próximo elemento",
+   "receita": "referencias/prompt-motion.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "costura_corte_velocidade",
+   "nome": "Corte com velocidade casada entre a cena que sai e a que entra",
+   "receita": "referencias/prompt-motion.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "costura_saida_desfaz_entrada",
+   "nome": "Saída que desfaz a entrada, espelhada no tempo",
+   "receita": "referencias/prompt-motion.md",
+   "tipo": "saída",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "costura_cascata_palavras",
+   "nome": "Cascata de palavras: a linha A sai palavra a palavra enquanto a B entra",
+   "receita": "referencias/prompt-motion.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "costura_zoom_through",
+   "nome": "Zoom-through: a câmera atravessa a cena A e cai na B",
+   "receita": "referencias/prompt-motion.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": false,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "alt_estouro_para_cartao",
+   "nome": "Transição: estouro branco para cartão de celular desfocado que assenta",
+   "receita": "referencias/alternativas-de-motion/transicao-estouro-para-cartao.md",
+   "tipo": "transição",
+   "basico": false,
+   "alternativa": true,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "alt_texto_fantasma_numero",
+   "nome": "Texto fantasma: rótulo cinza, número e frase vermelha, saída borrada esticada",
+   "receita": "referencias/alternativas-de-motion/texto-fantasma-e-numero-borrado.md",
+   "tipo": "dado",
+   "basico": false,
+   "alternativa": true,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "alt_icones_ligados_linha",
+   "nome": "Ícones ligados por linha vermelha que se desenha e escorregam para fora",
+   "receita": "referencias/alternativas-de-motion/icones-ligados-por-linha.md",
+   "tipo": "ícone",
+   "basico": false,
+   "alternativa": true,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "alt_cartao_perfil_contador",
+   "nome": "Cartão de perfil desfocado com contador de seguidores rolando",
+   "receita": "referencias/alternativas-de-motion/cartao-de-perfil-contador.md",
+   "tipo": "dado",
+   "basico": false,
+   "alternativa": true,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "alt_titulo_empilhado_atras",
+   "nome": "Título empilhado em duas linhas, a segunda atrás da pessoa, estrela girando",
+   "receita": "referencias/alternativas-de-motion/titulo-empilhado-atras-da-pessoa.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": true,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "alt_palavra_gigante_estalo",
+   "nome": "Palavra gigante que estala no peito e legenda de uma palavra por vez",
+   "receita": "referencias/alternativas-de-motion/palavra-gigante-estalo.md",
+   "tipo": "texto",
+   "basico": false,
+   "alternativa": true,
+   "base": false,
+   "impacto": true
+  },
+  {
+   "id": "basico_cartao_aparece",
+   "nome": "Cartão simples que aparece (entra com mola, sem costura)",
+   "receita": "referencias/receitas.md",
+   "tipo": "entrada",
+   "basico": true,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "basico_pilula_etiqueta",
+   "nome": "Pílula ou etiqueta que brota (GRÁTIS, MIT, PLANO PAGO)",
+   "receita": "referencias/receitas.md",
+   "tipo": "entrada",
+   "basico": true,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "basico_carimbo",
+   "nome": "Carimbo que cai sobre o conteúdo (A TELA SUMIU, SAÍDA REAL)",
+   "receita": "referencias/receitas.md",
+   "tipo": "entrada",
+   "basico": true,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "basico_janela_simples",
+   "nome": "Janela, pasta ou terminal recriado estático com texto entrando",
+   "receita": "referencias/receitas.md",
+   "tipo": "tela",
+   "basico": true,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "basico_risco_x",
+   "nome": "Risco ou X vermelho sobre um cartão ou aba",
+   "receita": "referencias/receitas.md",
+   "tipo": "texto",
+   "basico": true,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  },
+  {
+   "id": "basico_linhas_uma_a_uma",
+   "nome": "Linhas de papel ou planilha que entram uma a uma",
+   "receita": "referencias/receitas.md",
+   "tipo": "entrada",
+   "basico": true,
+   "alternativa": false,
+   "base": false,
+   "impacto": false
+  }
+ ]
+}

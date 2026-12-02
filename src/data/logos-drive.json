@@ -1,0 +1,53 @@
+{
+  "gaya-spa": {
+    "icone": "/logos/icones/gaya-spa.png",
+    "fundoEscuro": "/logos/gaya-spa-fundo-escuro.png"
+  },
+  "holam-tour": {
+    "fundoClaro": "/logos/holam-tour-fundo-claro.png",
+    "fundoEscuro": "/logos/holam-tour-fundo-escuro.png",
+    "icone": "/logos/icones/holam-tour.png"
+  },
+  "cechet": {
+    "fundoClaro": "/logos/cechet-fundo-claro.png"
+  },
+  "piemonte-marcenaria": {
+    "fundoClaro": "/logos/piemonte-marcenaria-fundo-claro.svg"
+  },
+  "sorvetes-mana": {
+    "fundoClaro": "/logos/sorvetes-mana-fundo-claro.png",
+    "icone": "/logos/icones/sorvetes-mana.png"
+  },
+  "magna-fit": {
+    "fundoClaro": "/logos/magna-fit-fundo-claro.png"
+  },
+  "dra-ana-flavia": {
+    "fundoClaro": "/logos/dra-ana-flavia-fundo-claro.png",
+    "fundoEscuro": "/logos/dra-ana-flavia-fundo-escuro.png",
+    "icone": "/logos/icones/dra-ana-flavia.png"
+  },
+  "villa-castanieri": {
+    "fundoClaro": "/logos/villa-castanieri-fundo-claro.png",
+    "icone": "/logos/icones/villa-castanieri.png"
+  },
+  "clinica-tatiane-mosso": {
+    "fundoClaro": "/logos/clinica-tatiane-mosso-fundo-claro.png",
+    "fundoEscuro": "/logos/clinica-tatiane-mosso-fundo-escuro.png"
+  },
+  "canastra-boats": {
+    "fundoClaro": "/logos/canastra-boats-fundo-claro.png"
+  },
+  "rafaela-salomao": {
+    "fundoClaro": "/logos/rafaela-salomao-fundo-claro.png",
+    "fundoEscuro": "/logos/rafaela-salomao-fundo-escuro.png"
+  },
+  "dermplastica": {
+    "icone": "/logos/icones/dermplastica.png"
+  },
+  "atlas-coberturas": {
+    "fundoClaro": "/logos/atlas-coberturas-fundo-claro.svg"
+  },
+  "mercado-fotografico": {
+    "fundoClaro": "/logos/mercado-fotografico-fundo-claro.webp"
+  }
+}

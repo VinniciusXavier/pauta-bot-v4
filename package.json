@@ -1,0 +1,36 @@
+{
+  "name": "bot-design",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5178 --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "build:v4": "tsc --noEmit && vite build",
+    "build:limpo": "tsc --noEmit && vite build --mode limpo",
+    "preview": "vite preview --port 5178 --host 127.0.0.1",
+    "build:servidor": "esbuild servidor/servidor.ts --bundle --platform=node --format=esm --packages=external --target=node20 --outfile=dist-servidor/servidor.mjs",
+    "servidor": "node dist-servidor/servidor.mjs",
+    "desktop": "npm run build:v4 && npm run build:servidor && electron .",
+    "dist:v4": "node scripts/empacotar-desktop.mjs v4",
+    "dist:limpo": "node scripts/empacotar-desktop.mjs limpo"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.468.0",
+    "mammoth": "^1.13.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "unpdf": "^2.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "main": "electron/main.cjs"
+}

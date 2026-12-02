@@ -1,0 +1,180 @@
+{
+  "id": "gaya-spa-es10",
+  "titulo": "Gaya Spa – Mês do Cliente: moldura orgânica em arcos + oferta em tarjas",
+  "origem": "Criativo 1.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/10.jpg",
+  "fundo": "linear-gradient(135deg, #48492E 0%, #934A2E 100%)",
+  "cores": [
+    "#934A2E",
+    "#48492E",
+    "#E1DBD3",
+    "#FFFFFF",
+    "#DA7D4B",
+    "#603623"
+  ],
+  "adotar": [
+    "Moldura orgânica em arcos na cor terracota como assinatura fixa dos ads da Gaya",
+    "Headline serifada display curta, sempre branca e centralizada",
+    "Oferta dentro de tarja oliva #48492E",
+    "CTA em pílula clara #ECE9DF com texto terracota",
+    "Fotos de toque/serviço em ação, com tom quente e sem rosto"
+  ],
+  "evitar": [
+    "Número da oferta no mesmo corpo e cor do texto de apoio",
+    "Texto fino branco sobre área clara da foto sem sombra ou véu (aplicar véu de 15–20% #12130A no miolo)",
+    "Condições em corpo menor que 24px",
+    "Partir uma frase em duas tarjas desconectadas"
+  ],
+  "tags": [
+    "day spa",
+    "massagem",
+    "mes do cliente",
+    "desconto pix",
+    "moldura organica",
+    "serifada display",
+    "terracota",
+    "oliva",
+    "agenda ociosa",
+    "feed 4:5"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Mês do Cliente: moldura orgânica em arcos + oferta em tarjas",
+    "tipo_peca": "ad feed",
+    "formato_px": "1080x1350",
+    "pecas": 1,
+    "segmento": "day spa",
+    "objetivo": "venda (agendamento com desconto)",
+    "conceito": "Mostrar a massagem como um refúgio do mês e transformar a data comemorativa (Mês do Cliente) em motivo para agendar em dias de baixa demanda.",
+    "composicao": "Grid central simétrico em 4:5. A foto ocupa quase tudo e fica recortada por uma máscara orgânica terracota: um arco côncavo no topo, que vira um canto mais grosso no alto à direita, e dois arcos convexos na base, que formam uma 'onda' de cerca de 25% da altura. O logo fica em 862–1020px x 25–105px, sobre a moldura no canto superior direito. Todo o texto está centralizado no eixo de 540px e começa só em ~46% da altura (y≈615), deixando a metade de cima para a cena das mãos. A leitura segue: kicker 'O seu mês no' → headline serifada em 2 linhas (y 660–840) → 2 tarjas oliva com a oferta (y 893–1010) → pílula de CTA clara (y 1100–1168) dentro da onda inferior → rodapé com a condição (y≈1190). O texto ocupa uma coluna de ~600px de largura, então sobra 240px de respiro de cada lado. A pele das costas, com textura bem suave, serve de 'fundo' para o texto.",
+    "tipografia": [
+      {
+        "papel": "apoio",
+        "fonte": "Sans geométrica arredondada (tipo Lexend/Nunito; o arquivo não tem fonte nomeada)",
+        "tamanho_px": 38,
+        "peso_estilo": "Bold",
+        "cor": "#FFFFFF",
+        "observacao": "Kicker 'O seu mês no' encaixado logo acima da headline. Faz a ponte entre o contexto e a promessa."
+      },
+      {
+        "papel": "headline",
+        "fonte": "Serifada display com ligaduras e terminais curvos (estilo boutique/editorial, ex.: Gloock/Bogart; não confirmada pela ficha)",
+        "tamanho_px": 110,
+        "peso_estilo": "Regular, entrelinha apertada (~0,8), letras se tocando ('bem-estar' com o hífen ligado)",
+        "cor": "#FFFFFF",
+        "observacao": "É a assinatura de marca. A serifa sinuosa passa a ideia de spa sofisticado. Use no máximo 3–4 palavras."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Mesma sans do kicker",
+        "tamanho_px": 32,
+        "peso_estilo": "Regular com tracking aberto (+40) e destaque em Bold Italic no benefício",
+        "cor": "#FFFFFF",
+        "observacao": "Fica dentro de tarjas #48492E com raio de ~6px, uma por linha, que parecem etiquetas. '15% de benefício' vai em bold itálico, sem mudar de cor."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Sans humanista/geométrica",
+        "tamanho_px": 28,
+        "peso_estilo": "Bold caixa-alta, tracking +20",
+        "cor": "#934A2E",
+        "observacao": "Pílula #E1DBD3 de 672x68px, raio ~16px, centralizada sobre a onda terracota."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Mesma sans",
+        "tamanho_px": 21,
+        "peso_estilo": "Regular",
+        "cor": "#FFFFFF",
+        "observacao": "Condição da oferta (dias e mês) logo abaixo do CTA, sobre o terracota."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#934A2E",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#48492E",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#E1DBD3",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#DA7D4B",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#603623",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "moldura orgânica em arcos (máscara da foto) na cor terracota da marca",
+      "texto aplicado direto sobre a pele, que funciona como área neutra",
+      "tarjas sólidas oliva atrás de cada linha da oferta (efeito etiqueta)",
+      "palavra-chave da oferta em bold itálico",
+      "mistura de serifada display com sans arredondada",
+      "CTA em pílula clara com texto na cor da moldura",
+      "logo sobre a moldura, fora da foto"
+    ],
+    "oferta": "Mês do Cliente Gaya: 15% de benefício no pagamento via Pix, exclusivo para agendamentos às terças e quintas de setembro.",
+    "copy": {
+      "headlines": [
+        "O seu mês no Refúgio de bem-estar",
+        "Celebre o Mês do Cliente Gaya com 15% de benefício via Pix."
+      ],
+      "ctas": [
+        "GARANTA O SEU HORÁRIO ESPECIAL"
+      ],
+      "padrao": "Kicker possessivo ('O seu…') + promessa sensorial na serifada → data comemorativa + % de benefício + meio de pagamento nas tarjas → CTA de escassez de agenda ('garanta seu horário') → restrição de dias no rodapé."
+    },
+    "fotografia": "Close de massagem: duas mãos femininas, com unhas naturais e um pequeno tatuado no antebraço, espalmadas nas costas de uma cliente deitada de bruços com toalha branca na cabeça. O rosto não aparece. A luz é natural lateral, quente e suave, e a pele tem brilho de óleo. A câmera fica em leve plongée, com profundidade de campo rasa e fundo desfocado (janela clara, maca). O tratamento puxa para laranja e pêssego (#E99562/#DA7D4B), em harmonia com a moldura.",
+    "funciona": [
+      "A moldura em arcos terracota é reconhecível e dá identidade sem precisar de mais elementos.",
+      "A foto mostra o serviço em uso (as mãos trabalhando), e não só um ambiente bonito, o que torna o benefício tangível.",
+      "A hierarquia é clara e o CTA se separa bem: pílula clara sobre a área terracota.",
+      "A restrição de dias está explícita, o que filtra o público e cumpre a função de ocupar a agenda ociosa."
+    ],
+    "enfraquece": [
+      "O branco sobre pele clara/pêssego dá contraste médio. 'O seu mês no' e as linhas finas da serifada perdem leitura no feed pequeno.",
+      "'15%' não tem cor nem tamanho próprios. O número, que é o principal gatilho, fica no mesmo corpo do texto de apoio.",
+      "O rodapé de 21px com a condição fica quase ilegível no mobile. As duas tarjas separadas quebram a frase em dois blocos."
+    ],
+    "nota": 7,
+    "nota_motivo": "Peça bem marcada e coerente com o posicionamento premium, com foto e moldura fortes. Perde pontos porque a oferta não tem um número de destaque e o texto sobre a pele tem contraste baixo, o que reduz a performance em ad.",
+    "receita": "Foto 4:5 do serviço em ação (mãos + corpo, sem rosto, luz quente) mascarada por arcos #934A2E/#A04A2A em cima e embaixo. Logo no canto superior direito, sobre a moldura. No centro, a partir de 45% da altura: kicker sans bold de 38px + headline serifada de ~110px com no máximo 4 palavras, depois a oferta em tarja #48492E com o número em destaque (#C9B791 ou maior), pílula #ECE9DF com CTA em caixa-alta e a condição em ≥24px sobre o terracota.",
+    "adotar": [
+      "Moldura orgânica em arcos na cor terracota como assinatura fixa dos ads da Gaya",
+      "Headline serifada display curta, sempre branca e centralizada",
+      "Oferta dentro de tarja oliva #48492E",
+      "CTA em pílula clara #ECE9DF com texto terracota",
+      "Fotos de toque/serviço em ação, com tom quente e sem rosto"
+    ],
+    "evitar": [
+      "Número da oferta no mesmo corpo e cor do texto de apoio",
+      "Texto fino branco sobre área clara da foto sem sombra ou véu (aplicar véu de 15–20% #12130A no miolo)",
+      "Condições em corpo menor que 24px",
+      "Partir uma frase em duas tarjas desconectadas"
+    ],
+    "tags": [
+      "day spa",
+      "massagem",
+      "mes do cliente",
+      "desconto pix",
+      "moldura organica",
+      "serifada display",
+      "terracota",
+      "oliva",
+      "agenda ociosa",
+      "feed 4:5"
+    ]
+  }
+}

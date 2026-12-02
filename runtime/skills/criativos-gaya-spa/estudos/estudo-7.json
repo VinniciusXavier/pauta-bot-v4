@@ -1,0 +1,171 @@
+{
+  "id": "gaya-spa-es7",
+  "titulo": "Gaya Spa – Estética médica com arco orgânico",
+  "origem": "magnific_gere-a-img1-em-formato-st_BhtArgFoQR.jpeg · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/7.jpg",
+  "fundo": "linear-gradient(135deg, #C9A08A 0%, #3F4A2E 100%)",
+  "cores": [
+    "#3F4A2E",
+    "#C9A08A",
+    "#D5AA93",
+    "#8E4A33",
+    "#FFFFFF",
+    "#3D3420"
+  ],
+  "adotar": [
+    "Arco orgânico oliva/nude como assinatura fixa da série",
+    "Uma única palavra em itálico e sublinhada por headline",
+    "Bold itálico só no benefício e na autoridade do texto de apoio",
+    "CTA em pílula terracota com ícone de seta circular",
+    "Modelo olhando para o bloco de texto"
+  ],
+  "evitar": [
+    "Texto branco fino sobre nude claro; escurecer a área do texto com overlay de #12130A a 20–30% ou usar texto #12130A",
+    "Rosto de IA 'perfeito' demais; preferir pele real ou foto do espaço Gaya",
+    "CTA abaixo de 1000px em 1376 ou com menos de 44px de altura",
+    "Peça sem procedimento ou oferta concreta"
+  ],
+  "tags": [
+    "story",
+    "estetica-medica",
+    "day-spa",
+    "arco-organico",
+    "tom-sobre-tom",
+    "serifa-italico",
+    "cta-pilula",
+    "nude-oliva",
+    "lead-avaliacao",
+    "gaya-spa"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Estética médica com arco orgânico",
+    "tipo_peca": "story",
+    "formato_px": "768x1376 (≈9:16, gerado por IA; exportar em 1080x1920)",
+    "pecas": 1,
+    "segmento": "Day spa / estética",
+    "objetivo": "lead (agendamento de avaliação)",
+    "conceito": "Rejuvenescimento sem exagero: pele real e luminosa vende 'naturalidade' como diferencial da estética médica.",
+    "composicao": "Divisão assimétrica. Uma faixa verde-oliva na borda esquerda é recortada por um grande arco (forma de cúpula/oval) que ocupa cerca de 85% da largura e cria a moldura nude. O texto fica numa coluna à esquerda alinhada à esquerda, com margem de cerca de 48px e largura de cerca de 40% da tela (x 48–330). A modelo ocupa a metade direita e sangra pela borda direita e pela inferior. A leitura segue esta ordem: logo (y≈488), headline (y≈570–700), sublinhado verde, apoio (y≈775–860) e CTA em pílula (y≈1035). O olhar da modelo vai para a esquerda, em direção ao texto. O topo (0–450px) é um respiro vazio só com o degradê nude. Fica livre a área de UI do Stories no alto, mas o CTA a 1035px está perto da zona de resposta e aceita subir uns 80px.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serifada display de contraste suave com caixa alta e baixa estilizada, tipo Gloock/Fraunces Soft ou Roxborough (fonte exata não está na ficha)",
+        "tamanho_px": 40,
+        "peso_estilo": "Regular nas duas primeiras linhas; 'Naturalidade.' em itálico/oblíqua",
+        "cor": "#FFFFFF",
+        "observacao": "Três linhas em Title Case com entrelinha apertada (~1.1). A palavra-chave vem em itálico e tem embaixo uma barra arredondada verde #4A5230 de cerca de 6px de altura e cerca de 260px de largura, que faz o papel de grifo."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans humanista, tipo Open Sans/Nunito Sans",
+        "tamanho_px": 17,
+        "peso_estilo": "Regular, com trechos em Bold Italic",
+        "cor": "#FFFFFF",
+        "observacao": "Quatro linhas com cerca de 32 caracteres. 'previna o envelhecimento' e 'estética médica' vêm em bold itálico, ou seja, a negrita cai no benefício e na autoridade."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Sans, tipo Open Sans/Montserrat",
+        "tamanho_px": 15,
+        "peso_estilo": "SemiBold em caixa alta, tracking leve",
+        "cor": "#F3E6DC",
+        "observacao": "Pílula de cerca de 400x36px na cor #8E4A33 (terracota próxima de #A04A2A), com ícone de seta dentro de um círculo vazado à direita. Para story, ficou baixa e pequena: o ideal é 48px ou mais de altura."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Logo gayaSPA ('gaya' em script/serifa fina e 'SPA' em serifa caixa alta)",
+        "tamanho_px": 22,
+        "peso_estilo": "Logotipo",
+        "cor": "#FFFFFF",
+        "observacao": "O logo fica acima da headline, como assinatura de abertura, e não no rodapé."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#3F4A2E",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#C9A08A",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#D5AA93",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#8E4A33",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#3D3420",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "Arco orgânico gigante que recorta o fundo em duas cores (oliva e nude)",
+      "Degradê nude/pêssego em tom sobre tom com a pele da modelo, de #D9B8A4 no topo a #B07F66 embaixo",
+      "Palavra-chave em itálico com sublinhado em barra arredondada na cor da marca",
+      "Negrito itálico pontual no texto de apoio",
+      "CTA em pílula com ícone de seta circular",
+      "Modelo sangrando pela borda direita e inferior, com mão no rosto (gesto de cuidado/skincare)",
+      "Olhar da modelo direcionado ao bloco de texto"
+    ],
+    "oferta": "",
+    "copy": {
+      "headlines": [
+        "Sua Melhor Versão, Com Naturalidade."
+      ],
+      "ctas": [
+        "AGENDE SUA AVALIAÇÃO ESTÉTICA"
+      ],
+      "padrao": "A headline usa a fórmula [Promessa aspiracional] + [objeção quebrada em itálico]. O apoio usa [Verbo de ação + dor] + [benefício preventivo em bold] + [autoridade: precisão/excelência + 'estética médica' em bold]. O CTA é de baixa fricção: avaliação, e não compra."
+    },
+    "fotografia": "Mulher de 25 a 30 anos, com aparência caucasiana e cabelo castanho preso para trás (slick back). Perfil 3/4 olhando para a esquerda, com a mão tocando a bochecha. Close do rosto e do ombro nu. Luz de estúdio suave e frontal-lateral, com brilho 'glass skin' nas maçãs e no nariz. Maquiagem nude, unhas nude e fundo nude, tudo monocromático quente. Imagem gerada por IA (Magnific), com pele perfeita demais.",
+    "funciona": [
+      "A paleta tom sobre tom (pele, fundo e CTA terracota) passa sofisticação e conversa com #C9B791/#A04A2A do brand kit",
+      "O arco oliva dá assinatura de marca sem pesar e enquadra a modelo",
+      "A hierarquia é limpa: logo, promessa, prova/benefício, CTA, com uma ênfase por bloco",
+      "O CTA de avaliação reduz a fricção para um procedimento de ticket alto"
+    ],
+    "enfraquece": [
+      "O texto é branco sobre nude claro (#D5AA93) e tem contraste baixo, abaixo de 2:1, então o apoio de 17px some no celular",
+      "Rosto de IA genérico de banco, sem identidade Gaya, e a pele perfeita contradiz a promessa de 'naturalidade'",
+      "Não tem oferta, procedimento nomeado nem urgência; o CTA é pequeno e fica baixo para story"
+    ],
+    "nota": 7,
+    "nota_motivo": "A direção de arte é elegante e coerente com a marca, e a estrutura dá para reaproveitar. Perde pontos pela legibilidade fraca, pela foto de IA genérica e por não ter gancho de conversão (procedimento, preço ou vale-presente).",
+    "receita": "Fundo verde-oliva #48492E com um arco grande em degradê nude ocupando cerca de 85% da tela. Foto em close de rosto ou corpo sangrando à direita, com o olhar voltado para o texto. Coluna de texto à esquerda: logo, headline serifada de 3 linhas com a palavra-chave em itálico e sublinhado oliva, 3 a 4 linhas de apoio com bold no benefício e pílula terracota #A04A2A com seta. Para vale-presente, trocar a promessa por ocasião ('Presenteie com uma pausa.') e o CTA por 'COMPRE O VALE-PRESENTE'.",
+    "adotar": [
+      "Arco orgânico oliva/nude como assinatura fixa da série",
+      "Uma única palavra em itálico e sublinhada por headline",
+      "Bold itálico só no benefício e na autoridade do texto de apoio",
+      "CTA em pílula terracota com ícone de seta circular",
+      "Modelo olhando para o bloco de texto"
+    ],
+    "evitar": [
+      "Texto branco fino sobre nude claro; escurecer a área do texto com overlay de #12130A a 20–30% ou usar texto #12130A",
+      "Rosto de IA 'perfeito' demais; preferir pele real ou foto do espaço Gaya",
+      "CTA abaixo de 1000px em 1376 ou com menos de 44px de altura",
+      "Peça sem procedimento ou oferta concreta"
+    ],
+    "tags": [
+      "story",
+      "estetica-medica",
+      "day-spa",
+      "arco-organico",
+      "tom-sobre-tom",
+      "serifa-italico",
+      "cta-pilula",
+      "nude-oliva",
+      "lead-avaliacao",
+      "gaya-spa"
+    ]
+  }
+}

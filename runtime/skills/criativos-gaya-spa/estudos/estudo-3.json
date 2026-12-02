@@ -1,0 +1,198 @@
+{
+  "id": "gaya-spa-es3",
+  "titulo": "Gaya Spa – arco terracota + pílulas de texto (série de 3 serviços)",
+  "origem": "GAYA TESTE.psd · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/3.jpg",
+  "fundo": "linear-gradient(135deg, #4F5A3F 0%, #A65434 100%)",
+  "cores": [
+    "#A65434",
+    "#4F5A3F",
+    "#E6DDD0",
+    "#91492D",
+    "#FFFFFF",
+    "#C37A66"
+  ],
+  "adotar": [
+    "Arco terracota com logo centralizado como assinatura fixa da série",
+    "Margem esquerda única para headline, pílulas e CTA",
+    "Uma ideia por linha nas pílulas oliva, com o serviço em bold italic",
+    "Fotos sem rosto, focadas em mãos e textura, com grade quente",
+    "CTA em pílula clara com seta em círculo"
+  ],
+  "evitar": [
+    "Headline abaixo de 60px em 1080x1350",
+    "Elementos vermelhos ou saturados na foto que competem com o terracota",
+    "Peça de performance sem oferta, vale-presente ou condição",
+    "Hex fora do Brand Kit (#A65434 e #91492D no lugar de #A04A2A)"
+  ],
+  "tags": [
+    "day spa",
+    "arco terracota",
+    "pílulas de texto",
+    "SS BigBang",
+    "Brevia",
+    "massagem",
+    "4:5",
+    "série de serviços",
+    "bem-estar premium",
+    "agendamento"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – arco terracota + pílulas de texto (série de 3 serviços)",
+    "tipo_peca": "ad feed",
+    "formato_px": "1080x1350 (4:5)",
+    "pecas": 3,
+    "segmento": "Day spa premium",
+    "objetivo": "agendamento / lead de serviço",
+    "conceito": "O spa como pausa: a foto do toque terapêutico vista por um arco terracota com o logo, como se fosse uma janela, com uma promessa curta de alívio e o CTA de agendar.",
+    "composicao": "O PSD tem 3 pranchetas: 01 Dia da Noiva, 02 Estética médica e 03 Massagem com pedras quentes. Só a 03 aparece no render. Ela foi analisada a fundo e as outras pelas camadas. Na 03, a foto ocupa a tela toda (sangrada) e uma moldura vetorial terracota cobre o topo, de 0 a ~635px. É um arco duplo: uma ponta em 'V' no centro, em y=0, e a curva interna abre a foto como um portal. O logo gayaSPA fica centralizado no arco (368–712 x 143–195, ~344px de largura). O bloco de texto é alinhado à esquerda com margem fixa de x=125 no terço inferior: headline em y=799–898, 3 pílulas verdes de y=915 a 1062 (largura crescente: 439, 452 e 505px, em escada), CTA em pílula clara de y=1116 a 1179 (668px de largura, seta no círculo à direita). A ordem de leitura é logo → mãos/pedra (centro óptico em ~y=600) → headline → apoio → CTA. Embaixo, ~170px ficam livres (toalha e maca). Nas pranchetas 01 e 02 o texto vai para a esquerda (x≈64–74), com headline grande de 4 linhas, foto à direita e logo pequeno no topo à esquerda (x=64–266).",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "SS BigBang Regular",
+        "tamanho_px": 48,
+        "peso_estilo": "Display serifada de contraste alto, caixa alta e baixa (Title Case)",
+        "cor": "#FFFFFF",
+        "observacao": "A ficha diz 29,2, mas no render fica ~48px (2 linhas em 99px). Nas pranchetas 01 e 02 é 62,5 na ficha (~100px), em 4 linhas estreitas. Na 02 tem mistura: 'Sua Melhor Versão, Com' em SS BigBang e 'Naturalidade.' em Brevia Light Italic do mesmo tamanho."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Brevia Light + Brevia Bold Italic",
+        "tamanho_px": 24,
+        "peso_estilo": "Light para o texto corrido, Bold Italic para o benefício",
+        "cor": "#FFFFFF",
+        "observacao": "Cada linha fica numa pílula própria, verde oliva, com cantos de ~6px. Os nomes dos serviços ('massagens terapêuticas', 'banhos de imersão...') vão em bold italic."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Brevia Bold",
+        "tamanho_px": 26,
+        "peso_estilo": "Bold em caixa alta",
+        "cor": "#91492D",
+        "observacao": "Pílula #E6DDD0 com raio total e seta num círculo de contorno terracota à direita. Nas pranchetas 01 e 02 a pílula é escura e o texto #D1C5B8."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Logo vetorial gayaSPA",
+        "tamanho_px": 52,
+        "peso_estilo": "'gaya' em script geométrico minúsculo e 'SPA' em serifada caixa alta",
+        "cor": "#E6DDD0",
+        "observacao": "Símbolo de palmeira/estrela à esquerda. Fica centralizado sobre o terracota."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#A65434",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#4F5A3F",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#E6DDD0",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#91492D",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#C37A66",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#D1C5B8",
+        "funcao": "texto"
+      }
+    ],
+    "tecnicas": [
+      "Moldura vetorial em arco que faz de janela/portal para a foto",
+      "Foto sangrada com degradê por cima para segurar o texto",
+      "Texto de apoio em pílulas separadas por linha, com largura em escada",
+      "Palavras-chave em bold italic dentro do texto light",
+      "Mistura de serifada display com itálico light na mesma headline (prancheta 02)",
+      "CTA em pílula com seta dentro de círculo",
+      "Mesmo grupo duplicado em Soft Light/Hard Light por cima para unificar a cor (grade quente)",
+      "Preenchimento generativo para estender a foto além do quadro"
+    ],
+    "oferta": "",
+    "copy": {
+      "headlines": [
+        "Uma Pausa Necessária Para o Seu Corpo e a Mente.",
+        "Antes de dizer ‘Sim’, viva o seu momento.",
+        "Sua Melhor Versão, Com Naturalidade."
+      ],
+      "ctas": [
+        "AGENDE SUA SESSÃO AGORA",
+        "FAÇA JÁ SUA RESERVA",
+        "Agende sua avaliação estética"
+      ],
+      "padrao": "Headline emocional de benefício (pausa, momento, melhor versão), sem preço, seguida de 'verbo de alívio + nossos [serviço em bold] + qualificador premium (alto padrão, alta performance, excelência)' e CTA 'Agende/Faça sua reserva'."
+    },
+    "fotografia": "Close de procedimento (massagem com pedra quente nas costas), sem rosto: só mãos femininas de unhas nude e pele com óleo. Luz natural difusa, cortina branca ao fundo, baixa profundidade de campo. Grade quente puxada para terracota e pêssego, com uma blusa vermelha da terapeuta estourando no canto superior esquerdo. Enquadramento de cima em diagonal, com a pedra como ponto focal à direita. As pranchetas 01 e 02 indicam mulher adulta (noiva, estética) com o sujeito à direita.",
+    "funciona": [
+      "O arco terracota com o logo deixa a peça reconhecível sem ler o texto e funciona como sistema para a série",
+      "As pílulas verdes garantem leitura sobre a pele clara sem escurecer a foto toda e trazem o oliva do Brand Kit",
+      "A foto de toque com pedra comunica o serviço em 1 segundo e é sensorial, não genérica",
+      "A margem esquerda fixa em x=125 alinha headline, pílulas e CTA num eixo só"
+    ],
+    "enfraquece": [
+      "A headline em ~48px é pequena para o feed de 1080. O arco e o logo levam ~45% da altura e a promessa fica menor que a marca",
+      "A blusa vermelha (#BC3825) no canto superior esquerdo briga com o terracota e puxa o olho para fora",
+      "Não há oferta nem gatilho (vale-presente, preço, primeira sessão), num anúncio de performance com CTA de agendar. 'Banhos de imersão de alta performance' soa forçado"
+    ],
+    "nota": 7,
+    "nota_motivo": "O sistema visual é sólido, de marca, e dá para replicar em série. Perde pontos como peça de performance: a headline é pequena, falta oferta ou motivo para agir agora e há ruído de cor na foto. O terracota usado (#A65434) também se desvia do Brand Kit (#A04A2A).",
+    "receita": "Foto sangrada de close de procedimento (mãos, produto, textura) com grade quente. Por cima, a moldura em arco #A04A2A ocupando no máximo 35% do topo, com o logo centralizado. No terço inferior, margem esquerda fixa: headline SS BigBang de 64–72px em 2 linhas, 2–3 pílulas #48492E com Brevia Light 24px e o serviço em Bold Italic, depois o CTA em pílula #ECE9DF com Brevia Bold caixa alta #A04A2A e seta circular. Coloque uma oferta ou o vale-presente numa pílula própria.",
+    "adotar": [
+      "Arco terracota com logo centralizado como assinatura fixa da série",
+      "Margem esquerda única para headline, pílulas e CTA",
+      "Uma ideia por linha nas pílulas oliva, com o serviço em bold italic",
+      "Fotos sem rosto, focadas em mãos e textura, com grade quente",
+      "CTA em pílula clara com seta em círculo"
+    ],
+    "evitar": [
+      "Headline abaixo de 60px em 1080x1350",
+      "Elementos vermelhos ou saturados na foto que competem com o terracota",
+      "Peça de performance sem oferta, vale-presente ou condição",
+      "Hex fora do Brand Kit (#A65434 e #91492D no lugar de #A04A2A)"
+    ],
+    "tags": [
+      "day spa",
+      "arco terracota",
+      "pílulas de texto",
+      "SS BigBang",
+      "Brevia",
+      "massagem",
+      "4:5",
+      "série de serviços",
+      "bem-estar premium",
+      "agendamento"
+    ],
+    "fontes_do_arquivo": [
+      "SSBigBang-Regular",
+      "Brevia-Light",
+      "Brevia-Bold",
+      "Brevia-LightItalic"
+    ],
+    "textos_do_arquivo": [
+      "Antes de\rdizer ‘Sim’,\rviva o seu\rmomento.",
+      "Um protocolo exclusivo para\rvocê viver o seu Dia da Noiva\rcom calma, cuidado humanizado\re a estrutura de alto padrão do Gaya SPA",
+      "FAÇA JÁ SUA RESERVA",
+      "Sua Melhor\rVersão, Com",
+      "Naturalidade.",
+      "Suavize linhas de expressão e previna o envelhecimento com a precisão e a excelência da nossa estética médica.",
+      "Agende sua avaliação estética",
+      "Uma Pausa Necessária\rPara o Seu Corpo e a Mente.",
+      "Liberte-se das tensões do dia a dia\rcom nossas massagens terapêuticas\re banhos de imersão de alta performance.",
+      "Agende sua SESSÃO AGORA"
+    ]
+  }
+}

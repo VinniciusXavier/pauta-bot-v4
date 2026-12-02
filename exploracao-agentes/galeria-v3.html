@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Bot Design · agentes v3 · Ferramentas × estilos + interação</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Manrope;src:url('../public/fonts/Manrope-var.ttf');font-weight:200 800}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,sans-serif;background:#E8E5DF;color:#14110F;padding:40px}
+h1{font-size:30px;letter-spacing:-.02em}
+.sub{color:#5c5650;margin:6px 0 20px;max-width:860px;line-height:1.5}
+.bar{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.bar button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid #14110F;background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer}
+.bar button.on{background:#14110F;color:#F3EFE8}
+.row{border-radius:22px;padding:26px 30px;margin-bottom:18px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.row h2{font-size:19px}.row p{font-size:12.5px;opacity:.72;margin-top:6px;line-height:1.5}
+.bots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.bots figure{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.bot{overflow:visible;display:block;flex-shrink:0}.bot[data-i]{cursor:pointer}
+.small{display:flex;gap:16px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.small span{display:flex;gap:6px;align-items:center}
+.small .bot{cursor:default}
+.gray{filter:grayscale(1)}
+.r-base{background:#F3EFE8}
+.r-A{background:radial-gradient(120% 100% at 15% 0%,#22303f,#0f1216 70%);color:#eef}
+.r-B{background:#f3eee7}
+.r-D{background:#ece8df;border:1.5px solid #14110F}
+.notes{background:#fff;border-radius:22px;padding:28px 32px;font-size:14px;line-height:1.6}
+.notes h2{font-size:20px;margin-bottom:10px}.notes h3{font-size:15px;margin:16px 0 4px}
+.notes table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+.notes td,.notes th{border-bottom:1px solid #0001;padding:7px 8px;text-align:left;vertical-align:top}
+
+/* ===== Motion: entrada ease-out, overshoot leve, nunca linear ===== */
+.bot :is(.all,.eyes,.pupils,.happy,.dot,.line,.kf,.ear){transform-box:fill-box;transform-origin:center}
+.all{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.eyes{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.pupils{transition:transform .09s ease-in}
+.pupils.blink{transform:scaleY(.12)}
+.happy{opacity:0}
+.bot.is-happy .pupils{opacity:0}.bot.is-happy .happy{opacity:1}
+.bot.is-hover .all{animation:pop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.07,.93)}70%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+/* Web: luzes da barra acendem em cascata */
+.bot.web.is-hover .dot{animation:dot .5s cubic-bezier(.34,1.56,.64,1) both}
+.bot.web.is-hover .dot:nth-of-type(2){animation-delay:.08s}
+.bot.web.is-hover .dot:nth-of-type(3){animation-delay:.16s}
+@keyframes dot{0%{transform:scale(1)}50%{transform:scale(1.8)}100%{transform:scale(1)}}
+/* Design: a pena "escreve" (inclina e volta) */
+.bot.design.is-hover .all{animation:write .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes write{0%{transform:rotate(0)}30%{transform:rotate(-14deg) translateY(2px)}60%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+/* Motion: rastro estica em cascata, keyframe gira */
+.bot.motion .line{transform-origin:right center}
+.bot.motion.is-hover .line{animation:dash .5s cubic-bezier(.2,.8,.2,1) both}
+.bot.motion.is-hover .line:nth-of-type(2){animation-delay:.08s}
+.bot.motion.is-hover .line:nth-of-type(3){animation-delay:.16s}
+@keyframes dash{0%{transform:scaleX(1)}45%{transform:scaleX(1.7)}100%{transform:scaleX(1)}}
+.bot.motion.is-hover .kf{animation:spin .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes spin{to{transform:rotate(180deg)}}
+/* Coordenação: os dois módulos se afastam e voltam (conecta o time) */
+.bot.coordenacao.is-hover .ear.l{animation:earL .6s cubic-bezier(.34,1.56,.64,1)}
+.bot.coordenacao.is-hover .ear.r{animation:earR .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes earL{45%{transform:translate(-5px,-6px)}100%{transform:none}}
+@keyframes earR{45%{transform:translate(5px,-6px)}100%{transform:none}}
+/* Trabalhando: olhos varrem, peça de função pulsa */
+.working .eyes{animation:scan 1.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes scan{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.working .fx{animation:pulse 1.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>Bot Design · agentes v3 — Ferramentas</h1>
+<p class="sub">Família <b>Ferramentas</b> refinada, com a Coordenação refeita no formato dos três módulos do ícone. Ela aparece no acabamento atual e nos estilos <b>A · Vidro</b>, <b>B · Pigmento</b> e <b>D · Ateliê</b>. <b>Mexa o mouse:</b> os olhos seguem o cursor. <b>Passe o mouse</b> em cima de um bot para ver a reação dele e <b>clique</b> para ver o olho feliz. Eles também piscam sozinhos.</p>
+<div class="bar"><button id="tgWork">Simular "trabalhando"</button><button id="tgFollow" class="on">Olhos seguem o mouse</button></div>
+<div id="rows"></div>
+
+<section class="notes">
+<h2>Estudo de interação</h2>
+<p>Regra geral: o rosto reage, o corpo confirma. Os olhos fazem o trabalho fino (atenção, emoção) e o corpo faz um único gesto curto, ligado à função do agente. Entrada em ease-out, overshoot leve, cascata de ~80 ms e nada linear. Com <code>prefers-reduced-motion</code> ligado, tudo fica parado.</p>
+<table>
+<tr><th>Gatilho</th><th>O que acontece</th><th>Tempo / curva</th><th>Para quê</th></tr>
+<tr><td>Parado</td><td>Pisca sozinho a cada 3–7 s, em momento aleatório para cada bot</td><td>90 ms fecha, ease-in</td><td>Parece vivo sem distrair</td></tr>
+<tr><td>Mouse na tela</td><td>Olhos acompanham o cursor (no máximo 3,5 px)</td><td>180 ms ease-out</td><td>Atenção: "estou te vendo"</td></tr>
+<tr><td>Hover</td><td>Squash leve no corpo + gesto da função: Web acende as luzes da barra, Design inclina a pena, Motion estica o rastro e gira o keyframe, Coordenação afasta os dois módulos</td><td>500–700 ms, overshoot (0.34, 1.56, 0.64, 1)</td><td>Reforça a função de cada um</td></tr>
+<tr><td>Clique / tarefa aceita</td><td>Olho feliz (^ ^) por 0,9 s</td><td>troca instantânea</td><td>Confirma o pedido</td></tr>
+<tr><td>Trabalhando</td><td>Olhos varrem de um lado para o outro e a peça da função pulsa</td><td>1,6 s em loop, ease-in-out</td><td>Substitui o "flutuar" atual</td></tr>
+<tr><td>Erro (próximo passo)</td><td>Olhos descem e o corpo faz um "não" curto</td><td>400 ms</td><td>Pede atenção sem alarme vermelho</td></tr>
+</table>
+<h3>Leitura dos estilos</h3>
+<p><b>Base:</b> o mais legível e o que mais combina com o logo de módulos. <b>A · Vidro:</b> o mais premium, mas no claro some e a 14 px vira só uma mancha. <b>B · Pigmento:</b> quente e autoral, ótimo para a skin clara. <b>D · Ateliê:</b> o que mais tem cara de estúdio de design, segura bem no tamanho pequeno e conversa com os blocos do logo.</p>
+</section>
+
+<script>
+const INK='#14110F', CREAM='#F3EFE8';
+const mix=(h,t,k)=>{const a=parseInt(h.slice(1),16),b=parseInt(t.slice(1),16),c=s=>Math.round(((a>>s)&255)+(((b>>s)&255)-((a>>s)&255))*k);return '#'+[16,8,0].map(s=>c(s).toString(16).padStart(2,'0')).join('')};
+
+/* ---------- Forma: Ferramentas v3 ---------- */
+const AGENTS=[
+ {id:'web',nome:'Web',acc:'#3D6BFF',eye:[60,70],
+  body:a=>`<rect x="18" y="26" width="84" height="72" rx="16" ${a}/>`,
+  parts:c=>`<path class="fx" d="M18 42 C18 33 25 26 34 26 H86 C95 26 102 33 102 42 V45 H18 Z" fill="${c}"/>`,
+  extra:c=>`<circle class="dot" cx="31" cy="36" r="3" fill="${c}"/><circle class="dot" cx="41" cy="36" r="3" fill="${c}"/><circle class="dot" cx="51" cy="36" r="3" fill="${c}"/>`},
+ {id:'design',nome:'Design',acc:'#FF5A1F',eye:[60,80],
+  body:a=>`<path d="M60 8 C66 20 86 40 93 58 C100 80 84 102 60 110 C36 102 20 80 27 58 C34 40 54 20 60 8 Z" ${a}/>`,
+  parts:c=>`<path class="fx" d="M60 14 V46" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle class="fx" cx="60" cy="50" r="6.5" fill="${c}"/>`,extra:()=>''},
+ {id:'motion',nome:'Motion',acc:'#1FB873',eye:[70,62],
+  body:a=>`<g class="kf"><rect x="43" y="35" width="54" height="54" rx="14" transform="rotate(45 70 62)" ${a}/></g>`,
+  parts:c=>`<g stroke="${c}" stroke-width="5.5" stroke-linecap="round" class="fx"><path class="line" d="M10 48 H28"/><path class="line" d="M4 62 H26"/><path class="line" d="M12 76 H28"/></g>`,extra:()=>''},
+ {id:'coordenacao',nome:'Coordenação',acc:'#F2B705',eye:[60,76],
+  body:a=>`<circle class="ear l" cx="31" cy="30" r="15" ${a}/><circle class="ear r" cx="89" cy="30" r="15" ${a}/><circle cx="60" cy="76" r="33" ${a}/>`,
+  parts:c=>`<circle class="fx ear l" cx="31" cy="30" r="5.5" fill="${c}"/><circle class="fx ear r" cx="89" cy="30" r="5.5" fill="${c}"/>`,extra:()=>''},
+];
+
+/* ---------- Estilos ---------- */
+let N=0;
+const STYLES={
+ base:{nome:'Base refinado',desc:'Grafite + acento do agente, mesma paleta do logo A · Módulo.',
+  r(g,id){return{defs:'',under:'',body:g.body(`fill="${INK}"`),pc:g.acc,eye:CREAM}}},
+ A:{nome:'A · Vidro',desc:'O agente vira uma peça de vidro na cor dele, com reflexo no topo e sombra colorida.',
+  r(g,id){const l=mix(g.acc,'#fff',.5),d=mix(g.acc,'#000',.55);return{
+   defs:`<linearGradient id="${id}g" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${g.acc}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+   <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <filter id="${id}s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>`,
+   under:`<g transform="translate(3 8)" opacity=".6" filter="url(#${id}s)">${g.body(`fill="${g.acc}"`)}</g>`,
+   body:g.body(`fill="url(#${id}g)"`)+g.body(`fill="url(#${id}h)"`)+g.body(`fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"`),
+   pc:'#ffffffd9',eye:'#fff'}}},
+ B:{nome:'B · Pigmento',desc:'Tinta com grão de papel e luz quente. Fica mais de ateliê e menos de tela.',
+  r(g,id){const warm=['#F2B46B','#FFD08A','#E9D27A','#F6C28B'][AGENTS.indexOf(g)];return{
+   defs:`<radialGradient id="${id}g" cx=".3" cy=".15" r="1"><stop offset="0" stop-color="${warm}"/><stop offset=".55" stop-color="${g.acc}"/><stop offset="1" stop-color="#2a1a10"/></radialGradient>
+   <filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="${N}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .8 0"/></filter>
+   <clipPath id="${id}c">${g.body('')}</clipPath>`,
+   under:`<g transform="translate(3 6)" opacity=".16">${g.body('fill="#3a2a1c"')}</g>`,
+   body:g.body(`fill="url(#${id}g)"`)+`<g clip-path="url(#${id}c)"><rect width="120" height="120" filter="url(#${id}n)" opacity=".45"/></g>`,
+   pc:INK,eye:'#fff6e8'}}},
+ D:{nome:'D · Ateliê',desc:'Cor chapada, contorno grosso, sombra dura e retícula, como um adesivo impresso.',
+  r(g,id){const ang=[15,45,75,30][AGENTS.indexOf(g)];return{
+   defs:`<pattern id="${id}p" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><circle cx="3" cy="3" r="1.4" fill="${INK}" opacity=".5"/></pattern><clipPath id="${id}c">${g.body('')}</clipPath>`,
+   under:`<g transform="translate(6 6)">${g.body(`fill="${INK}"`)}</g>`,
+   body:g.body(`fill="${g.acc}"`)+`<g clip-path="url(#${id}c)"><path d="M0 85 L120 45 V120 H0 Z" fill="url(#${id}p)"/></g>`+g.body(`fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"`),
+   pc:INK,eye:'#f7f4ee',stroke:true}}},
+};
+
+function bot(g,stKey,size,interactive=true){
+ const id='b'+(N++), s=STYLES[stKey].r(g,id), [ex,ey]=g.eye;
+ const pupils=`<rect x="${ex-14.5}" y="${ey-7.5}" width="8" height="15" rx="4" fill="${s.eye}"/><rect x="${ex+6.5}" y="${ey-7.5}" width="8" height="15" rx="4" fill="${s.eye}"/>`;
+ const happy=`<path d="M${ex-15} ${ey+3} Q${ex-10.5} ${ey-6} ${ex-6} ${ey+3} M${ex+6} ${ey+3} Q${ex+10.5} ${ey-6} ${ex+15} ${ey+3}" stroke="${s.eye}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+ const parts=(g.id==='coordenacao'||g.id==='web')&&stKey!=='base'&&stKey!=='A'
+   ? (g.id==='web'? g.parts(s.pc==='#ffffffd9'?s.pc:INK) : g.parts(stKey==='D'?CREAM:INK)) : g.parts(s.pc);
+ const extra=g.extra(g.id==='web'?(stKey==='base'?CREAM:stKey==='A'?g.acc:stKey==='D'?g.acc:'#fff6e8'):'');
+ return `<svg class="bot ${g.id}" ${interactive?'data-i':''} viewBox="0 0 120 120" width="${size}" height="${size}" fill="none"><defs>${s.defs}</defs>
+  <g class="all">${s.under}<g class="body">${s.body}</g><g class="parts">${parts}${extra}</g>
+  <g class="eyes"><g class="pupils">${pupils}</g><g class="happy">${happy}</g></g></g></svg>`;
+}
+
+document.getElementById('rows').innerHTML=Object.entries(STYLES).map(([k,st])=>`
+ <section class="row r-${k}"><div><h2>${st.nome}</h2><p>${st.desc}</p></div><div>
+  <div class="bots">${AGENTS.map(g=>`<figure>${bot(g,k,132)}<figcaption>${g.nome}</figcaption></figure>`).join('')}</div>
+  <div class="small"><span>${AGENTS.map(g=>bot(g,k,32,false)).join('')}</span><span>${AGENTS.map(g=>bot(g,k,22,false)).join('')}</span><span>${AGENTS.map(g=>bot(g,k,14,false)).join('')}</span><span class="gray">${AGENTS.map(g=>bot(g,k,22,false)).join('')}</span><span style="font-size:11px;opacity:.6">32 · 22 · 14 · cinza</span></div>
+ </div></section>`).join('');
+
+/* ---------- Interação ---------- */
+const bots=[...document.querySelectorAll('.bot[data-i]')];
+let follow=true;
+addEventListener('mousemove',e=>{ if(!follow) return;
+ bots.forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260)*3.5;
+  b.querySelector('.eyes').style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`;});});
+bots.forEach(b=>{
+ b.addEventListener('mouseenter',()=>{b.classList.remove('is-hover');void b.getBBox();b.classList.add('is-hover');});
+ b.addEventListener('animationend',e=>{if(e.target.classList.contains('all'))b.classList.remove('is-hover');});
+ b.addEventListener('click',()=>{b.classList.add('is-happy');setTimeout(()=>b.classList.remove('is-happy'),900);});
+ const blink=()=>{const p=b.querySelector('.pupils');p.classList.add('blink');setTimeout(()=>p.classList.remove('blink'),140);setTimeout(blink,3000+Math.random()*4000);};
+ setTimeout(blink,800+Math.random()*4000);
+});
+document.getElementById('tgWork').onclick=e=>{e.target.classList.toggle('on');bots.forEach(b=>b.classList.toggle('working'));};
+document.getElementById('tgFollow').onclick=e=>{follow=!follow;e.target.classList.toggle('on');if(!follow)bots.forEach(b=>b.querySelector('.eyes').style.transform='');};
+</script></body></html>

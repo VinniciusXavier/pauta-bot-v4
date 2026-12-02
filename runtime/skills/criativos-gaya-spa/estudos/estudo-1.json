@@ -1,0 +1,180 @@
+{
+  "id": "gaya-spa-es1",
+  "titulo": "Gaya Spa – Story Mês do Cliente: autopresente com foto imersiva",
+  "origem": "Criativo 4 stories.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/1.jpg",
+  "fundo": "linear-gradient(135deg, #462910 0%, #2D190A 100%)",
+  "cores": [
+    "#2D190A",
+    "#462910",
+    "#A04A2A",
+    "#ECE9DF",
+    "#B5957A",
+    "#48492E"
+  ],
+  "adotar": [
+    "Escurecimento quente em marrom e oliva em toda foto de story, nunca preto neutro",
+    "Coluna de texto alinhada à esquerda em no máximo 60% da largura, sem cobrir rosto nem olhos",
+    "Serifa display na headline e sans humanista no restante, no máximo 2 famílias",
+    "Faixa sólida #A04A2A para uma única frase de objeção ou benefício",
+    "Botão em pílula #ECE9DF com texto #A04A2A em caixa alta"
+  ],
+  "evitar": [
+    "Oferta só em bold no meio do parágrafo, sem cor nem tamanho de destaque",
+    "Condição de uso menor que 26px ou fora do alinhamento do bloco",
+    "Botão desenhado em story sem sticker de link ou seta indicando a ação",
+    "Termos vagos como 'benefício' no lugar de 'desconto' ou 'OFF'"
+  ],
+  "tags": [
+    "gaya-spa",
+    "story",
+    "day-spa",
+    "autocuidado",
+    "mes-do-cliente",
+    "desconto-pix",
+    "foto-full-bleed",
+    "serifa-display",
+    "faixa-terracota",
+    "tom-quente"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Story Mês do Cliente: autopresente com foto imersiva",
+    "tipo_peca": "story",
+    "formato_px": "1080x1920",
+    "pecas": 1,
+    "segmento": "Day spa",
+    "objetivo": "venda (agendamento com desconto via pix)",
+    "conceito": "Reposicionar o vale-presente como um presente para si mesma: a cliente se dá um momento de pausa, e o autocuidado deixa de ser visto como luxo.",
+    "composicao": "A foto ocupa o quadro inteiro (full bleed) e leva um escurecimento quente, puxado para marrom e oliva. Todo o texto fica numa coluna alinhada à esquerda, com margem de uns 130px, entre y≈540 e y≈1380 (de 28% a 72% da altura). A coluna usa no máximo 60% da largura e deixa o rosto da modelo livre à direita. A leitura segue esta ordem: logo pequeno, headline em serifa, faixa terracota com a frase de quebra de objeção, parágrafo com a oferta, botão claro e rodapé com a condição. O olhar começa no rosto, iluminado no alto à direita, e desce até o texto. A cabeceira de ferro em leque funciona como moldura radial atrás da cabeça. Sobram uns 28% de área escura e vazia embaixo, o que deixa espaço para sticker de link ou de enquete. Há uma incoerência: o rodapé está centralizado e o resto do bloco está alinhado à esquerda.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serifa display de contraste suave e terminais orgânicos, parecida com Gloock ou Fraunces Soft (a ficha não traz camadas, então a fonte não está confirmada)",
+        "tamanho_px": 58,
+        "peso_estilo": "Regular, caixa alta e baixa",
+        "cor": "#ECE9DF",
+        "observacao": "Duas linhas com entrelinha apertada (~1.0). Combina com o 'gaya' do logo e dá o tom artesanal e acolhedor."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans humanista parecida com Fira Sans",
+        "tamanho_px": 34,
+        "peso_estilo": "Bold",
+        "cor": "#ECE9DF",
+        "observacao": "Fica dentro de uma faixa #A04A2A com cantos de ~12px, de 570x100px. É a frase de quebra de objeção ('O autocuidado não é um luxo!')."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans humanista parecida com Fira Sans",
+        "tamanho_px": 34,
+        "peso_estilo": "Regular, com o trecho da oferta em Bold",
+        "cor": "#ECE9DF",
+        "observacao": "Três linhas com entrelinha de ~1.3. Só '15% do benefício' fica em bold, sem mudar de cor."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Sans humanista parecida com Fira Sans",
+        "tamanho_px": 26,
+        "peso_estilo": "Bold, caixa alta, tracking +5%",
+        "cor": "#A04A2A",
+        "observacao": "Botão em pílula #E3DCCB/#ECE9DF de ~425x70px e raio de ~14px. Num story ele é só decorativo e precisa de um sticker de link perto."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Sans humanista parecida com Fira Sans",
+        "tamanho_px": 22,
+        "peso_estilo": "Regular, com os dias em Bold",
+        "cor": "#FFFFFF",
+        "observacao": "Condição de uso centralizada em y≈1370. É pequena demais para uma informação que decide a compra."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#2D190A",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#462910",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#A04A2A",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#ECE9DF",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#B5957A",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#48492E",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "foto full bleed com escurecimento quente em marrom e oliva (multiply ~#2D190A)",
+      "faixa sólida terracota atrás da frase de quebra de objeção",
+      "bold pontual na oferta dentro do parágrafo",
+      "botão em pílula clara com texto terracota (inversão da faixa)",
+      "bloco de texto ao lado do sujeito, sem cobrir os olhos",
+      "elemento de cena (cabeceira em leque) usado como moldura radial",
+      "rodapé com escassez de agenda (dias específicos)"
+    ],
+    "oferta": "Mês do Cliente: 15% de benefício no pagamento via pix, só para agendamentos às terças e quintas de setembro.",
+    "copy": {
+      "headlines": [
+        "O presente que você merece se dar!",
+        "O autocuidado não é um luxo!"
+      ],
+      "ctas": [
+        "RESERVE O SEU MOMENTO"
+      ],
+      "padrao": "Reenquadramento emocional (o presente é para você) + quebra de objeção (não é luxo) + oferta com gatilho de data (Mês do Cliente, % via pix) + CTA de posse ('seu momento') + restrição de agenda no rodapé"
+    },
+    "fotografia": "Mulher adulta de 30 a 40 anos, deitada de olhos fechados e com a cabeça para trás, em estado de relaxamento durante o tratamento. Close lateral em contra-plongée, com o rosto no terço superior direito. Luz baixa e quente vinda de trás, com sombra de folhagem projetada na parede. Manta de feltro oliva no primeiro plano. O tratamento é dessaturado e quente, em âmbar, marrom e oliva, com grão leve e aspecto de frame de vídeo.",
+    "funciona": [
+      "A foto vende a sensação, não o serviço. A pessoa de olhos fechados e a luz âmbar passam pausa na hora, sem precisar de legenda.",
+      "A paleta da imagem e a paleta do Brand Kit (#A04A2A, #ECE9DF, #48492E) parecem do mesmo mundo, então a peça fica com cara de marca e não de anúncio.",
+      "A faixa terracota cria um segundo ponto de entrada e responde à objeção principal do segmento (preço/luxo) antes de mostrar a oferta.",
+      "O texto alinhado à esquerda numa coluna estreita preserva o rosto e respeita as zonas seguras do story."
+    ],
+    "enfraquece": [
+      "'15% do benefício' é ambíguo. O certo seria '15% OFF' ou '15% de desconto', e o número deveria aparecer em cor ou num tamanho maior que o do parágrafo, não só em bold.",
+      "A condição (terças e quintas de setembro) está em 22px, centralizada e fora do alinhamento do bloco. É lida por último e com esforço.",
+      "Num story, o botão não é clicável e não há indicação de sticker ou de 'arraste'. O logo também está pequeno (~160px) e quase some sobre a foto."
+    ],
+    "nota": 7,
+    "nota_motivo": "Direção de arte forte e coerente com a marca, com uma foto que vende o estado emocional. Perde pontos porque a oferta fica escondida e mal redigida, a condição está escondida no rodapé e o CTA não funciona no formato.",
+    "receita": "Use uma foto full bleed de uma cliente relaxada (olhos fechados, luz quente baixa) com escurecimento em #2D190A, deixando o rosto no terço superior direito. À esquerda, com margem de 130px: logo, headline em serifa de 58px em #ECE9DF com um reenquadramento emocional, faixa #A04A2A com a quebra de objeção em sans bold de 34px e parágrafo com a oferta, com o número destacado em #C9B791 ou num tamanho maior. Embaixo vão a pílula #ECE9DF com o CTA em #A04A2A e a condição em 26px, mantendo o mesmo alinhamento. Reserve os 25% inferiores para o sticker de link.",
+    "adotar": [
+      "Escurecimento quente em marrom e oliva em toda foto de story, nunca preto neutro",
+      "Coluna de texto alinhada à esquerda em no máximo 60% da largura, sem cobrir rosto nem olhos",
+      "Serifa display na headline e sans humanista no restante, no máximo 2 famílias",
+      "Faixa sólida #A04A2A para uma única frase de objeção ou benefício",
+      "Botão em pílula #ECE9DF com texto #A04A2A em caixa alta"
+    ],
+    "evitar": [
+      "Oferta só em bold no meio do parágrafo, sem cor nem tamanho de destaque",
+      "Condição de uso menor que 26px ou fora do alinhamento do bloco",
+      "Botão desenhado em story sem sticker de link ou seta indicando a ação",
+      "Termos vagos como 'benefício' no lugar de 'desconto' ou 'OFF'"
+    ],
+    "tags": [
+      "gaya-spa",
+      "story",
+      "day-spa",
+      "autocuidado",
+      "mes-do-cliente",
+      "desconto-pix",
+      "foto-full-bleed",
+      "serifa-display",
+      "faixa-terracota",
+      "tom-quente"
+    ]
+  }
+}

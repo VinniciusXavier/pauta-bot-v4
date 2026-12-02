@@ -1,0 +1,171 @@
+{
+  "id": "gaya-spa-es12",
+  "titulo": "Gaya – Gift Card emocional com foto em tom âmbar",
+  "origem": "criativo 2.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/12.jpg",
+  "fundo": "linear-gradient(135deg, #622309 0%, #380D02 100%)",
+  "cores": [
+    "#380D02",
+    "#622309",
+    "#924825",
+    "#B17149",
+    "#A04A2A",
+    "#FFFFFF"
+  ],
+  "adotar": [
+    "Headline em serif Didone grande + sub em sans com tracking aberto",
+    "Foto de olhos fechados em plano fechado como prova do benefício",
+    "Grading quente em tom único puxado para o #A04A2A",
+    "Copy dirigida a quem presenteia, não a quem recebe",
+    "Todo o texto no mesmo eixo central"
+  ],
+  "evitar": [
+    "CTA translúcido no mesmo tom da foto: use pílula sólida e contrastante",
+    "Texto sobre a área mais detalhada da foto sem degradê de apoio",
+    "Peça sem logo e sem gatilho de data ou preço",
+    "Misturar alinhamento central e à esquerda no mesmo bloco"
+  ],
+  "tags": [
+    "gift card",
+    "vale-presente",
+    "day spa",
+    "serif didone",
+    "foto sangrada",
+    "grading âmbar",
+    "olhos fechados",
+    "copy para quem presenteia",
+    "3:4",
+    "cta pílula"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya – Gift Card emocional com foto em tom âmbar",
+    "tipo_peca": "ad feed",
+    "formato_px": "1080x1440",
+    "pecas": 1,
+    "segmento": "Day spa",
+    "objetivo": "venda (vale-presente / gift card)",
+    "conceito": "O spa como o presente que ela realmente quer: a cliente de olhos fechados, em pleno relaxamento, é a prova do benefício.",
+    "composicao": "Foto sangrada ocupando 100% da prancheta, com a leitura em coluna vertical. O bloco de texto fica no terço superior (y≈210–550), onde a foto é mais escura e mais pesada à esquerda. O rosto da modelo ocupa o centro e o centro-direita (y≈600–1100) e é o foco principal, com as mãos da terapeuta formando uma moldura. O CTA em pílula fica no rodapé (y≈1190–1265), centralizado em x≈540. Ordem de leitura: headline → subtítulo → apoio → rosto → CTA. Headline e subtítulo estão centralizados, mas o texto de apoio está alinhado à esquerda (x≈152). Não há espaço vazio de verdade: o 'respiro' vem do desfoque e da baixa luz no topo. Faltam logo e assinatura de marca.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Serif display de alto contraste, estilo Didone (próxima de Bodoni Moda / Playfair Display Regular; a ficha não traz a fonte)",
+        "tamanho_px": 170,
+        "peso_estilo": "Regular, caixa baixa com 'O' maiúsculo, tracking apertado",
+        "cor": "#FFFFFF",
+        "observacao": "Ocupa ~72% da largura (x≈150–930). A palavra-chave 'presente' sozinha carrega o conceito. É o elemento que dá o tom premium."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans neo-grotesca (Arial/Helvetica ou similar)",
+        "tamanho_px": 38,
+        "peso_estilo": "Regular, tracking muito aberto (~+250)",
+        "cor": "#FFFFFF",
+        "observacao": "Subtítulo 'que ela realmente quer', centralizado logo abaixo da headline. Funciona como segunda linha da headline: serif grande contra sans espaçada."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans neo-grotesca (Arial/Helvetica)",
+        "tamanho_px": 26,
+        "peso_estilo": "Regular com trecho em Bold, tracking ~+200",
+        "cor": "#FFFFFF",
+        "observacao": "Destaque em bold em 'relaxamento inesquecível'. Está alinhado à esquerda, sem relação com o eixo central do bloco de cima."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Arial/Helvetica",
+        "tamanho_px": 32,
+        "peso_estilo": "Bold",
+        "cor": "#FFFFFF",
+        "observacao": "Pílula de ~470x75px, preenchimento terracota semitransparente (~#A04A2A a 70%) com cantos totalmente arredondados. O contraste com a foto ao redor é baixo."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#380D02",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#622309",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#924825",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#B17149",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#A04A2A",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      }
+    ],
+    "tecnicas": [
+      "Color grading monocromático âmbar/terracota em toda a foto, puxado para o #A04A2A do brand kit",
+      "Foto sangrada sem moldura, com o texto direto sobre a imagem",
+      "Topo da foto escurecido e desfocado para dar leitura ao texto",
+      "Mistura de serif display gigante com sans de tracking muito aberto",
+      "Palavra em bold dentro do texto de apoio",
+      "CTA em pílula semitransparente no tom da foto",
+      "Enquadramento em plongée: rosto deitado com as mãos da terapeuta em volta"
+    ],
+    "oferta": "Gift Card (vale-presente). Sem preço, desconto ou prazo na peça.",
+    "copy": {
+      "headlines": [
+        "O presente que ela realmente quer"
+      ],
+      "ctas": [
+        "Comprar Gift Card"
+      ],
+      "padrao": "[O presente] + [que ela realmente quer] (insight de desejo de quem recebe) → apoio 'Surpreenda com + experiência de + benefício em bold' → CTA verbo de compra + produto"
+    },
+    "fotografia": "Mulher de 35 a 45 anos, deitada de olhos fechados, recebendo massagem facial e no couro cabeludo. Plano fechado e diagonal de cima (plongée), com as mãos da terapeuta em primeiro plano. Luz quente baixa, de vela ou luminária de sal, saturada em laranja, com grão leve e pouco detalhe nas altas luzes. Topo da foto (cabelo e braço da terapeuta) fora de foco. Tem clima de intimidade e transmite o benefício sem mostrar o espaço.",
+    "funciona": [
+      "A headline fala com quem compra o presente (o parceiro ou a família) e não com quem vai usar. É o ângulo certo para gift card.",
+      "O rosto de olhos fechados com as mãos em volta mostra o relaxamento sem precisar de texto.",
+      "O grading âmbar unifica a peça e conversa com o terracota #A04A2A da marca.",
+      "Serif Didone grande com sans espaçada dá ar premium com pouco esforço."
+    ],
+    "enfraquece": [
+      "O CTA em pílula terracota translúcida some na foto. Falta contraste e não há nenhum sinal de urgência, preço ou data comemorativa.",
+      "Mistura de alinhamentos (bloco central + apoio à esquerda) e texto em cima da área mais cheia da foto (braço e cabelo), o que prejudica a leitura.",
+      "Não tem logo Gaya e não usa os verdes e o creme do brand kit (#48492E, #ECE9DF). A peça poderia ser de qualquer spa."
+    ],
+    "nota": 7,
+    "nota_motivo": "Conceito e foto certos para venda de vale-presente, com acabamento premium. Perde pontos pelo CTA fraco, pela falta de assinatura de marca e de oferta concreta, e pelo alinhamento inconsistente.",
+    "receita": "Use uma foto sangrada 3:4 de cliente de olhos fechados recebendo um toque (rosto, costas ou pés), em plongée e com grading âmbar, deixando o terço superior escuro. Coloque a headline em serif Didone ~170px branca e centralizada, no formato 'O presente que [ela/ele/sua mãe] realmente quer', e logo abaixo o subtítulo em sans com tracking aberto. O apoio fica na mesma linha central, com o benefício em bold. No rodapé, CTA em pílula sólida #ECE9DF com texto #12130A, mais o logo Gaya e um gatilho de data (Natal, Dia das Mães).",
+    "adotar": [
+      "Headline em serif Didone grande + sub em sans com tracking aberto",
+      "Foto de olhos fechados em plano fechado como prova do benefício",
+      "Grading quente em tom único puxado para o #A04A2A",
+      "Copy dirigida a quem presenteia, não a quem recebe",
+      "Todo o texto no mesmo eixo central"
+    ],
+    "evitar": [
+      "CTA translúcido no mesmo tom da foto: use pílula sólida e contrastante",
+      "Texto sobre a área mais detalhada da foto sem degradê de apoio",
+      "Peça sem logo e sem gatilho de data ou preço",
+      "Misturar alinhamento central e à esquerda no mesmo bloco"
+    ],
+    "tags": [
+      "gift card",
+      "vale-presente",
+      "day spa",
+      "serif didone",
+      "foto sangrada",
+      "grading âmbar",
+      "olhos fechados",
+      "copy para quem presenteia",
+      "3:4",
+      "cta pílula"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "gaya-spa-es9",
+  "titulo": "Gaya Spa – Story Mês do Cliente 15% PIX",
+  "origem": "Criativo 3 stories.png · lido camada por camada",
+  "imagem": "/logos/estudos/gaya-spa/9.jpg",
+  "fundo": "linear-gradient(135deg, #8D4B32 0%, #474A2E 100%)",
+  "cores": [
+    "#474A2E",
+    "#8D4B32",
+    "#CFBBB2",
+    "#FFFFFF",
+    "#E1DCDB",
+    "#BC7B65"
+  ],
+  "adotar": [
+    "Uma única expressão emocional em serifa dentro de uma tarja terracota por headline",
+    "Oferta sempre no módulo selo (número) + cards (condições), com o negrito só nas palavras-chave",
+    "Foto real do serviço, com objeto-prova visível e sem rosto",
+    "Cantos de ~12px e espaçamento de 10px em todos os módulos",
+    "Usar a paleta do kit: #48492E de fundo, terracota de destaque e bege nos cards"
+  ],
+  "evitar": [
+    "Texto de apoio abaixo de 28px em story",
+    "Deixar mais de 15% da altura vazia embaixo do logo",
+    "Roupas ou objetos saturados na foto que concorram com o terracota da oferta"
+  ],
+  "tags": [
+    "story",
+    "day spa",
+    "massagem pedras quentes",
+    "desconto PIX",
+    "mês do cliente",
+    "foto com curva",
+    "serifa + sans",
+    "selo de desconto",
+    "verde-oliva e terracota",
+    "agendamento"
+  ],
+  "data": "30/11",
+  "usos": 0,
+  "analise": {
+    "titulo": "Gaya Spa – Story Mês do Cliente 15% PIX",
+    "tipo_peca": "story",
+    "formato_px": "1080x1920",
+    "pecas": 1,
+    "segmento": "day spa",
+    "objetivo": "venda (agendamento com desconto em dias de pouco movimento)",
+    "conceito": "Um 'dia de descanso' como presente do Mês do Cliente: 15% de desconto no PIX para agendar em terças e quintas.",
+    "composicao": "O story tem dois blocos. Em cima fica a foto sangrada, ocupando de 0 a cerca de 860px (45% da altura). Ela termina numa curva convexa, um arco verde que sobe do centro (topo em ~y 900) e desce nas laterais até ~y 1070. Embaixo vem o bloco verde chapado #474A2E com uma coluna centralizada de ~745px de largura, com margens de ~180px nas laterais. A leitura segue esta ordem: headline em 2 linhas centralizadas (y 1000–1140), depois um módulo de oferta em 2 colunas: à esquerda, um selo quadrado terracota de ~235x230px com o '15%'; à direita, 2 cards bege empilhados de ~500x110px com as condições. Abaixo vai um botão-CTA em pílula de largura total da coluna (~745x80px, y ~1455) com o texto à esquerda e um ícone de seta à direita. Por último, o logo centralizado em ~y 1600. Os ~280px de baixo (85–100% da altura) ficam vazios. Isso respeita a área da interface do Instagram, mas sobra espaço. Tudo usa cantos de raio ~12px e espaçamento de ~10px entre os módulos.",
+    "tipografia": [
+      {
+        "papel": "headline",
+        "fonte": "Sans humanista bold em caixa-alta (estimativa: Fira Sans/Overpass ExtraBold; a ficha não traz as fontes)",
+        "tamanho_px": 66,
+        "peso_estilo": "ExtraBold, caixa-alta, tracking levemente aberto",
+        "cor": "#FFFFFF",
+        "observacao": "Usada em 'SEU' e 'NESTE MÊS DO CLIENTE'. É a palavra-âncora, que dá estrutura à frase."
+      },
+      {
+        "papel": "headline",
+        "fonte": "Serifa display de alto contraste (estimativa: Gloock/Fraunces)",
+        "tamanho_px": 74,
+        "peso_estilo": "Regular, caixa-baixa",
+        "cor": "#FFFFFF",
+        "observacao": "Usada em 'dia de descanso', dentro de uma tarja terracota #8D4B32 com raio de ~14px. É a palavra emocional destacada pela troca de família tipográfica."
+      },
+      {
+        "papel": "preço",
+        "fonte": "A mesma serifa display",
+        "tamanho_px": 96,
+        "peso_estilo": "Regular/Light",
+        "cor": "#FFFFFF",
+        "observacao": "O '15%' fica dentro do selo terracota, com o kicker 'COM / BENEFÍCIO DE' em sans de 18–20px (o 'COM' em regular, o 'BENEFÍCIO DE' em bold)."
+      },
+      {
+        "papel": "apoio",
+        "fonte": "Sans com desenho quase monoespaçado (estimativa: Overpass Mono/IBM Plex Mono)",
+        "tamanho_px": 24,
+        "peso_estilo": "Regular, com as palavras-chave em Bold",
+        "cor": "#8D4B32",
+        "observacao": "Vai nos cards bege. O negrito marca a condição ('Condição especial', 'terças e quintas de setembro'). Para story, o tamanho está no limite da legibilidade."
+      },
+      {
+        "papel": "CTA",
+        "fonte": "Sans humanista bold (a mesma da headline)",
+        "tamanho_px": 36,
+        "peso_estilo": "Bold, caixa-baixa com a inicial maiúscula",
+        "cor": "#FFFFFF",
+        "observacao": "'Agende agora!' alinhado à esquerda no botão, com um ícone de seta dentro de um círculo vazado em branco à direita."
+      },
+      {
+        "papel": "rodapé",
+        "fonte": "Logo Gaya SPA (serifa + palmeira)",
+        "tamanho_px": 50,
+        "peso_estilo": "logotipo",
+        "cor": "#E1DCDB",
+        "observacao": "Centralizado, com ~160px de largura, sem nenhum outro elemento de rodapé."
+      }
+    ],
+    "paleta": [
+      {
+        "hex": "#474A2E",
+        "funcao": "fundo"
+      },
+      {
+        "hex": "#8D4B32",
+        "funcao": "destaque"
+      },
+      {
+        "hex": "#CFBBB2",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#FFFFFF",
+        "funcao": "texto"
+      },
+      {
+        "hex": "#E1DCDB",
+        "funcao": "detalhe"
+      },
+      {
+        "hex": "#BC7B65",
+        "funcao": "detalhe"
+      }
+    ],
+    "tecnicas": [
+      "foto sangrada no topo terminando numa máscara curva convexa (arco) sobre o fundo chapado",
+      "palavra emocional em outra família (serifa) dentro de uma tarja de cor sólida no meio de uma headline em sans caixa-alta",
+      "selo quadrado de desconto em terracota com o número grande em serifa e um kicker pequeno em sans",
+      "cards de condição em bege com o negrito só nas palavras-chave",
+      "botão em pílula de largura total com ícone de seta circular à direita",
+      "paleta de três cores (verde-oliva, terracota, bege) seguindo o Brand Kit, com o terracota escurecido (#8D4B32 contra #A04A2A no kit)",
+      "foto com objeto-prova do serviço (pedras quentes) bem nítido"
+    ],
+    "oferta": "15% de benefício para pagamento via PIX, exclusivo para agendamentos às terças e quintas de setembro (Mês do Cliente).",
+    "copy": {
+      "headlines": [
+        "SEU dia de descanso NESTE MÊS DO CLIENTE",
+        "Com benefício de 15%"
+      ],
+      "ctas": [
+        "Agende agora!"
+      ],
+      "padrao": "[Possessivo 'SEU'] + [benefício emocional em destaque] + [gancho de data comemorativa] → [número do desconto em selo] → [2 condições: forma de pagamento + janela de dias] → [CTA imperativo de agendamento]"
+    },
+    "fotografia": "Close de massagem com pedras quentes. Vemos as costas nuas da cliente, deitada, e as duas mãos da terapeuta (braço com tatuagem de rosa, blusa laranja vibrante) segurando as pedras pretas. O enquadramento é diagonal e fechado, sem rostos, com o produto (pedra e mão) no centro-direita. A luz é natural, difusa e lateral, vinda de uma janela com cortina branca desfocada. A pele é quente e acetinada, com o branco das toalhas preservado. O tratamento é quente e sem filtro pesado. O laranja saturado da blusa (~#F06A3A) foge da paleta da marca.",
+    "funciona": [
+      "A troca de família tipográfica com tarja terracota em 'dia de descanso' cria um ponto focal emocional imediato e traduz o posicionamento da marca",
+      "O módulo selo + cards separa com clareza o número (15%) e as regras, e a pessoa entende a oferta em 2 segundos",
+      "A foto mostra o serviço de verdade (pedras quentes, toque), sem banco de imagem genérico, e a curva faz a transição com elegância",
+      "A oferta é amarrada a dias de baixa ocupação e ao PIX, o que é inteligente para o caixa do spa e cria urgência real"
+    ],
+    "enfraquece": [
+      "Os ~280px de baixo estão vazios e o logo fica solto. Daria para subir o bloco ou aumentar a foto e os textos",
+      "Os textos dos cards em ~24px e o kicker 'COM BENEFÍCIO DE' em ~18px ficam pequenos para story, em que a leitura é rápida",
+      "A blusa laranja saturada da terapeuta compete com o terracota da marca e tira a atenção do selo de desconto"
+    ],
+    "nota": 7,
+    "nota_motivo": "A hierarquia é clara, a oferta está bem estruturada e a peça é coerente com a marca. Perde pontos pelo espaço morto embaixo, pelo texto de apoio pequeno e por uma cor da foto fora da paleta.",
+    "receita": "Coloque uma foto real do serviço (mãos e produto, sem rosto) sangrada nos 45% de cima, terminando num arco convexo sobre o fundo chapado #474A2E. Escreva a headline em 2 linhas com sans ExtraBold caixa-alta branca e uma expressão emocional em serifa dentro de uma tarja #8D4B32. Abaixo, monte o módulo selo terracota com o número da oferta em serifa de ~100px e 2 cards bege com as condições (negrito nas palavras-chave), depois o botão em pílula terracota com a seta. Suba tudo uns 150px e feche com o logo, sem deixar mais de 250px vazios embaixo.",
+    "adotar": [
+      "Uma única expressão emocional em serifa dentro de uma tarja terracota por headline",
+      "Oferta sempre no módulo selo (número) + cards (condições), com o negrito só nas palavras-chave",
+      "Foto real do serviço, com objeto-prova visível e sem rosto",
+      "Cantos de ~12px e espaçamento de 10px em todos os módulos",
+      "Usar a paleta do kit: #48492E de fundo, terracota de destaque e bege nos cards"
+    ],
+    "evitar": [
+      "Texto de apoio abaixo de 28px em story",
+      "Deixar mais de 15% da altura vazia embaixo do logo",
+      "Roupas ou objetos saturados na foto que concorram com o terracota da oferta"
+    ],
+    "tags": [
+      "story",
+      "day spa",
+      "massagem pedras quentes",
+      "desconto PIX",
+      "mês do cliente",
+      "foto com curva",
+      "serifa + sans",
+      "selo de desconto",
+      "verde-oliva e terracota",
+      "agendamento"
+    ]
+  }
+}

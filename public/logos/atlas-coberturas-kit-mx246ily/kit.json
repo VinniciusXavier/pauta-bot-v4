@@ -1,0 +1,67 @@
+{
+ "segmento": "Soluções de armazenamento e ampliação de áreas cobertas: galpões infláveis, galpões estruturados e tendas para locação e venda, sem obra civil convencional (infraestrutura flexível B2B)",
+ "publico": "Empresas de agronegócio, usinas, fertilizantes, portos, mineração, construção e logística que precisam ampliar ou criar áreas de armazenamento. Decisores e influenciadores: compradores, gerentes de suprimentos e responsáveis por infraestrutura e operação.",
+ "tom": "Ágil, confiável e técnico, focado em valor e não em preço. Destaca rapidez de implantação, flexibilidade, tecnologia e segurança. Pilares: agilidade, confiabilidade e flexibilidade. Valores: agilidade, confiabilidade, segurança, eficiência, qualidade, inovação, transparência e compromisso.",
+ "paleta": [
+  {
+   "hex": "#09366D",
+   "nome": "Azul escuro: primária institucional e fundo principal"
+  },
+  {
+   "hex": "#1A5FA9",
+   "nome": "Azul-royal (no manual, 'Azul Claro', primária alternativa): cor de ação, CTA e tarja da palavra-chave"
+  },
+  {
+   "hex": "#ACF2F2",
+   "nome": "Ciano: primária alternativa, para detalhes"
+  },
+  {
+   "hex": "#FEFEFE",
+   "nome": "Branco: destaque principal, logo e texto sobre os azuis"
+  },
+  {
+   "hex": "#9C9C9C",
+   "nome": "Cinza: neutro de apoio"
+  },
+  {
+   "hex": "#0D0D0D",
+   "nome": "Preto: destaque secundário"
+  }
+ ],
+ "fonteTitulo": "Obvia Expanded Bold (não é Google Fonts; precisa do arquivo ou licença)",
+ "fonteCorpo": "Eina: Regular no corpo, Bold em subtítulos e botões (não é Google Fonts; precisa do arquivo ou licença)",
+ "regras": [
+  "Use só o logo branco. O logo colorido do manual fica proibido porque tem bisel 3D, brilho e gradiente.",
+  "Aplique o logo branco sobre as cores da paleta, de preferência o azul escuro #09366D ou o azul-royal #1A5FA9. Esse é o uso indicado pelo manual para fundos coloridos da paleta.",
+  "Nunca coloque o logo dentro do cartão branco nem sobre fundo claro.",
+  "O manual tem 3 versões: completa (imagotipo, principal), só o nome (logotipo) e só o símbolo (isologo). Use a completa por padrão e as reduzidas só em espaços pequenos, como ícone e avatar de rede social.",
+  "Não troque as cores do logo por cores fora da paleta.",
+  "Não altere a ordem nem a posição dos elementos do logo.",
+  "Não distorça o logo: redimensione sempre na proporção.",
+  "Não aplique sombra, contorno, gradiente ou outros efeitos no logo.",
+  "Título sempre em caixa baixa. Caixa-alta só no CTA.",
+  "A cor de ação é o azul-royal #1A5FA9. Não use laranja, vermelho nem amarelo em texto ou gráfico.",
+  "Marque a palavra-chave com tarja azul e texto em negrito, no máximo 1 tarja por peça.",
+  "Recorte que passa por cima do cartão deve ser feito por remoção de fundo, nunca por seleção de cor, para não ficar serrilhado.",
+  "HTML do Greatpages: use height:auto em #site e .gp-page para não sobrar faixa branca no fim e ajuste o zoom do body.",
+  "O pattern da marca é feito com elementos do traço do logo e pode ser usado em fundos.",
+  "Em limitação técnica, o manual prevê versões monocromáticas positivo e negativo (#FFFFFF e #000000)."
+ ],
+ "logos": {
+  "fundoEscuro": "/logos/atlas-coberturas-kit-mx246ily/logo-fundo-escuro.png?v=mx246ily"
+ },
+ "origemLogo": "logo-fundo-escuro.png: versão oficial branca completa (imagotipo) extraída da página 11 do manual (Versões da marca, imagem com transparência), recortada no limite do desenho e ampliada de 932 px para 1400 px de largura. Logo-fundo-claro.png não foi gerado: a única versão para fundo claro no manual é a colorida com bisel 3D, proibida pelas regras aprovadas, que também permitem só o logo branco.",
+ "lidos": [
+  "MIV - Atlas Coberturas.pdf"
+ ],
+ "resumo": "Marca de infraestrutura flexível com arco de cobertura e traços de vento, em azuis institucionais com ciano de apoio, aplicada só em branco sobre azul, com tipografia expandida e tom ágil e confiável.",
+ "pendencias": [
+  "Logo para fundo claro deixado de fora: a versão colorida do manual tem bisel 3D e é proibida, e as regras aprovadas permitem só o logo branco. Se precisar de fundo claro, confirmar com o cliente se pode usar uma versão chapada em #09366D ou preta, que o manual prevê em positivo/negativo mas não traz como arquivo.",
+  "Não veio logo vetorial (SVG, AI ou EPS). O PNG branco saiu de um raster de 1080 px do manual e foi ampliado cerca de 1,5x. Pedir o vetor para uso em formato grande.",
+  "Arquivos das fontes Obvia Expanded e Eina não vieram e não são Google Fonts. Pedir os arquivos ou a licença.",
+  "O manual não define área de respiro nem tamanho mínimo do logo.",
+  "O manual chama #1A5FA9 de 'Azul Claro' e cita como preto o código '#ODODOD' (com letra O), interpretado como #0D0D0D. Na página de positivo/negativo, o CMYK do branco está errado no manual, mas o hex #FFFFFF está correto.",
+  "Não há briefing separado com tom de voz explícito. O tom foi deduzido do posicionamento, conceito e valores do manual."
+ ],
+ "pasta": "C:\\Users\\vinni\\AppData\\Local\\Temp\\claude\\cde83cd166247a11\\97fe2a87-3f34-4b81-bd18-61b94e83119f\\scratchpad\\atlas-kit"
+}

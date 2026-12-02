@@ -1,0 +1,62 @@
+# Aprendizados (diário)
+
+`data · o que entrou · fonte · status`. Cada linha é escrita por `scripts/registrar.py` (ou à mão, se o script não couber).
+
+- 06/11/2026 · skill criada a partir da conversa de 05–06/11: 21 estilos no catálogo (20 aprovados, 1 descartado: grafite), 13 lições de preferência + 8 erros + 5 de modelos · fonte: conversa com o Vinicius (rodadas "por estilo" e "por tema", leitura de V4/John, modelos do Codex) · base aprovada
+- 06/11/2026 · estilo `classico-curso` (visual de agência do kit design-alto-padrao) · fonte: skill do curso + foto enviada pelo Vinicius · aprovado no conjunto
+- 06/11/2026 · estilo novo `carrossel-cena-camadas` (Carrossel editorial escuro com cena em camadas (IA x Designers)) · fonte: carrossel publicado pelo Vinicius em 06/11/2026 (@xavier.webp); pacote Aprendizados-Criativos · provisório
+- 06/11/2026 · `carrossel-cena-camadas` aprovado · exemplo IA-vs-Designers/_carrossel.png
+- 06/11/2026 · lição L-35: O estilo V4 é CENA EM CAMADAS (cenário gerado + recorte + objetos + título em 3 andares) c
+- 06/11/2026 · lição L-36: Display condensada FINA (Morganite) para números e palavra gigante; Bebas é grossa demais 
+- 06/11/2026 · lição L-37: Respeitar margem de 60 px e as fontes do projeto; nunca trocar por substitutas (Georgia, I
+- 06/11/2026 · lição L-38: Ícones de ferramentas = imagens 3D REAIS renderizadas (three.js ou gerador), nunca CSS 3D;
+- 06/11/2026 · lição L-39: CTA de carrossel = pílula de vidro ESCURO com paginação em bolinhas, texto em caixa-alta e
+- 06/11/2026 · lição L-40: Caixas retas, do mesmo tamanho e poucas; texto ao lado do número (2–3 linhas); sem caixas 
+- 06/11/2026 · lição L-41: Rosto dele só via personagem salvo (Magnific id 2463138) ou foto que ele enviou; foto com 
+- 06/11/2026 · lição L-42: Todo PSD sai com camadas de TEXTO reais (type layers) e as fontes do projeto; conferir con
+- 06/11/2026 · lição L-43: O que ele muda à mão é a verdade: slide 3 claro com 'OU', títulos leves com negrito só na 
+- 06/11/2026 · lição L-44: Setas laterais das capturas de Instagram são UI do app, não design: não reproduzir.
+- 06/11/2026 · lição L-45: Rabbit hole: 1 rodada de construção + 1 de ajuste; no terceiro ciclo sem aprovação, parar 
+- 06/11/2026 · lição L-46: Dado/pesquisa citado: dizer o que só foi confirmado por imprensa ou sem tamanho de amostra
+- 06/11/2026 · pacote `Aprendizados-Criativos` (sessão fork) ingerido: estilo `carrossel-cena-camadas`, 12 lições, técnicas §5, leitor `ler_criativo.py`, modelos de carrossel e aviso dos PSDs editados · fonte: sessão fork + Vinicius · aprovado (carrossel publicado)
+- 07/11/2026 · lição L-47: Clássico de agência: sem coração nem enfeite de data comemorativa ('ficou parecendo coisa 
+- 08/11/2026 · lição L-48: O Arco editorial não é sobre o arco, é sobre a BORDA (referência Behance de interiores): i
+- 08/11/2026 · variação em `arco-editorial`: Cartão com cápsula: fundo da marca, cartão claro com texto, cápsula com foto rom
+- 08/11/2026 · variação em `arco-editorial`: Foto sangrada com fio: foto de ambiente como fundo, véu só onde o texto mora, tí
+- 08/11/2026 · variação em `arco-editorial`: Textura em moldura dupla: dois retângulos arredondados que se tocam com a mesma 
+- 08/11/2026 · variação em `arco-editorial`: Faixa de textura com foto: faixa do material desce do topo como um puxador com v
+- 08/11/2026 · lição L-49: Moldura arredondada: a imagem PREENCHE a forma inteira (nada de faixa de cor + traço em ci
+- 08/11/2026 · lição L-50: Fundo nunca chapado: use material com luz (papel amassado, linho, cetim, base de corte com
+- 08/11/2026 · lição L-51: Recorte de fundo: PhotoCraft local (photocraft-cli run IMG --cmd layer.removeBackground --
+- 08/11/2026 · lição L-52: Fundo sólido nunca chapado: luz (de onde vem) + sombra (janela/folha/forma) + acabamento (
+- 08/11/2026 · lição L-53: Recorte: PhotoCraft local falha em jaleco/terno sobre fundo claro de escritório; para retr
+- 08/11/2026 · lição L-54: Carrossel corrido: fundo com N×1080 px e deslocamento por slide; a peça-ponte (foto em cír
+- 08/11/2026 · estilo novo `v4-oficial-narrativo` (V4 oficial · carrossel narrativo) · fonte: 12 carrosséis @v4company (XAVIER.WEBP/REFERENCIAS/Referencias V4 e John Barros) · provisório
+- 08/11/2026 · estilo novo `john-dark-ui` (John Barroso · dark UI) · fonte: 4 carrosséis @johnbarrosodsgn (XAVIER.WEBP/REFERENCIAS/Referencias V4 e John Barros) · provisório
+- 08/11/2026 · variação em `v4-oficial-narrativo`: 11 tipos de capa (C-A..C-K) + 10 novas (C-L..C-U) e cardápio por camada em estil
+- 08/11/2026 · variação em `john-dark-ui`: 4 tipos de capa + 12 módulos de miolo + novas em estilos/v4-john-mapa-de-camadas
+- 08/11/2026 · lição L-55: Variação de pessoa se descreve por COMPOSIÇÃO (1 pessoa, 2 pessoas, pessoa + logo, só mãos
+- 08/11/2026 · lição L-56: Efeito animado só quando o movimento conta algo do tema; não repetir o mesmo efeito por ví
+- 08/11/2026 · variação em `v4-oficial-narrativo`: Efeito reações flutuantes salvo (estilos-chat/v4-e-jornal/efeitos/reacoes-flutua
+- 08/11/2026 · lição L-57: Elemento de rede social (avatar, curtida, repost) segue a IDV real do app medida no origin
+- 08/11/2026 · lição L-58: Peça final (capa, carrossel, notícia) é montada em PSD no PhotoCraft, com texto editável e
+- 24/11/2026 · marca nova `laboratorio-oswaldo-cruz-juina` (Laboratório Oswaldo Cruz Juína, ramo laboratorio-de-exames)
+- 24/11/2026 · lição (marca) de `laboratorio-oswaldo-cruz-juina`: Sistema atual (out/2025→2026): fundo esmeralda #18332F 60-70%, arco laranja #DC6
+- 24/11/2026 · lição (marca) de `laboratorio-oswaldo-cruz-juina`: Idade da marca aparece como 30, 35, 36 e 43 anos em peças diferentes: usar 'mais
+- 24/11/2026 · lição (ramo) de `laboratorio-oswaldo-cruz-juina`: Laboratório: carrossel educativo funciona em 3-6 slides com capa de foto+título,
+- 24/11/2026 · peça de `laboratorio-oswaldo-cruz-juina`: Novembro Azul 'Aquele exame que ele vive adiando': calendário de novem · ajustou
+- 24/11/2026 · lição (marca) de `laboratorio-oswaldo-cruz-juina`: Grafismo OC fica ATRÁS do objeto principal (saindo pelas bordas), não solto no t
+- 24/11/2026 · peça de `laboratorio-oswaldo-cruz-juina`: Nov Azul 'Aquele exame que ele vive adiando' v1: homem de banco (boxea · reprovou
+- 24/11/2026 · lição (universal) de `laboratorio-oswaldo-cruz-juina`: Quando a copy é sobre um comportamento (adiar, esquecer), a imagem tem que mostr
+- 29/11/2026 · estilo novo `noticia-vidro` (Notícia de Vidro) · fonte: XAVIER.WEBP/OUTROS PROJETOS/Testes 2026-11-08/chat-tema-livre/noticia-vidro-custo-zero.psd (escolhido pelo Vinicius em 29/11/2026) · provisório
+- 29/11/2026 · `noticia-vidro` aprovado
+- 29/11/2026 · `noticia-vidro` marcado favorito
+- 30/11/2026 · marca nova `gaya-spa` (Gaya SPA, ramo spa)
+- 30/11/2026 · peça de `gaya-spa`: Natal 2026 C01 vB/vC: foto real (vela, pedras quentes) embrulhada por  · ajustou
+- 30/11/2026 · peça de `gaya-spa`: Natal C01 laço vetorial sobre foto + painel off-white · reprovou
+- 30/11/2026 · lição (universal) de `gaya-spa`: Elemento de Natal desenhado em vetor (laço, fita, estrela chapada) sobre foto re
+- 30/11/2026 · peça de `gaya-spa`: Natal C01 v2 (A Noel com cartão + logo real, B vela, C pedras): foto c · ajustou
+- 30/11/2026 · lição (marca) de `gaya-spa`: Identidade real: foto em cima + arco/onda em bloco sólido oliva #48492E ou terra
+- 30/11/2026 · peça de `gaya-spa`: Natal 2026 C01–C05 (15 peças) sistema v3: textura gerada + símbolo gig · ajustou
+- 30/11/2026 · lição (marca) de `gaya-spa`: Fundo chapado e texto só empilhado foi pouco: pediu textura ou logo no fundo, hi
+- 30/11/2026 · lição (universal) de `gaya-spa`: Cormorant usa números estilo antigo (1 vira ı, 10 parece Io): códigos, preços e 

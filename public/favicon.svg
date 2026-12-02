@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <defs>
+    <!-- Luz de cima à esquerda: material vermelho com profundidade -->
+    <radialGradient id="pb-fundo" cx=".22" cy=".12" r="1.1">
+      <stop offset="0" stop-color="#FF9A7A"/>
+      <stop offset=".42" stop-color="#E5362B"/>
+      <stop offset="1" stop-color="#8E1512"/>
+    </radialGradient>
+    <linearGradient id="pb-corpo" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="110">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3E6D8"/>
+    </linearGradient>
+    <linearGradient id="pb-brilho" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="pb-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="pb-grao">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/>
+    </filter>
+    <mask id="pb-recorte" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><rect x="38" y="8" width="44" height="26" rx="10" fill="#000"/></mask>
+    <clipPath id="pb-squircle"><rect width="64" height="64" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#pb-squircle)">
+    <rect width="64" height="64" fill="url(#pb-fundo)"/>
+    <rect width="64" height="64" filter="url(#pb-grao)"/>
+    <!-- Prancheta do Pauta entrando pelo canto -->
+    <!-- Prancheta do Pauta (mesmo desenho do avatar do chat) entrando pelo canto -->
+    <g transform="translate(3 9) scale(.66) rotate(-14 60 60)">
+      <g filter="url(#pb-sombra)" opacity=".5" transform="translate(-3 5)">
+        <rect x="24" y="22" width="72" height="88" rx="16" fill="#5A0B08" mask="url(#pb-recorte)"/>
+        <rect x="42" y="12" width="36" height="18" rx="7" fill="#5A0B08"/>
+      </g>
+      <rect x="24" y="22" width="72" height="88" rx="16" fill="url(#pb-corpo)" mask="url(#pb-recorte)"/>
+      <rect x="42" y="12" width="36" height="18" rx="7" fill="url(#pb-corpo)"/>
+      <rect x="45.5" y="48.5" width="8" height="19" rx="4" fill="#1E0B0A"/>
+      <rect x="66.5" y="48.5" width="8" height="19" rx="4" fill="#1E0B0A"/>
+    </g>
+    <!-- Reflexo do material no topo -->
+    <rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="url(#pb-brilho)" stroke-width="1"/>
+  </g>
+</svg>
