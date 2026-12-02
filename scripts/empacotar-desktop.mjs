@@ -45,6 +45,8 @@ const nome = edicao === 'limpo' ? 'Pauta Bot' : 'Pauta Bot V4';
 const icone = ['build/icon.ico', 'build/icon.png'].map((p) => path.join(RAIZ, p)).find((p) => fs.existsSync(p));
 const iconeMac = path.join(RAIZ, 'build', 'icon.png');
 await build({
+  // Quem publica é o workflow (Release), não o electron-builder.
+  publish: 'never',
   targets: MAC
     ? Platform.MAC.createTarget(['dmg'], Arch.arm64, Arch.x64)
     : Platform.WINDOWS.createTarget(['nsis'], Arch.x64),
