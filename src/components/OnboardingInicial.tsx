@@ -33,6 +33,8 @@ interface ChatLocalInfo {
   logadoNoPc: boolean;
   conectado: boolean;
   contaId?: string;
+  aguardando?: boolean;
+  aviso?: string;
 }
 
 interface Props {
@@ -134,6 +136,9 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
           if (alvo?.conectado) {
             setAguardandoProv(null);
             setAviso(`${alvo.nome} conectado e pronto para conversar.`);
+          } else if (alvo?.aviso && !alvo.aguardando) {
+            setAguardandoProv(null);
+            setAviso(alvo.aviso);
           }
         }
       }
@@ -274,13 +279,17 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
       } else if (d?.logada) {
         setAguardandoProv(null);
         setAviso(`${item.nome} conectado com a conta já salva neste PC.`);
-      } else if (d?.abriuLogin) {
+      } else if (d?.abriuLogin || d?.aguardando) {
         setAguardandoProv(item.provedor);
         setAviso(
           d?.usouNpx
             ? `Abrindo terminal para entrar no ${item.nome} (na primeira vez pode levar alguns segundos para preparar o login).`
-            : `Termine o login do ${item.nome} na janela que abriu — detectamos automaticamente.`,
+            : d?.abriuLogin
+              ? `Conclua o login do ${item.nome} no navegador.`
+              : `Testando a conexão do ${item.nome}…`,
         );
+      } else if (d?.aviso) {
+        setAviso(d.aviso);
       }
     } catch {
       setAviso(`Não consegui iniciar a conexão com ${item.nome}.`);

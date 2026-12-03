@@ -5,14 +5,13 @@ import path from 'node:path';
 import { contasDisponiveis, marcarConta, type Conta, type Provedor } from './contas-plugin';
 import { chamarModeloAPI, ehContaAPI } from './motor-api';
 
-const CLAUDE_LOCAL = path.join(os.homedir(), '.local', 'bin', 'claude.exe');
-const CLAUDE = process.env.BOT_DESIGN_CLAUDE || (fs.existsSync(CLAUDE_LOCAL) ? CLAUDE_LOCAL : 'claude');
+import { ambienteClaude, CLAUDE_OPUS_PADRAO, resolverClaude } from './claude-local';
 const CODEX_NPM = process.platform === 'win32' && process.env.APPDATA
   ? path.join(process.env.APPDATA, 'npm', 'node_modules', '@openai', 'codex', 'node_modules', '@openai',
     `codex-win32-${process.arch}`, 'vendor', `${process.arch === 'arm64' ? 'aarch64' : 'x86_64'}-pc-windows-msvc`, 'bin', 'codex.exe')
   : '';
 const CODEX = process.env.BOT_DESIGN_CODEX || (CODEX_NPM && fs.existsSync(CODEX_NPM) ? CODEX_NPM : 'codex');
-const MODELO_CLAUDE = process.env.BOT_DESIGN_MODELO || 'claude-opus-5-5';
+const MODELO_CLAUDE = process.env.BOT_DESIGN_MODELO || CLAUDE_OPUS_PADRAO;
 const MODELO_CHAT = process.env.BOT_DESIGN_MODELO_CHAT || 'claude-sonnet-5-5';
 const AGY_LOCAL = path.join(os.homedir(), 'AppData', 'Local', 'agy', 'bin', 'agy.exe');
 const AGY = process.env.BOT_DESIGN_AGY || (fs.existsSync(AGY_LOCAL) ? AGY_LOCAL : 'agy');
@@ -62,15 +61,7 @@ function executar(executavel: string, args: string[], prompt: string, env: NodeJ
 }
 
 async function rodarClaudeCom(prompt: string, opc: OpcClaude, conta?: Conta): Promise<string> {
-  const env = { ...process.env };
-  if (conta) {
-    env.CLAUDE_CONFIG_DIR = conta.pasta;
-    delete env.ANTHROPIC_API_KEY;
-    delete env.ANTHROPIC_AUTH_TOKEN;
-    delete env.ANTHROPIC_BASE_URL;
-    for (const k of Object.keys(env)) if (/^ANTHROPIC_DEFAULT_\w+_MODEL$/.test(k)) delete env[k];
-    if (conta.provedor === 'claude-api') env.ANTHROPIC_API_KEY = conta.chave;
-  }
+  const env = conta ? ambienteClaude(conta.pasta, conta.provedor === 'claude-api' ? conta.chave : undefined) : { ...process.env };
   const modelo = opc.modelo ?? (opc.papel === 'chat' ? (conta?.modeloChat || MODELO_CHAT) : (conta?.modelo || MODELO_CLAUDE));
   const args = [
     '-p', '--output-format', 'json', '--tools', opc.ferramentas ?? (opc.ler ? 'Read' : ''),
@@ -83,7 +74,7 @@ async function rodarClaudeCom(prompt: string, opc: OpcClaude, conta?: Conta): Pr
     '--model', modelo,
     ...(opc.pasta ? ['--add-dir', opc.pasta] : []),
   ];
-  const { out, err, code } = await executar(CLAUDE, args, prompt, env, opc.pasta, opc.limite);
+  const { out, err, code } = await executar(resolverClaude(), args, prompt, env, opc.pasta, opc.limite);
   let resposta: { is_error?: boolean; result?: string } | undefined;
   try { resposta = JSON.parse(out); } catch { /* Algumas versões imprimem texto em caso de erro. */ }
   if (resposta?.is_error || code !== 0) {
@@ -201,17 +192,9 @@ export async function rodarClaudeStream(
   onDelta?: (texto: string) => void,
   conta?: Conta,
 ): Promise<string> {
-  const env = { ...process.env };
-  // Ferramenta longa (ex.: equipe de agentes) não pode cair no timeout padrão do MCP.
+  const env = conta ? ambienteClaude(conta.pasta, conta.provedor === 'claude-api' ? conta.chave : undefined) : { ...process.env };
+  // Ferramentas longas podem ultrapassar o timeout padrão do MCP.
   env.MCP_TOOL_TIMEOUT ??= String(2 * 60 * 60_000);
-  if (conta) {
-    env.CLAUDE_CONFIG_DIR = conta.pasta;
-    delete env.ANTHROPIC_API_KEY;
-    delete env.ANTHROPIC_AUTH_TOKEN;
-    delete env.ANTHROPIC_BASE_URL;
-    for (const k of Object.keys(env)) if (/^ANTHROPIC_DEFAULT_\w+_MODEL$/.test(k)) delete env[k];
-    if (conta.provedor === 'claude-api') env.ANTHROPIC_API_KEY = conta.chave;
-  }
   const modelo = opc.modelo ?? (opc.papel === 'chat' ? (conta?.modeloChat || MODELO_CHAT) : (conta?.modelo || MODELO_CLAUDE));
   const args = [
     '-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
@@ -228,12 +211,13 @@ export async function rodarClaudeStream(
 
   const limite = opc.limite ?? LIMITE_MS;
   return new Promise<string>((resolve, reject) => {
-    const filho = spawn(CLAUDE, args, { cwd: opc.sessao?.pasta || opc.pasta || os.tmpdir(), windowsHide: true, env });
+    const filho = spawn(resolverClaude(), args, { cwd: opc.sessao?.pasta || opc.pasta || os.tmpdir(), windowsHide: true, env });
     opc.signal?.addEventListener('abort', () => { filho.kill(); reject(new Error('cancelado')); }, { once: true });
     let buf = '';
     let err = '';
     let acumulado = '';
     let resultadoFinal = '';
+    let erroResultado = '';
     let emitiuDelta = false;
     const timer = setTimeout(() => {
       filho.kill();
@@ -251,7 +235,7 @@ export async function rodarClaudeStream(
           acumulado += d;
           onDelta?.(d);
         }
-      } else if (ev?.type === 'assistant' && Array.isArray(ev.message?.content)) {
+      } else if (ev?.type === 'assistant' && !ev.error && Array.isArray(ev.message?.content)) {
         const txt = ev.message.content.filter((b: any) => b?.type === 'text').map((b: any) => String(b.text ?? '')).join('');
         if (txt && txt.length > acumulado.length) {
           const novo = txt.slice(acumulado.length);
@@ -261,8 +245,12 @@ export async function rodarClaudeStream(
             onDelta?.(novo);
           }
         }
-      } else if (ev?.type === 'result' && typeof ev.result === 'string') {
-        resultadoFinal = ev.result;
+      } else if (ev?.type === 'result') {
+        if (ev.is_error) {
+          erroResultado = ev.result || (Array.isArray(ev.errors) ? ev.errors.join('\n') : '') || 'O Claude Code informou um erro.';
+        } else if (typeof ev.result === 'string') {
+          resultadoFinal = ev.result;
+        }
       }
     };
 
@@ -284,6 +272,7 @@ export async function rodarClaudeStream(
     filho.on('close', async (code) => {
       clearTimeout(timer);
       if (buf.trim()) processarLinha(buf);
+      if (erroResultado) return reject(new Error(erroResultado.slice(0, 1200)));
       const final = resultadoFinal || acumulado;
       if (code === 0 && final) {
         if (!emitiuDelta && onDelta) onDelta(final);

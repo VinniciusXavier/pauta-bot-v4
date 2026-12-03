@@ -29,7 +29,9 @@ npm start
 ```
 
 ## Contas de IA
-O app usa o Claude, Codex ou Gemini **instalados e logados no computador**, ou chaves de API cadastradas na tela de Contas.
+No Mac, abra **Conexões → IAs**, selecione **Claude** e clique em **Entrar**. O Pauta instala o Claude Code se necessário. Autorize sua assinatura no navegador e volte ao Pauta. A conta aparece como **Pronta** depois que o modelo responde ao teste.
+
+Para Codex e Gemini, o app usa as versões instaladas e logadas no computador. Você também pode cadastrar chaves de API em **Conexões → IAs**.
 
 ## Limites
 Os motores *Craft (PhotoCraft, FigCraft etc.) são `.exe` do Windows e não vêm no repositório. Sem eles, os recursos que dependem deles ficam indisponíveis.

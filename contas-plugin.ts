@@ -15,6 +15,7 @@ import path from 'node:path';
 import { PASTA_DADOS } from './runtime-config';
 import { spawn } from 'node:child_process';
 import type { Plugin } from 'vite';
+import { forcarVerificacaoClaude, iniciarLoginClaudeMac, modeloDaContaClaude, repetirTesteClaudeSeFalhou, resolverClaude, testarModeloClaude, verificarLoginClaude } from './claude-local';
 
 export type Provedor = 'antigravity' | 'claude' | 'claude-api' | 'chatgpt' | 'openai-api' | 'gemini' | 'gemini-api' | 'grok' | 'kimi' | 'openrouter';
 
@@ -62,10 +63,37 @@ const PADRAO: Record<'claude' | 'chatgpt' | 'gemini', string> = {
   chatgpt: path.join(HOME, '.codex'),
   gemini: path.join(HOME, '.gemini'),
 };
+const noMac = process.platform === 'darwin';
+const loginsMac = new Map<string, Awaited<ReturnType<typeof verificarLoginClaude>>>();
+
+export async function prepararContasClaudeMac(lista?: Conta[]) {
+  if (!noMac) return;
+  const pastas = new Set([PADRAO.claude, ...(lista ?? lerContas()).filter((c) => c.provedor === 'claude').map((c) => c.pasta)]);
+  const provedoresOmb = path.join(HOME, '.openmausbot', 'providers');
+  if (fs.existsSync(provedoresOmb)) {
+    for (const nome of fs.readdirSync(provedoresOmb)) {
+      if (/^claude-[0-9a-f-]{8,}$/.test(nome)) pastas.add(path.join(provedoresOmb, nome));
+    }
+  }
+  await Promise.all([...pastas].map(async (pasta) => {
+    const estado = await verificarLoginClaude(pasta);
+    loginsMac.set(pasta, estado);
+  }));
+}
+
+function estadoPublicoMac(c: Conta) {
+  if (!noMac || c.provedor !== 'claude') return;
+  const estado = loginsMac.get(c.pasta);
+  if (!estado?.logada || !c.ativa) return estado;
+  const teste = testarModeloClaude(c.pasta, modeloDaContaClaude(c));
+  return { ...estado, verificando: teste.verificando, aviso: teste.aviso };
+}
+
 /** Arquivo que só existe depois do login (só checamos se existe; o conteúdo nunca é lido). */
 function logada(c: Conta) {
   if (CATALOGO[c.provedor]?.via === 'chave') return !!c.chave;
   const p = c.pasta;
+  if (c.provedor === 'claude' && noMac && loginsMac.has(p)) return loginsMac.get(p)!.logada;
   if (c.provedor === 'claude') return fs.existsSync(path.join(p, '.credentials.json')) || (p === PADRAO.claude && fs.existsSync(path.join(HOME, '.claude.json')));
   if (c.provedor === 'chatgpt') return fs.existsSync(path.join(p, 'auth.json'));
   if (c.provedor === 'antigravity') return fs.existsSync(path.join(HOME, 'AppData', 'Local', 'agy', 'bin', 'agy.exe')) || fs.existsSync(path.join(HOME, 'AppData', 'Local', 'agy', 'bin', 'agy'));
@@ -112,6 +140,7 @@ function comandoNoPath(nome: string): boolean {
 
 function cliInstalado(provedor: ProvedorLocal, pasta: string): boolean {
   if (provedor === 'claude') {
+    if (noMac) return resolverClaude() !== 'claude' || comandoNoPath('claude');
     return fs.existsSync(path.join(HOME, '.local', 'bin', 'claude.exe')) || comandoNoPath('claude') || fs.existsSync(pasta);
   }
   if (provedor === 'antigravity') {
@@ -144,14 +173,20 @@ function detectarLocais(lista: Conta[]) {
     const ativaConectada = daLista.find((c) => c.ativa && logada(c));
     const algumaLogada = daLista.find((c) => logada(c));
     const logadoNoPc = !!algumaLogada || logadoNaPastaPadrao(item.provedor, item.pasta);
+    const conta = ativaConectada ?? algumaLogada ?? daLista[0];
+    const estadoMac = conta && estadoPublicoMac(conta);
     return {
       provedor: item.provedor,
       nome: item.nome,
       descricao: item.descricao,
       instalado: cliInstalado(item.provedor, item.pasta),
       logadoNoPc,
-      conectado: !!ativaConectada,
-      contaId: (ativaConectada ?? algumaLogada ?? daLista[0])?.id,
+      conectado: !!ativaConectada && !(estadoMac?.verificando || estadoMac?.aviso),
+      contaId: conta?.id,
+      ...(estadoMac && {
+        aguardando: !!(estadoMac.aguardando || estadoMac.verificando),
+        aviso: estadoMac.aviso,
+      }),
     };
   });
 }
@@ -303,12 +338,27 @@ export function contasIA(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         if (!req.url?.startsWith('/api/contas')) return next();
-        const json = (d: unknown) => { res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(d)); };
+        const json = (d: unknown) => {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(JSON.stringify(d));
+        };
         const url = req.url.split('?')[0];
         if (req.method === 'GET' && url === '/api/contas') {
           const lista = lerContas();
+          await prepararContasClaudeMac(lista);
           return json({
-            contas: lista.map(({ chave, ...c }) => ({ ...c, logada: logada(c as Conta) || !!chave, chaveFinal: chave ? `••••${chave.slice(-4)}` : undefined })),
+            contas: lista.map(({ chave, ...c }) => {
+              const mac = estadoPublicoMac(c);
+              return {
+                ...c,
+                logada: logada(c as Conta) || !!chave,
+                chaveFinal: chave ? `••••${chave.slice(-4)}` : undefined,
+                aguardandoLogin: mac?.aguardando,
+                verificandoModelo: mac?.verificando,
+                avisoConexao: mac?.aviso,
+              };
+            }),
             modelos: modelos(),
             catalogo: CATALOGO,
             locais: detectarLocais(lista),
@@ -316,7 +366,12 @@ export function contasIA(): Plugin {
         }
         if (req.method !== 'POST') return next();
         const b = await corpo(req);
-        const lista = lerContas();
+        let lista = lerContas();
+        if (url === '/api/contas/verificar') {
+          if (!req.headers['content-type']?.startsWith('application/json')) return json({ erro: 'Requisição inválida.' });
+          if (noMac) for (const c of lista) if (c.provedor === 'claude') forcarVerificacaoClaude(c.pasta);
+          return json({ ok: true });
+        }
         if (url === '/api/contas') {
           const c = b.conta as Partial<Conta>;
           if (!c?.provedor || !c.apelido) return json({ erro: 'Falta provedor ou nome' });
@@ -356,10 +411,24 @@ export function contasIA(): Plugin {
         if (url === '/api/contas/entrar') {
           const c = lista.find((x) => x.id === b.id);
           if (!c) return json({ erro: 'Conta não encontrada' });
+          if (noMac && c.provedor === 'claude') {
+            if (!req.headers['content-type']?.startsWith('application/json')) return json({ erro: 'Requisição inválida.' });
+            try {
+              await iniciarLoginClaudeMac(c.pasta);
+              return json({ ok: true, abriuLogin: true });
+            } catch (e) {
+              return json({ erro: e instanceof Error ? e.message : 'Não consegui abrir o login do Claude.' });
+            }
+          }
           abrirLogin(c);
           return json({ ok: true });
         }
         if (url === '/api/contas/conectar-rapido') {
+          if (noMac && b.provedor === 'claude' && !req.headers['content-type']?.startsWith('application/json')) {
+            return json({ erro: 'Requisição inválida.' });
+          }
+          await prepararContasClaudeMac(lista);
+          lista = lerContas();
           if (b.todos === true) {
             let mudou = false;
             const conectadas: string[] = [];
@@ -478,6 +547,18 @@ export function contasIA(): Plugin {
 
           if (mudou) salvar(lista);
           const jaLogada = logada(conta);
+          if (noMac && conta.provedor === 'claude') {
+            try {
+              if (jaLogada) repetirTesteClaudeSeFalhou(conta.pasta);
+              else await iniciarLoginClaudeMac(conta.pasta);
+              await prepararContasClaudeMac([conta]);
+              const locais = detectarLocais(lista);
+              const claude = locais.find((item) => item.provedor === 'claude');
+              return json({ ok: true, logada: claude?.conectado, abriuLogin: !jaLogada, aguardando: claude?.aguardando, aviso: claude?.aviso, locais });
+            } catch (e) {
+              return json({ erro: e instanceof Error ? e.message : 'Não consegui abrir o login do Claude.' });
+            }
+          }
           const loginRes = !jaLogada ? abrirLogin(conta) : { scriptPath: '', cliInstalado: true };
 
           return json({

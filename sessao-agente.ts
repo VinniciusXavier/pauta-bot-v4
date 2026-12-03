@@ -13,7 +13,8 @@ import os from 'node:os';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { contextoRapidoCerebro, garantirCofre, gravarNota } from './cerebro-plugin';
-import { lerContas, marcarConta, type Conta } from './contas-plugin';
+import { lerContas, marcarConta, prepararContasClaudeMac, type Conta } from './contas-plugin';
+import { modeloDaContaClaude } from './claude-local';
 import { aprendizadosDoRepertorio, conferirCopy, conferirPaleta, estudosComRepertorio, selecionarEstudosRelevantes } from './criativo-plugin';
 import {
   formatarDossieParaPrompt,
@@ -1226,9 +1227,10 @@ export function sessaoAgentePlugin(): Plugin {
         };
 
         try {
+          await prepararContasClaudeMac();
           const contas = contasParaAgente(bot);
           if (!contas.length) {
-            throw new Error('Nenhuma conta de IA ativa. Configure uma chave de API ou conta CLI em Configurações → IAs e modelos.');
+            throw new Error('Conecte ou reative uma conta em Conexões → IAs para conversar.');
           }
 
           const sistema = montarSistemaConversa(b);
@@ -1425,7 +1427,7 @@ export function sessaoAgentePlugin(): Plugin {
 
           /** Claude de assinatura: ferramentas pela ponte MCP e conversa contínua (--resume). */
           const motorClaudeCli = async (cliClaude: Conta, feito: string) => {
-            const modelo = cliClaude.modelo || cliClaude.modeloChat || 'claude-opus-5-5';
+            const modelo = modeloDaContaClaude(cliClaude);
             const porta = String(req.headers.host ?? '').split(':')[1] || '5178';
             const ponte = abrirPonteMcp(executarTool, `127.0.0.1:${porta}`);
             const nativas = 'Read,Glob,Grep,Edit,Write,Bash,WebFetch,WebSearch';
@@ -1544,7 +1546,11 @@ export function sessaoAgentePlugin(): Plugin {
               const msg = e instanceof Error ? e.message : String(e);
               const limite = LIMITE_CONTA.test(msg);
               if (limite) marcarConta(conta.id, 'ultimoLimite');
-              const motivo = limite ? 'chegou no limite de uso' : INDISPONIVEL.test(msg) ? 'está fora do ar agora' : 'falhou nesta resposta';
+              const motivo = limite ? 'chegou no limite de uso'
+                : /\b(?:ENOENT|EACCES)\b/i.test(msg) && conta.provedor === 'claude' ? 'não conseguiu abrir o Claude Code'
+                  : /\b(?:401|403)\b|not logged in|authentication|unauthorized|(?:session|token) expired/i.test(msg) ? 'precisa reconectar em Conexões → IAs'
+                    : /(?:model|modelo).{0,120}(?:not found|not supported|does not exist)|may not have access to it/i.test(msg) ? 'não tem acesso ao modelo selecionado'
+                      : INDISPONIVEL.test(msg) ? 'não conseguiu se comunicar com o provedor' : 'falhou nesta resposta';
               console.warn(`[sessao-agente] ${conta.apelido} ${motivo}: ${msg.slice(0, 300)}`);
               falhas.push(`${conta.apelido} ${motivo}`);
               const feitos = passos.slice(passosAntes).map((p) => p.rotulo);

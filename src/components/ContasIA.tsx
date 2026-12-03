@@ -16,6 +16,9 @@ export interface ContaIA {
   ativa: boolean;
   ordem: number;
   logada: boolean;
+  aguardandoLogin?: boolean;
+  verificandoModelo?: boolean;
+  avisoConexao?: string;
   chaveFinal?: string;
   ultimoUso?: string;
   ultimoLimite?: string;
@@ -41,17 +44,32 @@ export const PROVEDORES: Record<Provedor, { nome: string; logo: string; via: 'lo
 export function useContasIA() {
   const [dados, setDados] = useState<{ contas: ContaIA[]; modelos: Record<string, Modelo[]>; catalogo: Record<Provedor, ItemCatalogo> } | null>(null);
   const [erro, setErro] = useState<string>();
-  const carregar = useCallback(() => {
-    fetch('/api/contas').then((r) => r.json()).then((d) => { setDados(d); setErro(undefined); }).catch(() => setErro('O servidor local não respondeu'));
+  const carregar = useCallback(async () => {
+    try {
+      const r = await fetch('/api/contas');
+      if (!r.ok) throw new Error();
+      setDados(await r.json());
+      setErro(undefined);
+    } catch {
+      setErro('O servidor local não respondeu');
+    }
   }, []);
-  useEffect(carregar, [carregar]);
+  useEffect(() => { void carregar(); }, [carregar]);
+  const pendente = dados?.contas.some((c) => c.aguardandoLogin || c.verificandoModelo);
+  useEffect(() => {
+    if (!pendente) return;
+    const timer = setInterval(() => void carregar(), 2_500);
+    return () => clearInterval(timer);
+  }, [pendente, carregar]);
   const salvar = async (conta: Partial<ContaIA> & { chave?: string }) => {
     await fetch('/api/contas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conta }) });
     carregar();
   };
   const acao = async (rota: 'remover' | 'entrar', id: string) => {
-    await fetch(`/api/contas/${rota}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
-    carregar();
+    const r = await fetch(`/api/contas/${rota}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    const d = await r.json();
+    if (!r.ok || d.erro) throw new Error(d.erro || 'O servidor local não respondeu.');
+    await carregar();
   };
   const reordenar = async (ids: string[]) => {
     await fetch('/api/contas/reordenar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids }) });
@@ -69,6 +87,9 @@ const quando = (iso?: string) => {
 /** Situação da conta para a tabela e para o "Uso das IAs". */
 export function situacao(c: ContaIA): { txt: string; cls: string } {
   if (!c.ativa) return { txt: 'Pausada', cls: 'st-falta' };
+  if (c.aguardandoLogin) return { txt: 'Aguardando login', cls: 'st-limite' };
+  if (c.verificandoModelo) return { txt: 'Testando modelo', cls: 'st-limite' };
+  if (c.logada && c.avisoConexao) return { txt: 'Modelo sem resposta', cls: 'st-falta' };
   if (!c.logada) return { txt: PROVEDORES[c.provedor]?.via === 'chave' ? 'Falta a chave' : 'Falta entrar', cls: 'st-falta' };
   if (c.ultimoLimite && c.ultimoLimite > (c.ultimoUso ?? '') && Date.now() - new Date(c.ultimoLimite).getTime() < 5 * 3600_000) return { txt: `Bateu o limite ${quando(c.ultimoLimite)}`, cls: 'st-limite' };
   return { txt: 'Pronta', cls: 'st-conectada' };
@@ -163,6 +184,8 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
   const [configProv, setConfigProv] = useState<Provedor | null>(null);
   const [chaveInline, setChaveInline] = useState('');
   const [verificando, setVerificando] = useState(false);
+  const [erroAcao, setErroAcao] = useState('');
+  const [entrando, setEntrando] = useState<string | null>(null);
   const contas = [...(dados?.contas ?? [])].sort((a, b) => a.ordem - b.ordem);
   const q = busca.trim().toLowerCase();
 
@@ -175,22 +198,54 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
     void reordenar(novaLista.map((x) => x.id));
   };
 
-  const verificarNovamente = () => {
+  const verificarNovamente = async () => {
     setVerificando(true);
-    carregar();
-    setTimeout(() => setVerificando(false), 500);
+    setErroAcao('');
+    try {
+      const res = await fetch('/api/contas/verificar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+      });
+      if (!res.ok) throw new Error();
+      await carregar();
+    } catch {
+      setErroAcao('Não consegui verificar as conexões. Tente novamente.');
+    } finally {
+      setVerificando(false);
+    }
+  };
+
+  const entrar = async (id: string) => {
+    setEntrando(id);
+    setErroAcao('');
+    try {
+      await acao('entrar', id);
+    } catch (e) {
+      setErroAcao(e instanceof Error ? e.message : 'Não consegui abrir o login. Tente novamente.');
+    } finally {
+      setEntrando(null);
+    }
   };
 
   const configurarRapido = async (p: Provedor) => {
     const info = dados?.catalogo[p];
     if (!info) return;
     if (info.via === 'login') {
-      await fetch('/api/contas/conectar-rapido', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ provedor: p }),
-      }).catch(() => {});
-      carregar();
+      setErroAcao('');
+      setEntrando(p);
+      try {
+        const r = await fetch('/api/contas/conectar-rapido', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ provedor: p }),
+        });
+        const d = await r.json();
+        if (!r.ok || d.erro) throw new Error(d.erro || 'Não consegui abrir o login.');
+      } catch (e) {
+        setErroAcao(e instanceof Error ? e.message : 'Não consegui abrir o login.');
+      } finally {
+        await carregar();
+        setEntrando(null);
+      }
       return;
     }
     setConfigProv((atual) => (atual === p ? null : p));
@@ -226,7 +281,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
       <div className="omb-sec-topo">
         <span>Provedores</span>
         <div className="omb-sec-acoes">
-          <button type="button" className="omb-link-btn" onClick={verificarNovamente}>
+          <button type="button" className="omb-link-btn" disabled={verificando || contas.some((c) => c.verificandoModelo)} onClick={() => void verificarNovamente()}>
             <RefreshCw size={12} className={verificando ? 'girando' : ''} /> Verificar novamente
           </button>
           <button type="button" className="omb-pill-btn" onClick={() => setNova(true)}>
@@ -235,7 +290,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
         </div>
       </div>
 
-      {erro && <p className="muted">{erro}</p>}
+      {(erroAcao || erro) && <p className="muted" role="alert">{erroAcao || erro}</p>}
 
       <div className="omb-card">
         {contasFiltradas.map((c) => {
@@ -263,6 +318,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                     {c.modelo || (c.provedor === 'claude' || c.provedor === 'claude-api' ? 'Claude Opus 5.5' : c.provedor === 'antigravity' ? 'Gemini 4 Hydrogen' : PROVEDORES[c.provedor]?.nome)}
                     {c.tipo === 'api' && c.chaveFinal ? ` · ${c.chaveFinal}` : ''}
                   </small>
+                  {c.avisoConexao && <small role="status">{c.avisoConexao}</small>}
                 </div>
                 <div className="omb-row-right">
                   <button
@@ -285,6 +341,11 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                   >
                     <ArrowDown size={13} />
                   </button>
+                  {c.provedor === 'claude' && c.ativa && !c.logada && !aberta && (
+                    <button type="button" className="omb-pill-btn" disabled={entrando !== null || c.aguardandoLogin} onClick={() => void entrar(c.id)}>
+                      <LogIn size={13} /> Entrar
+                    </button>
+                  )}
                   <button
                     type="button"
                     className={`omb-pill-btn ${aberta ? 'on' : ''}`}
@@ -377,7 +438,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
 
                     <div className="omb-row-right">
                       {PROVEDORES[c.provedor]?.via === 'login' && (
-                        <button type="button" className="btn btn-p" onClick={() => void acao('entrar', c.id)}>
+                        <button type="button" className="btn btn-p" disabled={entrando !== null || c.aguardandoLogin} onClick={() => void entrar(c.id)}>
                           <LogIn size={13} /> {c.logada ? 'Trocar login' : 'Entrar'}
                         </button>
                       )}
@@ -391,7 +452,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                       <button
                         type="button"
                         className="btn btn-p btn-perigo"
-                        onClick={() => confirm(`Excluir a conta "${c.apelido}"?`) && acao('remover', c.id)}
+                        onClick={() => confirm(`Excluir a conta "${c.apelido}"?`) && acao('remover', c.id).catch(() => setErroAcao('Não consegui remover a conta.'))}
                       >
                         <Trash2 size={13} /> Remover
                       </button>
@@ -417,7 +478,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                   <small>Não configurado · {info?.via === 'login' ? 'Use sua conta do PC' : 'Use uma chave de API'}</small>
                 </div>
                 <div className="omb-row-right">
-                  <button type="button" className="omb-pill-btn" onClick={() => void configurarRapido(p)}>
+                  <button type="button" className="omb-pill-btn" disabled={entrando !== null} onClick={() => void configurarRapido(p)}>
                     Configurar
                   </button>
                 </div>
@@ -455,13 +516,13 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
           catalogo={dados.catalogo}
           modelos={dados.modelos}
           onFechar={() => setNova(false)}
-          onCriar={async (c, entrar) => {
+          onCriar={async (c, abrirLogin) => {
             setNova(false);
             await salvar({ ...c, bots: [] });
-            if (entrar) {
+            if (abrirLogin) {
               const r = await fetch('/api/contas').then((x) => x.json());
               const criada = (r.contas as ContaIA[]).filter((x) => x.provedor === c.provedor && x.apelido === c.apelido).pop();
-              if (criada) await acao('entrar', criada.id);
+              if (criada) await entrar(criada.id);
             }
           }}
         />
