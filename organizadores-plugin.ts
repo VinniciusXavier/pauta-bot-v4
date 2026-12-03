@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { PASTA_LEGADO } from './runtime-config';
 import type { Plugin } from 'vite';
+import { confirmarConexao } from './verificacao-conexao';
 
 const DIR = PASTA_LEGADO;
 const CONFIG = path.join(DIR, 'organizadores.json');
@@ -75,7 +76,7 @@ async function mcp(c: ConfOrg, tool: string, args: Record<string, unknown>): Pro
   // O MCP do eKyte não guarda sessão (sem Mcp-Session-Id) e segura notificações sem id: só o initialize basta.
   const ini = await post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'bot-design', version: '1' } } });
   const { j } = await post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: tool, arguments: args } }, ini.sess);
-  if (j.error) throw new Error(j.error.message ?? 'erro no MCP');
+  if (j.error || !j.result || j.result.isError) throw new Error(j.error?.message ?? 'O eKyte não confirmou o acesso.');
   const t = j.result?.content?.find((x: any) => x.type === 'text')?.text ?? '{}';
   try { return JSON.parse(t); } catch { return t; }
 }
@@ -111,20 +112,31 @@ async function tarefasPorMcp(c: ConfOrg): Promise<TarefaOrg[]> {
   return out;
 }
 
-function status() {
+async function verificarEkyte(c: ConfOrg) {
+  const u = await mcp(c, 'get_current_user', {});
+  if (!u?.id) return false;
+  const filtro = c.filtro?.modo === 'projeto' && c.filtro.projetoId
+    ? { ctcTaskProjectId: c.filtro.projetoId }
+    : { executorId: u.id };
+  const tarefas = await mcp(c, 'list_tasks', { limit: 1, situation: '10', order: 50, ...filtro });
+  return Array.isArray(tarefas) || Array.isArray(tarefas?.items);
+}
+
+async function status() {
   const c = lerConfig().ekyte;
   const snap = lerSnapshot();
+  const conectado = !!c?.url && await confirmarConexao('ekyte', [c.url, c.token, c.filtro], () => verificarEkyte(c), 60_000);
   return {
     ekyte: {
-      conectado: !!c && (!!c.url || !!snap),
-      rota: c?.url ? 'mcp' : snap ? 'snapshot' : null,
+      conectado,
+      rota: c?.url ? 'mcp' : c && snap ? 'snapshot' : null,
       token: c?.token ? '••••' + c.token.slice(-4) : undefined,
       url: c?.url,
       usuario: c?.usuario ?? snap?.usuario?.nome,
       empresa: snap?.usuario?.empresa,
       filtro: c?.filtro ?? { modo: 'minhas' },
       sincronizado: snap?.sincronizado,
-      snapshot: !!snap,
+      snapshot: !!c && !!snap,
     },
   };
 }
@@ -133,7 +145,7 @@ export function organizadoresIA(): Plugin {
   return {
     name: 'organizadores-ia',
     configureServer(server) {
-      server.middlewares.use('/api/organizadores/status', (_req, res) => json(res, 200, status()));
+      server.middlewares.use('/api/organizadores/status', async (_req, res) => json(res, 200, await status()));
 
       server.middlewares.use('/api/organizadores/conectar', async (req, res) => {
         const b = await corpo(req);
@@ -145,11 +157,12 @@ export function organizadoresIA(): Plugin {
         if (b.token) novo.token = String(b.token).trim();
         if (!novo.url && !lerSnapshot()) return json(res, 400, { erro: 'Informe a URL do MCP do eKyte, ou sincronize pelo Claude Code.' });
         if (novo.url) {
-          try { const u = await mcp(novo, 'get_current_user', {}); novo.usuarioId = u.id; novo.usuario = u.userName; } catch (e: any) { return json(res, 400, { erro: `Não consegui entrar no eKyte: ${e.message}` }); }
+          const ok = await confirmarConexao('ekyte', [novo.url, novo.token, novo.filtro], () => verificarEkyte(novo), 60_000);
+          if (!ok) return json(res, 400, { erro: 'O eKyte não confirmou o acesso às tarefas. Confira a URL, o token e as permissões.' });
         }
         cfg.ekyte = novo;
         salvarConfig(cfg);
-        json(res, 200, status());
+        json(res, 200, await status());
       });
 
       server.middlewares.use('/api/organizadores/desconectar', async (req, res) => {
@@ -157,7 +170,7 @@ export function organizadoresIA(): Plugin {
         const cfg = lerConfig();
         delete cfg[b.id];
         salvarConfig(cfg);
-        json(res, 200, status());
+        json(res, 200, await status());
       });
 
       server.middlewares.use('/api/organizadores/tarefas', async (_req, res) => {

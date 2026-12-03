@@ -15,6 +15,7 @@ import type { Plugin } from 'vite';
 import { contextoRapidoCerebro, garantirCofre, gravarNota } from './cerebro-plugin';
 import { lerContas, marcarConta, prepararContasClaudeMac, type Conta } from './contas-plugin';
 import { modeloDaContaClaude } from './claude-local';
+import { invalidarVerificacao } from './verificacao-conexao';
 import { aprendizadosDoRepertorio, conferirCopy, conferirPaleta, estudosComRepertorio, selecionarEstudosRelevantes } from './criativo-plugin';
 import {
   formatarDossieParaPrompt,
@@ -26,7 +27,7 @@ import {
 import { gerarImagens, statusMagnific } from './imagem-plugin';
 import { composioLogado } from './composio-login';
 import { executarFerramentaMcp, lerServidoresMcp, listarFerramentasMcp, salvarServidoresMcp } from './mcp-cliente';
-import { chamarModeloAPI, ehContaAPI, type ImagemChat, type MsgChat, type ToolDef } from './motor-api';
+import { chamarModeloAPI, ehContaAPI, modeloDaContaAPI, type ImagemChat, type MsgChat, type ToolDef } from './motor-api';
 import { contasParaAgente, INDISPONIVEL, LIMITE_CONTA, ordenarPorFolego, rodarClaudeStream, rodarCliUmaVez, rodarTexto } from './motor-ia';
 import {
   navegadorAbrir,
@@ -1400,7 +1401,7 @@ export function sessaoAgentePlugin(): Plugin {
 
           /** Chave de API: ferramentas nativas do provedor, com streaming. */
           const motorApi = async (contaApi: Conta, feito: string) => {
-            const modelo = contaApi.modelo || contaApi.modeloChat || 'padrão';
+            const modelo = modeloDaContaAPI(contaApi);
             const msgsLoop: MsgChat[] = historicoChat.map((m) => ({ ...m }));
             if (feito) msgsLoop[msgsLoop.length - 1].content += notaRetomada(feito);
             let texto = '';
@@ -1544,11 +1545,12 @@ export function sessaoAgentePlugin(): Plugin {
             } catch (e) {
               if (ac.signal.aborted) throw e;
               const msg = e instanceof Error ? e.message : String(e);
+              invalidarVerificacao(`ia:${conta.id}`, true);
               const limite = LIMITE_CONTA.test(msg);
               if (limite) marcarConta(conta.id, 'ultimoLimite');
               const motivo = limite ? 'chegou no limite de uso'
                 : /\b(?:ENOENT|EACCES)\b/i.test(msg) && conta.provedor === 'claude' ? 'não conseguiu abrir o Claude Code'
-                  : /\b(?:401|403)\b|not logged in|authentication|unauthorized|(?:session|token) expired/i.test(msg) ? 'precisa reconectar em Conexões → IAs'
+                  : /\b(?:401|403)\b|not logged in|authentication|unauthorized|(?:session|token) expired|sign in again|access token could not be refreshed/i.test(msg) ? 'precisa reconectar em Conexões → IAs'
                     : /(?:model|modelo).{0,120}(?:not found|not supported|does not exist)|may not have access to it/i.test(msg) ? 'não tem acesso ao modelo selecionado'
                       : INDISPONIVEL.test(msg) ? 'não conseguiu se comunicar com o provedor' : 'falhou nesta resposta';
               console.warn(`[sessao-agente] ${conta.apelido} ${motivo}: ${msg.slice(0, 300)}`);

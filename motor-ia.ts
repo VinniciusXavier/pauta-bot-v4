@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { contasDisponiveis, marcarConta, type Conta, type Provedor } from './contas-plugin';
-import { chamarModeloAPI, ehContaAPI } from './motor-api';
+import { chamarModeloAPI, ehContaAPI, modeloDaContaAPI } from './motor-api';
 
-import { ambienteClaude, CLAUDE_OPUS_PADRAO, resolverClaude } from './claude-local';
+import { ambienteClaude, CLAUDE_OPUS_PADRAO, modeloDaContaClaude, resolverClaude } from './claude-local';
 const CODEX_NPM = process.platform === 'win32' && process.env.APPDATA
   ? path.join(process.env.APPDATA, 'npm', 'node_modules', '@openai', 'codex', 'node_modules', '@openai',
     `codex-win32-${process.arch}`, 'vendor', `${process.arch === 'arm64' ? 'aarch64' : 'x86_64'}-pc-windows-msvc`, 'bin', 'codex.exe')
@@ -153,10 +153,15 @@ async function rodarGeminiCom(prompt: string, conta: Conta, imagens: string[], s
   const textoPrompt = promptPorArquivo(`${sistema}\n\n${prompt}${extra}`).texto;
   const instalado = temGeminiCli();
   const exe = instalado ? (process.platform === 'win32' ? 'gemini.cmd' : 'gemini') : (process.platform === 'win32' ? 'npx.cmd' : 'npx');
-  const args = instalado ? ['-p', textoPrompt] : ['-y', '@google/gemini-cli', '-p', textoPrompt];
+  const args = [
+    ...(instalado ? [] : ['-y', '@google/gemini-cli']),
+    '--output-format', 'json', ...(conta.modelo ? ['--model', conta.modelo] : []), '-p', textoPrompt,
+  ];
   const { out, err, code } = await executar(exe, args, '', env, os.tmpdir(), limite);
-  if (code === 0 && out.trim()) return out.trim();
-  throw new Error((err.trim() || out.trim() || `Gemini CLI saiu com código ${code}`).slice(0, 1200));
+  let resultado: { response?: string; error?: { message?: string } } | undefined;
+  try { resultado = JSON.parse(out); } catch { /* Mensagens de instalação podem vir em texto. */ }
+  if (code === 0 && !resultado?.error && resultado?.response?.trim()) return resultado.response.trim();
+  throw new Error((resultado?.error?.message || err.trim() || out.trim() || `Gemini CLI saiu com código ${code}`).slice(0, 1200));
 }
 
 /** Fluxos que dependem das ferramentas e conectores do Claude Code (ou API direta quando não usa ferramentas locais). */
@@ -469,4 +474,23 @@ export async function rodarCliUmaVez(
     ...(pastas.length ? { ferramentas: 'Read,Glob', permitir: 'Read,Glob', pastas } : {}),
   }, conta);
   return { texto, modelo };
+}
+
+
+/** Usa o mesmo provedor, perfil e modelo do chat, com uma resposta curta e sem ferramentas. */
+export async function testarContaIA(conta: Conta): Promise<boolean> {
+  const prompt = 'Responda apenas OK.';
+  const sistema = 'Confirme que consegue responder.';
+  const limite = 35_000;
+  if (ehContaAPI(conta)) {
+    const resposta = await chamarModeloAPI(conta, {
+      sistema, mensagens: [{ role: 'user', content: prompt }],
+      modelo: modeloDaContaAPI(conta), maxTokens: 64,
+    }, { signal: AbortSignal.timeout(limite) });
+    return !!resposta.texto.trim();
+  }
+  if (conta.provedor === 'claude') {
+    return !!(await rodarClaudeCom(prompt, { sistema, modelo: modeloDaContaClaude(conta), limite }, conta)).trim();
+  }
+  return !!(await rodarCliUmaVez(conta, prompt, { sistema, papel: 'chat', limite })).texto.trim();
 }

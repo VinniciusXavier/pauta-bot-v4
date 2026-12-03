@@ -307,11 +307,44 @@ export async function conectarAppComposio(app: string): Promise<{ conectado: boo
   try { parsed = JSON.parse(textoBruto); } catch { /* usa texto */ }
 
   const redirectUrl = extrairUrlConexao(parsed) ?? extrairUrlConexao(callRes.resultado);
-  const jaAtivo = !redirectUrl && /\b(active|connected|already connected|conectado)\b/i.test(textoBruto);
+  const jaAtivo = !redirectUrl && (await verificarAppsComposio([app]).catch((): Record<string, boolean> => ({})))[app] === true;
 
   return {
     conectado: jaAtivo,
     redirectUrl: redirectUrl ?? (jaAtivo ? undefined : 'https://app.composio.dev'),
     mensagem: jaAtivo ? `${app} já está conectado no seu Composio.` : 'Abrindo autorização no navegador.',
   };
+}
+
+
+function resultadoEstruturadoMcp(resultado: any) {
+  if (resultado?.isError) throw new Error('O Composio não confirmou a operação.');
+  const bruto = resultado?.structuredContent ?? resultado?.content?.find((x: any) => x.type === 'text')?.text;
+  const dados = typeof bruto === 'string' ? JSON.parse(bruto) : bruto;
+  if (dados?.successful === false && !Array.isArray(dados.data?.toolkit_connection_statuses)) {
+    throw new Error('O Composio recusou a verificação.');
+  }
+  return dados?.data ?? dados;
+}
+
+/** Consulta o estado informado pelo Composio sem iniciar autorizações. */
+export async function verificarAppsComposio(apps: string[]): Promise<Record<string, boolean>> {
+  const init = await rpcComposio('initialize', {
+    protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'pauta-bot', version: '1.0.0' },
+  });
+  const { resultado } = await rpcComposio('tools/list', {}, init.sessaoId);
+  const busca = resultado?.tools?.find((t: any) => /^COMPOSIO_SEARCH_TOOLS$/i.test(t.name));
+  if (!busca) return {};
+  const { resultado: resposta } = await rpcComposio('tools/call', {
+    name: busca.name,
+    arguments: {
+      queries: apps.map((app) => ({ use_case: `Read account resources using ${app}`, known_fields: `toolkit: ${app}` })),
+      session: { generate_id: true },
+    },
+  }, init.sessaoId);
+  const status = resultadoEstruturadoMcp(resposta)?.toolkit_connection_statuses;
+  if (!Array.isArray(status)) return {};
+  return Object.fromEntries(apps.map((app) => [app, status.some((item) =>
+    item?.toolkit?.toLowerCase() === app && item.has_active_connection === true,
+  )]));
 }

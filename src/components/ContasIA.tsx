@@ -16,6 +16,7 @@ export interface ContaIA {
   ativa: boolean;
   ordem: number;
   logada: boolean;
+  verificada?: boolean;
   aguardandoLogin?: boolean;
   verificandoModelo?: boolean;
   avisoConexao?: string;
@@ -51,10 +52,16 @@ export function useContasIA() {
       setDados(await r.json());
       setErro(undefined);
     } catch {
+      setDados((atual) => atual && { ...atual, contas: atual.contas.map((c) => ({ ...c, verificada: false })) });
       setErro('O servidor local não respondeu');
     }
   }, []);
-  useEffect(() => { void carregar(); }, [carregar]);
+  useEffect(() => {
+    void carregar();
+    const foco = () => { void carregar(); };
+    window.addEventListener('focus', foco);
+    return () => window.removeEventListener('focus', foco);
+  }, [carregar]);
   const pendente = dados?.contas.some((c) => c.aguardandoLogin || c.verificandoModelo);
   useEffect(() => {
     if (!pendente) return;
@@ -62,8 +69,10 @@ export function useContasIA() {
     return () => clearInterval(timer);
   }, [pendente, carregar]);
   const salvar = async (conta: Partial<ContaIA> & { chave?: string }) => {
-    await fetch('/api/contas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conta }) });
-    carregar();
+    const r = await fetch('/api/contas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conta }) });
+    const d = await r.json();
+    await carregar();
+    return d.id as string | undefined;
   };
   const acao = async (rota: 'remover' | 'entrar', id: string) => {
     const r = await fetch(`/api/contas/${rota}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
@@ -92,7 +101,7 @@ export function situacao(c: ContaIA): { txt: string; cls: string } {
   if (c.logada && c.avisoConexao) return { txt: 'Modelo sem resposta', cls: 'st-falta' };
   if (!c.logada) return { txt: PROVEDORES[c.provedor]?.via === 'chave' ? 'Falta a chave' : 'Falta entrar', cls: 'st-falta' };
   if (c.ultimoLimite && c.ultimoLimite > (c.ultimoUso ?? '') && Date.now() - new Date(c.ultimoLimite).getTime() < 5 * 3600_000) return { txt: `Bateu o limite ${quando(c.ultimoLimite)}`, cls: 'st-limite' };
-  return { txt: 'Pronta', cls: 'st-conectada' };
+  return c.verificada ? { txt: 'Pronta', cls: 'st-conectada' } : { txt: 'Sem verificação', cls: 'st-falta' };
 }
 
 /* ---------------- Janela de adicionar conta ---------------- */
@@ -518,12 +527,8 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
           onFechar={() => setNova(false)}
           onCriar={async (c, abrirLogin) => {
             setNova(false);
-            await salvar({ ...c, bots: [] });
-            if (abrirLogin) {
-              const r = await fetch('/api/contas').then((x) => x.json());
-              const criada = (r.contas as ContaIA[]).filter((x) => x.provedor === c.provedor && x.apelido === c.apelido).pop();
-              if (criada) await entrar(criada.id);
-            }
+            const id = await salvar({ ...c, bots: [] });
+            if (abrirLogin && id) await entrar(id);
           }}
         />
       )}

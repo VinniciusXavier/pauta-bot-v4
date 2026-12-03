@@ -27,7 +27,11 @@ export function PainelOrganizadores({ org, nomeBot }: { org: OrgProps; nomeBot: 
   const [aviso, setAviso] = useState('');
   const [ordem, setOrdem] = useState(false);
   useEffect(() => {
-    orgApi.status().then(setSt).catch(() => setSt({}));
+    const verificar = () => { void orgApi.status().then(setSt).catch(() => setSt({})); };
+    verificar();
+    window.addEventListener('focus', verificar);
+    const timer = setInterval(() => { if (!document.hidden) verificar(); }, 60_000);
+    return () => { window.removeEventListener('focus', verificar); clearInterval(timer); };
   }, []);
   const ek = st?.ekyte;
   const projetos = [...new Set(org.tarefas.map((t) => t.projeto).filter(Boolean))] as string[];
@@ -39,7 +43,7 @@ export function PainelOrganizadores({ org, nomeBot }: { org: OrgProps; nomeBot: 
     if (r.erro) return setAviso(r.erro);
     setSt(r);
     setToken('');
-    setAviso('Conectado. Puxando as tarefas…');
+    setAviso(r.ekyte?.conectado ? 'Acesso confirmado. Puxando as tarefas…' : 'Cópia local disponível para consulta.');
     org.recarregar();
   };
   const lista = ordem ? priorizar(org.tarefas) : org.tarefas;
@@ -66,7 +70,7 @@ export function PainelOrganizadores({ org, nomeBot }: { org: OrgProps; nomeBot: 
                     <div className="mg-rota">
                       <b>
                         Rota: {ek?.rota === 'mcp' ? 'MCP do eKyte' : ek?.snapshot ? 'conector do Claude Code (só leitura)' : 'nenhuma'}{' '}
-                        <em className={`custo ${ek?.conectado ? 'ok' : ''}`}>{ek?.conectado ? 'pronto' : ek?.snapshot ? 'sincronizado' : 'falta'}</em>
+                        <em className={`custo ${ek?.conectado ? 'ok' : ''}`}>{ek?.conectado ? 'Verificada' : ek?.snapshot ? 'Cópia local' : 'Não conectada'}</em>
                       </b>
                       <small>
                         {ek?.usuario ? `Conta: ${ek.usuario}${ek.empresa ? ` · ${ek.empresa}` : ''}. ` : ''}
@@ -104,7 +108,7 @@ export function PainelOrganizadores({ org, nomeBot }: { org: OrgProps; nomeBot: 
         })}
       </div>
 
-      {ek?.conectado && (
+      {(ek?.conectado || ek?.snapshot) && (
         <>
           <h3 style={{ marginTop: 18 }}>
             Tarefas puxadas <em className="muted" style={{ fontStyle: 'normal', fontWeight: 500 }}>{org.carregando ? 'carregando…' : `${org.tarefas.length}${org.fonte ? ` · ${org.fonte}` : ''}`}</em>

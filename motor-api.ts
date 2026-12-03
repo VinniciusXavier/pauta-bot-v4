@@ -4,7 +4,7 @@
  * suportando Anthropic (claude-api), OpenAI-compatível (openai-api, openrouter, grok, kimi)
  * e Google Gemini (gemini-api).
  */
-import type { Conta } from './contas-plugin';
+import { CATALOGO, type Conta } from './contas-plugin';
 
 export interface ToolCall {
   id: string;
@@ -157,6 +157,10 @@ function mensagensParaAnthropic(mensagens: MsgChat[]) {
     }
   }
   return out;
+}
+
+export function modeloDaContaAPI(conta: Conta) {
+  return conta.modelo || conta.modeloChat || CATALOGO[conta.provedor].padrao[0];
 }
 
 export async function chamarAnthropicAPI(

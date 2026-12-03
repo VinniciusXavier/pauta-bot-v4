@@ -8,6 +8,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { lerContas } from './contas-plugin';
+import { PASTA_DADOS } from './runtime-config';
+import { confirmarConexao } from './verificacao-conexao';
+
+const ARQ_ELEVENLABS = path.join(PASTA_DADOS, 'elevenlabs.json');
+
+function chaveElevenLabs(): string | undefined {
+  try {
+    const chave = JSON.parse(fs.readFileSync(ARQ_ELEVENLABS, 'utf8')).chave;
+    if (typeof chave === 'string' && chave) return chave;
+  } catch { /* Usa a chave do ambiente se não houver uma salva. */ }
+  return process.env.ELEVENLABS_API_KEY;
+}
+
+function verificarElevenLabs(chave: string) {
+  return confirmarConexao('elevenlabs', chave, async () => {
+    // Um segundo de áudio sintético confirma o acesso usando a mesma rota de transcrição do chat.
+    const tamanho = 32_000;
+    const wav = Buffer.alloc(44 + tamanho);
+    wav.write('RIFF', 0);
+    wav.writeUInt32LE(36 + tamanho, 4);
+    wav.write('WAVEfmt ', 8);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(16_000, 24);
+    wav.writeUInt32LE(32_000, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write('data', 36);
+    wav.writeUInt32LE(tamanho, 40);
+    await viaElevenLabs(wav, 'audio/wav', chave, AbortSignal.timeout(12_000));
+    return true;
+  }, 5 * 60_000);
+}
 
 const LIMITE = 18 * 1024 * 1024;
 const MODELOS = [process.env.PAUTA_BOT_STT, 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'].filter(Boolean) as string[];
@@ -19,17 +53,17 @@ function chaveGemini(): string | undefined {
   } catch { return undefined; }
 }
 
-async function viaElevenLabs(audio: Buffer, mime: string): Promise<string> {
-  const chave = process.env.ELEVENLABS_API_KEY;
+async function viaElevenLabs(audio: Buffer, mime: string, chave = chaveElevenLabs(), signal?: AbortSignal): Promise<string> {
   if (!chave) throw new Error('sem chave ElevenLabs');
   const fd = new FormData();
   fd.append('model_id', 'scribe_v1');
   fd.append('language_code', 'por');
-  fd.append('file', new Blob([new Uint8Array(audio)], { type: mime }), 'audio.webm');
-  const r = await fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': chave }, body: fd });
+  fd.append('file', new Blob([new Uint8Array(audio)], { type: mime }), mime === 'audio/wav' ? 'audio.wav' : 'audio.webm');
+  const r = await fetch('https://api.elevenlabs.io/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': chave }, body: fd, signal });
   if (!r.ok) throw new Error(`ElevenLabs ${r.status}`);
   const j = (await r.json()) as { text?: string };
-  return (j.text ?? '').trim();
+  if (typeof j.text !== 'string') throw new Error('O ElevenLabs não retornou uma transcrição válida.');
+  return j.text.trim();
 }
 
 async function viaGemini(audio: Buffer, mime: string): Promise<string> {
@@ -70,6 +104,34 @@ export function vozIA(): Plugin {
   return {
     name: 'voz-ia',
     configureServer(server) {
+      server.middlewares.use('/api/elevenlabs', async (req, res, next) => {
+        if (req.method !== 'GET' && req.method !== 'POST') return next();
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        if (req.method === 'GET') {
+          const chave = chaveElevenLabs();
+          return res.end(JSON.stringify({ conectado: !!chave && await verificarElevenLabs(chave) }));
+        }
+        if (!req.headers['content-type']?.startsWith('application/json')) {
+          res.statusCode = 400;
+          return res.end(JSON.stringify({ erro: 'Requisição inválida.' }));
+        }
+        try {
+          let corpo = '';
+          for await (const parte of req) corpo += parte;
+          const chave = String(JSON.parse(corpo).chave ?? '').trim();
+          if (!chave || !await verificarElevenLabs(chave)) {
+            res.statusCode = 400;
+            return res.end(JSON.stringify({ erro: 'O ElevenLabs não confirmou a chave. Confira se ela tem acesso à transcrição.' }));
+          }
+          fs.mkdirSync(PASTA_DADOS, { recursive: true });
+          fs.writeFileSync(ARQ_ELEVENLABS, JSON.stringify({ chave }), { mode: 0o600 });
+          return res.end(JSON.stringify({ conectado: true }));
+        } catch {
+          res.statusCode = 400;
+          return res.end(JSON.stringify({ erro: 'Não consegui verificar ou salvar a chave do ElevenLabs.' }));
+        }
+      });
       // Abre no Explorer/Finder a pasta de uma galeria ou a pasta escolhida em "Salvar em".
       server.middlewares.use('/api/abrir-pasta', (req, res, next) => {
         if (req.method !== 'POST') return next();

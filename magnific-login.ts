@@ -43,7 +43,7 @@ const b64url = (b: Buffer) => b.toString('base64').replace(/\+/g, '-').replace(/
 const pendentes = new Map<string, { verificador: string; redirectUri: string }>();
 
 async function json(url: string, init?: RequestInit) {
-  const r = await fetch(url, { ...init, headers: { accept: 'application/json', ...(init?.headers ?? {}) } });
+  const r = await fetch(url, { ...init, headers: { accept: 'application/json', ...(init?.headers ?? {}) }, signal: AbortSignal.timeout(12_000) });
   const t = await r.text();
   if (!r.ok) throw new Error(`${url} respondeu ${r.status}: ${t.slice(0, 200)}`);
   return JSON.parse(t);
@@ -131,11 +131,11 @@ async function token(): Promise<string> {
 let sessaoMcp: string | undefined;
 let idReq = 1;
 
-async function rpc(metodo: string, params?: unknown, notificacao = false): Promise<any> {
+async function rpc(metodo: string, params?: unknown, notificacao = false, limite = 120_000): Promise<any> {
   const corpo = notificacao ? { jsonrpc: '2.0', method: metodo, params } : { jsonrpc: '2.0', id: idReq++, method: metodo, params };
   const r = await fetch(MCP_URL, {
     method: 'POST',
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(limite),
     headers: {
       'content-type': 'application/json',
       accept: 'application/json, text/event-stream',
@@ -167,10 +167,17 @@ async function rpc(metodo: string, params?: unknown, notificacao = false): Promi
   throw new Error('resposta do Magnific sem resultado');
 }
 
-async function iniciar() {
+async function iniciar(limite?: number) {
   if (sessaoMcp) return;
-  await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'bot-design', version: '1.0' } });
-  await rpc('notifications/initialized', {}, true);
+  await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'bot-design', version: '1.0' } }, false, limite);
+  await rpc('notifications/initialized', {}, true, limite);
+}
+
+export async function verificarAcessoMagnific(): Promise<boolean> {
+  if (!logado()) return false;
+  await iniciar(10_000);
+  const ferramentas = await rpc('tools/list', {}, false, 10_000);
+  return ferramentas?.tools?.some((t: { name: string }) => t.name === 'images_generate') === true;
 }
 
 /** Chama uma ferramenta do MCP do Magnific e devolve o texto/JSON do resultado. */

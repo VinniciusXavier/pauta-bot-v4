@@ -46,7 +46,7 @@ function CartaoComposio(p: { motivo?: string; app?: string; onConectado: (resumo
 
   const status = () => fetch('/api/composio/status').then((r) => r.json()).catch(() => null);
   useEffect(() => {
-    void status().then((st) => setLogado(!!st?.viaOAuth || !!st?.conectado));
+    void status().then((st) => setLogado(st?.conectado === true));
   }, []);
 
   const concluir = (resumo: string) => {
@@ -57,7 +57,7 @@ function CartaoComposio(p: { motivo?: string; app?: string; onConectado: (resumo
   const conferirLogin = async () => {
     setErro('');
     const st = await status();
-    if (!(st?.viaOAuth || st?.conectado)) {
+    if (st?.conectado !== true) {
       setErro('Ainda não vi o login. Termine na aba que abriu e clique de novo.');
       return;
     }
@@ -175,8 +175,9 @@ function CartaoChave(p: { servico: ServicoConexao; motivo?: string; onConectado:
         const nomeSrv = nome.trim() || (p.servico === 'composio' ? 'Composio' : 'MCP');
         const r = await postJson('/api/mcps', { servidor: { nome: nomeSrv, tipo: 'http', url: alvo, headers, ativo: true } });
         const salvo = (r.servidores ?? []).slice(-1)[0];
+        if (!salvo?.id) throw new Error('Não consegui recuperar o MCP salvo para testar.');
         let qtd = '';
-        if (salvo?.id) {
+        {
           let t: any;
           try {
             t = await postJson('/api/mcps/testar', { id: salvo.id });
@@ -189,8 +190,18 @@ function CartaoChave(p: { servico: ServicoConexao; motivo?: string; onConectado:
       } else {
         if (!chave.trim()) throw new Error('Cole a chave da API.');
         const prov = PROVEDORES_IA.find((x) => x.id === provedor);
-        await postJson('/api/contas', { conta: { provedor, apelido: prov?.nome.split(' (')[0] ?? provedor, tipo: 'api', chave: chave.trim() } });
-        concluir(`Adicionei a conta ${prov?.nome ?? provedor}. Pode seguir.`);
+        const r = await postJson('/api/contas', { conta: { provedor, apelido: prov?.nome.split(' (')[0] ?? provedor, tipo: 'api', chave: chave.trim() } });
+        for (let i = 0; i < 24; i++) {
+          const estado = await fetch('/api/contas').then((r) => r.json());
+          const conta = estado.contas?.find((c: { id: string }) => c.id === r.id);
+          if (conta?.verificada === true) {
+            concluir(`Conectei a conta ${prov?.nome ?? provedor}. Pode seguir.`);
+            return;
+          }
+          if (!conta?.verificandoModelo) throw new Error(conta?.avisoConexao || 'A conta não foi confirmada.');
+          await new Promise((r) => setTimeout(r, 1_500));
+        }
+        throw new Error('O modelo ainda não respondeu ao teste. Confira em Conexões → IAs.');
       }
     } catch (er) {
       setEstado('aberto');

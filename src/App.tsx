@@ -13,6 +13,7 @@ import { Panel, type Aba } from './components/Panel';
 import { Preview } from './components/Previews';
 import { Sidebar, type Vista } from './components/Sidebar';
 import { Conexoes, Equipe, Inbox } from './components/Views';
+import { useIntegracoesVerificadas } from './lib/conexoes';
 import { Cronograma } from './components/Cronograma';
 import { Portal } from './components/Portal';
 import { Rail } from './components/Rail';
@@ -59,7 +60,7 @@ function mesclarEstado(e: Partial<Estado>): Estado {
     integracoes: integracoesOk
       ? e.integracoes!.map((i) => {
           const novo = SEED.integracoes.find((x) => x.id === i.id);
-          return novo?.grupo === 'Estúdio local' ? { ...novo, chave: i.chave } : i;
+          return { ...(novo ?? i), chave: i.chave, status: 'falta' };
         })
       : SEED.integracoes,
   } as Estado;
@@ -145,6 +146,8 @@ export function App() {
     return () => window.removeEventListener('hashchange', ler);
   }, []);
   const [config, setConfig] = useState(false);
+  const conexoes = useIntegracoesVerificadas(estado.integracoes, vista === 'conexoes' || vista === 'equipe' || config);
+  const estadoComConexoes = { ...estado, integracoes: conexoes.integracoes };
   const [perfil, setPerfil] = useState(lerPerfil);
   const [aba, setAba] = useState<Aba>('tela');
   const [painelAberto, setPainelAberto] = useState(() => window.innerWidth > 900);
@@ -1923,7 +1926,7 @@ ${res.obs}` : ''}`
       />
       {config && (
         <Configuracoes
-          estado={estado}
+          estado={estadoComConexoes}
           onFechar={() => setConfig(false)}
           onSkin={() => setEstado((s) => ({ ...s, skin: s.skin === 'midnight' ? 'daylight' : 'midnight' }))}
           onConexoes={() => { setConfig(false); setVista('conexoes'); setSideMobile(false); }}
@@ -1946,7 +1949,7 @@ ${res.obs}` : ''}`
       {vista === 'inbox' && <Inbox estado={estado} esperando={esperando} onAbrir={(id) => abrirPeca(id)} onMenuMobile={() => setSideMobile(true)} />}
       {vista === 'equipe' && (
         <Equipe
-          estado={estado}
+          estado={estadoComConexoes}
           base={base}
           skills={skills}
           erroSkills={erroSkills}
@@ -1979,11 +1982,11 @@ ${res.obs}` : ''}`
       )}
       {vista === 'conexoes' && (
         <Conexoes
-          estado={estado}
+          estado={estadoComConexoes}
           focoId={focoConexao}
           onMenuMobile={() => setSideMobile(true)}
           org={{ tarefas: tarefasOrg, fonte: fonteOrg, carregando: carregandoOrg, recarregar: puxarTarefas, abrir: abrirTarefa, nomeMarca: (t) => marcaDaTarefa(t, estado.marcas)?.nome }}
-          onSalvar={(id, chave) => { setEstado((s) => ({ ...s, integracoes: s.integracoes.map((i) => (i.id === id ? { ...i, status: 'conectada', chave: '••••' + chave.slice(-4) } : i)) })); avisar('Conexão salva'); }}
+          atualizarConexoes={conexoes.atualizar}
           onReset={() => { if (confirm('Apagar tudo e voltar aos dados de exemplo?')) { localStorage.removeItem(STORAGE_KEY); setEstado(SEED); setVista('chat'); } }}
         />
       )}

@@ -42,8 +42,6 @@ type Login = { pasta: string; inicio: number };
 const logins = new Map<string, Login>();
 const mensagensLogin = new Map<string, string>();
 const autenticacoes = new Map<string, { ate: number; resultado: Promise<Estado> }>();
-type TesteModelo = { modelo: string; verificando: boolean; aviso?: string };
-const testes = new Map<string, TesteModelo>();
 
 function resultadoLogin(pasta: string): Estado | undefined {
   const login = logins.get(pasta);
@@ -56,7 +54,6 @@ function resultadoLogin(pasta: string): Estado | undefined {
   try { resultado = fs.readFileSync(arquivo, 'utf8').trim(); } catch { /* Terminal fechado ou prazo expirado. */ }
   logins.delete(pasta);
   autenticacoes.delete(pasta);
-  testes.delete(pasta);
   fs.rmSync(login.pasta, { recursive: true, force: true });
   if (resultado !== '0') {
     const aviso = resultado === '20'
@@ -70,11 +67,6 @@ function resultadoLogin(pasta: string): Estado | undefined {
 
 export function forcarVerificacaoClaude(pasta: string) {
   autenticacoes.delete(pasta);
-  testes.delete(pasta);
-}
-
-export function repetirTesteClaudeSeFalhou(pasta: string) {
-  if (testes.get(pasta)?.aviso) testes.delete(pasta);
 }
 
 export async function verificarLoginClaude(pasta: string): Promise<Estado> {
@@ -96,29 +88,10 @@ export async function verificarLoginClaude(pasta: string): Promise<Estado> {
     aviso: erro.code === 'ENOENT' ? 'O Pauta instala o Claude Code ao clicar em Entrar.' : 'Entre com sua assinatura do Claude.',
   })).then((estado) => {
     if (estado.logada) mensagensLogin.delete(pasta);
-    else testes.delete(pasta);
     return { ...estado, aviso: mensagensLogin.get(pasta) ?? estado.aviso };
   });
   autenticacoes.set(pasta, { ate: agora + 4_000, resultado });
   return resultado;
-}
-
-export function testarModeloClaude(pasta: string, modelo: string): TesteModelo {
-  const atual = testes.get(pasta);
-  if (atual?.modelo === modelo) return atual;
-  const teste: TesteModelo = { modelo, verificando: true };
-  testes.set(pasta, teste);
-  void executar(resolverClaude(), [
-    '-p', 'Responda apenas OK.', '--model', modelo, '--output-format', 'json',
-    '--no-session-persistence', '--tools', '', '--strict-mcp-config', '--setting-sources', 'local',
-  ], { cwd: os.tmpdir(), env: ambienteClaude(pasta), timeout: 30_000 })
-    .then(({ stdout }) => {
-      const resposta = JSON.parse(stdout);
-      if (resposta.is_error || typeof resposta.result !== 'string' || !resposta.result.trim()) throw new Error();
-    }).catch(() => {
-      teste.aviso = 'Login confirmado. O modelo não respondeu ao teste.';
-    }).finally(() => { teste.verificando = false; });
-  return teste;
 }
 
 const citarShell = (valor: string) => "'" + valor.replaceAll("'", "'\\''") + "'";

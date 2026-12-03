@@ -221,7 +221,10 @@ export async function iniciarNavegador(visivel = false, urlInicial?: string) {
   ];
 
   procNav = spawn(exe, args, { detached: false, stdio: 'ignore', windowsHide: !visivel });
-  procNav.on('exit', () => { procNav = null; });
+  const navegador = procNav;
+  const saiu = () => { if (procNav === navegador) procNav = null; };
+  navegador.on('exit', saiu);
+  navegador.on('error', saiu);
   modoVisivel = visivel;
 
   const ok = await esperarPortaCDP(10_000);
@@ -234,15 +237,21 @@ export async function iniciarNavegador(visivel = false, urlInicial?: string) {
 
 export async function statusNavegador() {
   const exe = acharExecutavelNavegador();
-  const ativo = await estaAtivo();
-  if (ativo) {
+  let ativo = false;
+  if (await estaAtivo()) {
     try {
-      const a = await alvoPagina();
-      ultimaUrl = a.url || ultimaUrl;
-      ultimoTitulo = a.title || ultimoTitulo;
-    } catch { /* ok */ }
+      const resposta = await cdpExec((send) => send('Runtime.evaluate', {
+        expression: '({ url: location.href, titulo: document.title })', returnByValue: true,
+      }));
+      const pagina = resposta?.result?.value;
+      ativo = typeof pagina?.url === 'string';
+      if (ativo) {
+        ultimaUrl = pagina.url;
+        ultimoTitulo = pagina.titulo || '';
+      }
+    } catch { /* A porta pode responder sem disponibilizar o navegador. */ }
   }
-  return { ativo, visivel: modoVisivel, executavel: exe, url: ultimaUrl, titulo: ultimoTitulo };
+  return { ativo, visivel: ativo && modoVisivel, executavel: exe, url: ativo ? ultimaUrl : '', titulo: ativo ? ultimoTitulo : '' };
 }
 
 export async function navegadorAbrir(urlRaw: string) {

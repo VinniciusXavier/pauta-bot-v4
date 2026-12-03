@@ -14,8 +14,9 @@ import path from 'node:path';
 import { PASTA_LEGADO } from './runtime-config';
 import tls from 'node:tls';
 import type { Plugin } from 'vite';
+import { confirmarConexao } from './verificacao-conexao';
 import { extrairJSON, rodarClaude } from './criativo-plugin';
-import { achar, ferramenta, logado, receberCodigo, urlDeLogin } from './magnific-login';
+import { achar, ferramenta, logado, receberCodigo, urlDeLogin, verificarAcessoMagnific } from './magnific-login';
 
 // O antivírus do Windows intercepta HTTPS com certificado próprio: o servidor confia também nos certificados do sistema.
 try {
@@ -54,19 +55,44 @@ function ordem(): string[] {
  * Guarda em ~/.bot-design/imagem.json o resultado do último teste para a tela de Conexões.
  */
 const FERRAMENTA_MCP = 'mcp__claude_ai_Magnific__';
-const mcpConfirmado = () => lerJSON(CONFIG).mcpOk !== false;
+const modeloGeminiImagem = () => process.env.BOT_DESIGN_IMAGEM || 'gemini-3-pro-image';
+const ultimosTestes = new Map<string, number>();
+const usoRecente = (rota: string) => Date.now() - (ultimosTestes.get(rota) ?? 0) < 60_000;
+
 
 const chaveAPI = () => process.env.MAGNIFIC_API_KEY || process.env.FREEPIK_API_KEY || lerJSON(CHAVES).magnific || '';
 const perfilLogado = () => fs.existsSync(path.join(PERFIL, 'Default', 'Cookies')) || fs.existsSync(path.join(PERFIL, 'Default', 'Network', 'Cookies'));
 
-export function statusMagnific() {
+async function verificarApiMagnific(chave: string) {
+  if (!chave) return false;
+  const r = await fetch('https://api.freepik.com/v1/ai/mystic?page=1&page_size=1', {
+    headers: { 'x-freepik-api-key': chave }, signal: AbortSignal.timeout(10_000),
+  });
+  if (!r.ok) return false;
+  const resposta = await r.json();
+  return Array.isArray(resposta?.data) || Array.isArray(resposta?.data?.items);
+}
+
+export async function statusMagnific() {
+  const chave = chaveAPI();
+  const chaveGemini = process.env.GEMINI_API_KEY;
+  const [loginOk, apiOk, acessoGemini] = await Promise.all([
+    logado() ? confirmarConexao('magnific:login', true, verificarAcessoMagnific, 60_000) : false,
+    chave ? confirmarConexao('magnific:api', chave, () => verificarApiMagnific(chave), 60_000) : false,
+    chaveGemini ? confirmarConexao('magnific:gemini', [chaveGemini, modeloGeminiImagem()], async () => {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modeloGeminiImagem())}`, {
+        headers: { 'x-goog-api-key': chaveGemini }, signal: AbortSignal.timeout(10_000),
+      });
+      return r.ok && (await r.json())?.supportedGenerationMethods?.includes('generateContent') === true;
+    }, 60_000) : false,
+  ]);
   return {
     ordem: ordem(),
-    login: { ok: logado() },
-    mcp: mcpConfirmado() ? { ok: true, nome: 'conector Magnific da conta claude.ai' } : { ok: false, comando: 'Conecte o Magnific em claude.ai > Configurações > Conectores' },
-    api: { ok: !!chaveAPI() },
-    navegador: { ok: perfilLogado(), chrome: !!CHROME, perfil: PERFIL },
-    gemini: { ok: !!process.env.GEMINI_API_KEY },
+    login: { ok: loginOk },
+    mcp: { ok: usoRecente('mcp'), nome: 'conector Magnific da conta claude.ai', comando: 'Conecte o Magnific em claude.ai > Configurações > Conectores' },
+    api: { ok: apiOk, configurada: !!chave },
+    navegador: { ok: !!CHROME && perfilLogado() && usoRecente('navegador'), configurada: perfilLogado(), chrome: !!CHROME, perfil: PERFIL },
+    gemini: { ok: acessoGemini && usoRecente('gemini'), acessoModelo: acessoGemini, configurada: !!chaveGemini },
   };
 }
 
@@ -135,7 +161,9 @@ Responda só com JSON: {"imagens":[{"id":"…","url":"link direto da imagem pron
   const indisponivel = falhas.some((f) => /^mcp:/.test(f));
   fs.mkdirSync(PASTA, { recursive: true });
   fs.writeFileSync(CONFIG, JSON.stringify({ ...lerJSON(CONFIG), mcpOk: !indisponivel }, null, 1));
-  if (indisponivel) throw new Error('o conector Magnific não respondeu');
+  if (indisponivel) { ultimosTestes.delete('mcp'); throw new Error('o conector Magnific não respondeu'); }
+  if (Object.keys(buffers).length) ultimosTestes.set('mcp', Date.now());
+  else ultimosTestes.delete('mcp');
   return { buffers, falhas, rota: 'Magnific (conector)' };
 }
 
@@ -207,6 +235,8 @@ Responda só com JSON: {"imagens":[{"id":"…","arquivo":"caminho completo do ar
     if (achado) buffers[im.id] = fs.readFileSync(achado);
     else if (!falhas.some((f) => f.startsWith(im.id))) falhas.push(`${im.id}: o arquivo não foi baixado`);
   }
+  if (Object.keys(buffers).length) ultimosTestes.set('navegador', Date.now());
+  else ultimosTestes.delete('navegador');
   return { buffers, falhas, rota: 'Magnific (navegador)' };
 }
 
@@ -214,7 +244,7 @@ Responda só com JSON: {"imagens":[{"id":"…","arquivo":"caminho completo do ar
 async function porGemini(lista: Pedido[]): Promise<Resultado> {
   const chave = process.env.GEMINI_API_KEY;
   if (!chave) throw new Error('falta GEMINI_API_KEY');
-  const modelo = process.env.BOT_DESIGN_IMAGEM || 'gemini-3-pro-image';
+  const modelo = modeloGeminiImagem();
   const buffers: Record<string, Buffer> = {};
   const falhas: string[] = [];
   await Promise.all(
@@ -242,6 +272,8 @@ async function porGemini(lista: Pedido[]): Promise<Resultado> {
       }
     }),
   );
+  if (Object.keys(buffers).length) ultimosTestes.set('gemini', Date.now());
+  else ultimosTestes.delete('gemini');
   return { buffers, falhas, rota: `Gemini (${modelo})` };
 }
 
@@ -277,7 +309,7 @@ export function imagemIA(): Plugin {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.end(JSON.stringify(body));
       };
-      server.middlewares.use('/api/magnific/status', (_req, res) => json(res, 200, statusMagnific()));
+      server.middlewares.use('/api/magnific/status', async (_req, res) => json(res, 200, await statusMagnific()));
       // Login próprio no Magnific (abre no navegador do Vinicius e volta para o callback).
       const callback = (req: any) => `http://${req.headers.host ?? '127.0.0.1:5178'}/api/magnific/callback`;
       server.middlewares.use('/api/magnific/entrar', async (req, res) => {
@@ -296,6 +328,7 @@ export function imagemIA(): Plugin {
         try {
           if (q.get('error')) throw new Error(q.get('error_description') ?? q.get('error') ?? 'login cancelado');
           await receberCodigo(q.get('code') ?? '', q.get('state') ?? '');
+          if (!await verificarAcessoMagnific()) throw new Error('O Magnific não confirmou o acesso à geração de imagens.');
           res.end('<p style="font:16px system-ui;padding:40px">Pronto: o Bot Design entrou no Magnific. Pode fechar esta aba.</p>');
         } catch (e) {
           res.end(`<p style="font:16px system-ui;padding:40px">O login não deu certo: ${e instanceof Error ? e.message : e}</p>`);
@@ -304,13 +337,17 @@ export function imagemIA(): Plugin {
       server.middlewares.use('/api/magnific/chave', (req, res) => {
         let corpo = '';
         req.on('data', (c: unknown) => (corpo += String(c)));
-        req.on('end', () => {
+        req.on('end', async () => {
           try {
             const { chave } = JSON.parse(corpo || '{}');
+            const valor = String(chave ?? '').trim();
+            if (!await confirmarConexao('magnific:api', valor, () => verificarApiMagnific(valor), 60_000)) {
+              return json(res, 400, { erro: 'A API do Magnific não confirmou o acesso. Confira a chave e as permissões.' });
+            }
             fs.mkdirSync(PASTA, { recursive: true });
             const atual = lerJSON(CHAVES);
-            fs.writeFileSync(CHAVES, JSON.stringify({ ...atual, magnific: String(chave ?? '').trim() }, null, 1));
-            json(res, 200, statusMagnific());
+            fs.writeFileSync(CHAVES, JSON.stringify({ ...atual, magnific: valor }, null, 1), { mode: 0o600 });
+            json(res, 200, await statusMagnific());
           } catch (e) {
             json(res, 500, { erro: e instanceof Error ? e.message : String(e) });
           }

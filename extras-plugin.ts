@@ -229,7 +229,15 @@ async function vetorizar(b: any) {
 /* ---------- Figma desktop (PluginOS, a mesma ponte do Claude Code) ---------- */
 
 /** Pergunta ao PluginOS se o plugin "PluginOS Bridge" está aberto num arquivo do Figma desktop. */
-export function statusFigma(): Promise<{ connected: boolean; fileName?: string; currentPage?: string; connectedFiles?: number; erro?: string }> {
+type StatusFigma = { connected: boolean; fileName?: string; currentPage?: string; connectedFiles?: number; erro?: string };
+let verificacaoFigma: Promise<StatusFigma> | undefined;
+
+export function statusFigma() {
+  verificacaoFigma ??= verificarPonteFigma().finally(() => { verificacaoFigma = undefined; });
+  return verificacaoFigma;
+}
+
+function verificarPonteFigma(): Promise<StatusFigma> {
   return new Promise((ok) => {
     const filho = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['-y', 'pluginos'], { shell: process.platform === 'win32', windowsHide: true });
     let buf = '';
@@ -257,10 +265,15 @@ export function statusFigma(): Promise<{ connected: boolean; fileName?: string; 
           enviar({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_status', arguments: {} } });
         } else if (m.id === 2) {
           const txt = m.result?.content?.[0]?.text ?? '{}';
-          try { fim(JSON.parse(txt)); } catch { fim({ connected: false, erro: txt.slice(0, 200) }); }
+          try {
+            const status = JSON.parse(txt);
+            fim({ ...status, connected: !m.error && !m.result?.isError && status.connected === true });
+          } catch { fim({ connected: false, erro: txt.slice(0, 200) }); }
         }
       }
     });
+    filho.stderr.resume();
+    filho.stdin.on('error', (e) => fim({ connected: false, erro: e.message }));
     filho.on('error', (e) => fim({ connected: false, erro: e.message }));
     filho.on('exit', () => fim({ connected: false, erro: 'o PluginOS fechou' }));
     enviar({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'bot-design', version: '1' } } });

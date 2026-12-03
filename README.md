@@ -31,7 +31,9 @@ npm start
 ## Contas de IA
 No Mac, abra **Conexões → IAs**, selecione **Claude** e clique em **Entrar**. O Pauta instala o Claude Code se necessário. Autorize sua assinatura no navegador e volte ao Pauta. A conta aparece como **Pronta** depois que o modelo responde ao teste.
 
-Para Codex e Gemini, o app usa as versões instaladas e logadas no computador. Você também pode cadastrar chaves de API em **Conexões → IAs**.
+Para Codex e Gemini, o app usa as versões instaladas e logadas no computador. Você também pode cadastrar chaves de API em **Conexões → IAs**. Uma conta só aparece como **Pronta** quando o modelo configurado responde a um teste curto. **Verificar novamente** refaz essa checagem.
+
+Em **Apps e ferramentas**, terminar a autorização no navegador é o primeiro passo. O Pauta confirma o acesso ao voltar para o aplicativo. Um executável local aparece como **Instalado** e uma cópia de tarefas do eKyte aparece como **Cópia local**.
 
 ## Limites
 Os motores *Craft (PhotoCraft, FigCraft etc.) são `.exe` do Windows e não vêm no repositório. Sem eles, os recursos que dependem deles ficam indisponíveis.

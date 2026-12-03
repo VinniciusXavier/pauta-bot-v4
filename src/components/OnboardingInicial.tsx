@@ -112,22 +112,24 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
     figma: false,
   });
   const [ekyteAberto, setEkyteAberto] = useState(false);
-  const [aguardandoApp, setAguardandoApp] = useState<'composio' | 'magnific' | 'figma' | null>(null);
+  const [aguardandoApp, setAguardandoApp] = useState<'composio' | 'drive' | 'magnific' | 'figma' | null>(null);
   const [conectandoDrive, setConectandoDrive] = useState(false);
   const [salvandoApp, setSalvandoApp] = useState(false);
   const [urlEkyte, setUrlEkyte] = useState('');
   // Quem não tem nenhum programa de IA no PC entra com uma chave de API (Claude, OpenAI, Gemini, OpenRouter...).
   const [chaveAberta, setChaveAberta] = useState(false);
   const [apiOk, setApiOk] = useState(false);
+  const [verificandoContas, setVerificandoContas] = useState(false);
 
   const carregarContas = useCallback(async () => {
     try {
       const r = await fetch('/api/contas');
-      if (!r.ok) return;
+      if (!r.ok) throw new Error('O servidor local não respondeu.');
       const d = await r.json();
       if (Array.isArray(d?.contas)) {
-        setApiOk(d.contas.some((c: { ativa?: boolean; logada?: boolean; provedor: string }) =>
-          c.ativa && c.logada && PROVEDORES[c.provedor as keyof typeof PROVEDORES]?.via === 'chave'));
+        setApiOk(d.contas.some((c: { ativa?: boolean; verificada?: boolean; provedor: string }) =>
+          c.ativa && c.verificada && PROVEDORES[c.provedor as keyof typeof PROVEDORES]?.via === 'chave'));
+        setVerificandoContas(d.contas.some((c: { verificandoModelo?: boolean }) => c.verificandoModelo));
       }
       if (Array.isArray(d?.locais) && d.locais.length > 0) {
         setLocais(d.locais);
@@ -143,7 +145,8 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
         }
       }
     } catch {
-      /* servidor local ainda iniciando */
+      setLocais((atual) => atual.map((item) => ({ ...item, conectado: false })));
+      setApiOk(false);
     } finally {
       setCarregando(false);
     }
@@ -151,22 +154,27 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
 
   const carregarApps = useCallback(async () => {
     const [rComp, rOrg, rMag, rFig] = await Promise.all([
-      fetch('/api/composio/status').then((r) => r.json()).catch(() => null),
+      fetch('/api/composio/status?apps=googledrive').then((r) => r.json()).catch(() => null),
       fetch('/api/organizadores/status').then((r) => r.json()).catch(() => null),
       fetch('/api/magnific/status').then((r) => r.json()).catch(() => null),
       fetch('/api/figma-desktop/status').then((r) => r.json()).catch(() => null),
     ]);
 
-    const composioOk = !!rComp?.conectado;
+    const composioOk = rComp?.conectado === true;
+    const driveOk = rComp?.apps?.googledrive === true;
     const ekyteOk = !!rOrg?.ekyte?.conectado;
     const magnificOk = !!(rMag?.login?.ok || rMag?.mcp?.ok || rMag?.api?.ok || rMag?.navegador?.ok);
     const figmaOk = !!rFig?.connected;
 
-    setAppsOk((prev) => ({ ...prev, composio: composioOk, ekyte: ekyteOk, magnific: magnificOk, figma: figmaOk }));
+    setAppsOk((prev) => ({ ...prev, composio: composioOk, drive: driveOk, ekyte: ekyteOk, magnific: magnificOk, figma: figmaOk }));
 
     if (aguardandoApp === 'composio' && composioOk) {
       setAguardandoApp(null);
       setAviso('Composio MCP conectado! Agora você já pode clicar em Google Drive para autorizar suas pastas.');
+    }
+    if (aguardandoApp === 'drive' && driveOk) {
+      setAguardandoApp(null);
+      setAviso('Acesso ao Google Drive confirmado no Composio.');
     }
     if (aguardandoApp === 'magnific' && magnificOk) {
       setAguardandoApp(null);
@@ -184,13 +192,13 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
   }, [carregarContas, carregarApps]);
 
   useEffect(() => {
-    if (!aguardandoProv && !aguardandoApp) return;
+    if (!aguardandoProv && !aguardandoApp && !verificandoContas) return;
     const timer = setInterval(() => {
-      if (aguardandoProv) void carregarContas();
+      if (aguardandoProv || verificandoContas) void carregarContas();
       if (aguardandoApp) void carregarApps();
     }, 2500);
     return () => clearInterval(timer);
-  }, [aguardandoProv, aguardandoApp, carregarContas, carregarApps]);
+  }, [aguardandoProv, aguardandoApp, verificandoContas, carregarContas, carregarApps]);
 
   useEffect(() => {
     if (etapa !== 'tour' || !autoPlay) return;
@@ -236,8 +244,25 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
         body: JSON.stringify({ todos: true }),
       });
       const d = await r.json();
-      if (Array.isArray(d?.locais)) setLocais(d.locais);
+      if (!r.ok || d.erro) throw new Error();
+      let encontrados: ChatLocalInfo[] = Array.isArray(d.locais) ? d.locais : [];
+      setLocais(encontrados);
       if (entrarDepois) {
+        for (let i = 0; i < 18 && encontrados.some((item) => item.aguardando); i++) {
+          await new Promise((r) => setTimeout(r, 2_000));
+          const status = await fetch('/api/contas').then((r) => r.json());
+          encontrados = Array.isArray(status?.locais) ? status.locais : [];
+          setLocais(encontrados);
+        }
+        const faltando = encontrados.filter((item) => (item.logadoNoPc || item.aguardando) && !item.conectado);
+        if (faltando.length) {
+          setAviso('A conexão ainda não foi confirmada para ' + faltando.map((item) => item.nome).join(', ') + '.');
+          return;
+        }
+        if (!encontrados.some((item) => item.conectado) && !apiOk) {
+          setAviso('Nenhuma conta respondeu ao teste. Escolha uma conta para conectar.');
+          return;
+        }
         await finalizar();
       } else {
         setEtapa('tour');
@@ -329,8 +354,8 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
       }
       if (res?.redirectUrl) {
         window.open(String(res.redirectUrl), '_blank', 'noopener');
-        setAppsOk((prev) => ({ ...prev, drive: true }));
-        setAviso('Abri a autorização do Google Drive no navegador. Conclua o acesso lá e pode continuar.');
+        setAguardandoApp('drive');
+        setAviso('Conclua a autorização do Google Drive no navegador. O Pauta verifica quando o acesso for confirmado.');
         return;
       }
       setAviso(res?.erro || 'Não consegui iniciar a conexão do Google Drive agora.');
@@ -359,7 +384,7 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
       setUrlEkyte('');
       setEkyteAberto(false);
       await carregarApps();
-      setAviso('eKyte conectado e sincronizado.');
+      setAviso(res?.ekyte?.conectado ? 'Acesso às tarefas do eKyte confirmado.' : 'A conexão ao eKyte ainda não foi confirmada.');
     } catch {
       setAviso('Erro ao conectar no eKyte.');
     } finally {
@@ -458,10 +483,10 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
               </div>
               <div className="onb-hero-txt">
                 <h2 className="onb-tit">
-                  {conectados.length > 0 || apiOk ? 'Tudo pronto para começar' : 'Conecte seu chat para começar'}
+                  {conectados.length > 0 || apiOk ? 'Chat disponível' : 'Conecte seu chat para começar'}
                 </h2>
                 <p className="onb-sub">
-                  O Pauta Bot roda direto no seu computador. Cérebro, skills criativas, pacote Craft, navegador e um repertório de estilos e estudos de peças reais já vêm prontos. Você só conecta a IA que já usa.
+                  O Pauta Bot roda no seu computador. Conecte sua IA e os apps que usa. Cada conexão é verificada separadamente.
                 </p>
               </div>
               <div className="onb-hero-bots" aria-hidden>
@@ -479,12 +504,12 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
                   <b className="onb-banner-tit">
                     <Zap size={15} />{' '}
                     {naoConectadosMasProntos.length > 0
-                      ? `${prontosNoPc.map((x) => x.nome).join(', ')} já pronto${prontosNoPc.length > 1 ? 's' : ''} no seu PC`
+                      ? `Contas detectadas: ${prontosNoPc.map((x) => x.nome).join(', ')}`
                       : `Conectado com ${conectados.map((x) => x.nome).join(', ')}`}
                   </b>
                   <p className="onb-sub" style={{ fontSize: 12.5, marginTop: 2 }}>
                     {naoConectadosMasProntos.length > 0
-                      ? 'Um clique ativa as contas já logadas no seu computador.'
+                      ? 'O Pauta testa as contas detectadas antes de confirmar a conexão.'
                       : 'Seu chat já está ligado. Veja o tour rápido ou entre direto.'}
                   </p>
                 </div>
@@ -514,9 +539,9 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
                     : ocupada
                       ? 'Abrindo...'
                       : aguardando
-                        ? 'Aguardando login...'
+                        ? 'Verificando conexão…'
                         : item.logadoNoPc
-                          ? 'Pronto no PC'
+                          ? 'Conta detectada'
                           : 'Conectar';
                   return (
                     <button
@@ -595,7 +620,7 @@ export function OnboardingInicial({ inicial, onConcluir, onPular, onAbrirConexoe
                   </div>
                   <span className={`onb-chat-status ${appsOk.drive ? 'ok' : ''}`}>
                     {appsOk.drive && <Check size={12} />}
-                    {conectandoDrive ? 'Abrindo...' : appsOk.drive ? 'Conectado' : 'Conectar'}
+                    {conectandoDrive ? 'Abrindo...' : appsOk.drive ? 'Conectado' : aguardandoApp === 'drive' ? 'Aguardando autorização' : 'Conectar'}
                   </span>
                 </button>
 

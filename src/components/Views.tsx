@@ -225,12 +225,12 @@ export function AppIcone({ i }: { i: Integracao }) {
 }
 
 function Selo({ i }: { i: Integracao }) {
-  const r = { conectada: 'Conectada', local: 'Local, pronta', falta: 'Conectar' }[i.status];
+  const r = { conectada: 'Conectada', local: 'Instalado', falta: 'Conectar' }[i.status];
   return <span className={`status ${i.status === 'falta' ? 's-rascunho' : 's-aprovada'}`}>{r}</span>;
 }
 
 /** Magnific: 3 rotas (MCP, API e navegador com login salvo). Gemini fica de reserva. */
-function PainelMagnific() {
+function PainelMagnific({ atualizar }: { atualizar: () => Promise<void> }) {
   const [st, setSt] = useState<any>(null);
   const [chave, setChave] = useState('');
   const [aviso, setAviso] = useState('');
@@ -240,7 +240,7 @@ function PainelMagnific() {
   }, []);
   if (!st) return <p className="muted">Conferindo as rotas…</p>;
   if (st.erro) return <p className="muted">O servidor local não respondeu.</p>;
-  const ok = (b: boolean) => <em className={`custo ${b ? 'ok' : ''}`}>{b ? 'pronto' : 'falta'}</em>;
+  const ok = (b: boolean, configurada = false) => <em className={`custo ${b ? 'ok' : ''}`}>{b ? 'Verificada' : configurada ? 'Sem verificação' : 'Não conectada'}</em>;
   return (
     <div className="magnific">
       <p className="muted">Os bots geram imagem pela primeira rota pronta, nesta ordem: {st.ordem.join(' → ')}. O que falhar numa rota tenta a próxima.</p>
@@ -250,17 +250,17 @@ function PainelMagnific() {
         <small>Você entra no Magnific uma vez; o app guarda o login e chama o Magnific direto, sem passar pelo Claude (mais rápido, sem custo de tokens).</small>
         <div className="mg-cmd">
           <a className="btn btn-forte" href="/api/magnific/entrar" target="_blank" rel="noreferrer" onClick={() => setAviso('Entre no Magnific na aba nova; quando aparecer "Pronto", volte e clique em "Já entrei".')}>{st.login?.ok ? 'Entrar de novo' : 'Entrar no Magnific'}</a>
-          <button className="btn" onClick={() => { ler(); setAviso(''); }}>Já entrei</button>
+          <button className="btn" onClick={() => { void ler(); void atualizar(); setAviso(''); }}>Já entrei</button>
         </div>
       </div>
 
       <div className="mg-rota">
-        <b>Conector do Magnific no claude.ai (opcional) {ok(st.mcp.ok)}</b>
+        <b>Conector do Magnific no claude.ai (opcional) {ok(st.mcp.ok, true)}</b>
         {st.mcp.ok ? (
           <small>Usa o {st.mcp.nome}, já logado.</small>
         ) : (
           <>
-            <small>Rode no terminal, depois abra <code>claude</code>, digite <code>/mcp</code>, escolha magnific e faça o login:</small>
+            <small>Esta rota fica verificada após uma geração bem-sucedida. Para conectá-la:</small>
             <div className="mg-cmd">
               <code>{st.mcp.comando}</code>
               <button className="btn" onClick={() => { navigator.clipboard.writeText(st.mcp.comando); setAviso('Comando copiado'); }}>Copiar</button>
@@ -270,16 +270,16 @@ function PainelMagnific() {
       </div>
 
       <div className="mg-rota">
-        <b>2. API {ok(st.api.ok)}</b>
+        <b>API {ok(st.api.ok, st.api.configurada)}</b>
         <small>Chave da API do Magnific/Freepik. Fica só neste computador (~/.bot-design).</small>
-        <form className="apr-novo" onSubmit={async (e) => { e.preventDefault(); if (!chave.trim()) return; const r = await fetch('/api/magnific/chave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chave }) }); setSt(await r.json()); setChave(''); setAviso('Chave salva'); }}>
+        <form className="apr-novo" onSubmit={async (e) => { e.preventDefault(); if (!chave.trim()) return; const r = await fetch('/api/magnific/chave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chave }) }); const d = await r.json(); if (!r.ok) { setAviso(d.erro || 'O Magnific não confirmou a chave.'); return; } setSt(d); setChave(''); setAviso('Acesso à API verificado.'); void atualizar(); }}>
           <input type="password" placeholder={st.api.ok ? 'Trocar a chave' : 'Chave da API'} value={chave} onChange={(e) => setChave(e.target.value)} />
           <button className="btn btn-forte"><KeyRound size={14} /> Salvar</button>
         </form>
       </div>
 
       <div className="mg-rota">
-        <b>3. Navegador do Pauta Bot {ok(st.navegador.ok)}</b>
+        <b>3. Navegador do Pauta Bot {ok(st.navegador.ok, st.navegador.configurada)}</b>
         <small>Um Chrome com perfil próprio. Você faz login no Magnific uma vez e ele lembra; depois um agente abre o site, gera, confere e baixa as imagens sozinho, sem crédito de API.</small>
         <div className="mg-cmd">
           <button className="btn btn-forte" disabled={!st.navegador.chrome} onClick={async () => { await fetch('/api/magnific/login', { method: 'POST' }); setAviso('Abri o Chrome do Pauta Bot no Magnific. Faça o login, feche a janela e clique em "Já loguei".'); }}>Fazer login</button>
@@ -288,8 +288,8 @@ function PainelMagnific() {
       </div>
 
       <div className="mg-rota">
-        <b>Reserva: Gemini {ok(st.gemini.ok)}</b>
-        <small>Usa a GEMINI_API_KEY; só gera se a conta tiver cota de imagem.</small>
+        <b>Reserva: Gemini {ok(st.gemini.ok, st.gemini.configurada)}</b>
+        <small>{st.gemini.acessoModelo ? 'Acesso ao modelo confirmado. A geração de imagem depende da cota da conta.' : 'Usa a GEMINI_API_KEY e depende de cota de imagem.'}</small>
       </div>
       {aviso && <p className="muted">{aviso}</p>}
     </div>
@@ -366,6 +366,7 @@ interface ServidorMcpUI {
   tipo: 'http' | 'stdio';
   origem?: 'composio' | 'local' | 'externo';
   ativo: boolean;
+  conectado?: boolean;
   url?: string;
   comando?: string;
 }
@@ -391,9 +392,15 @@ function HubMcpComposio() {
       ]);
       setServidores(Array.isArray(r.servidores) ? r.servidores : []);
       setComposioOk(!!st?.conectado);
-    } catch { /* servidor offline */ }
+    } catch { setServidores([]); setComposioOk(false); }
   };
-  useEffect(() => { void carregar(); }, []);
+  useEffect(() => {
+    const foco = () => { void carregar(); };
+    foco();
+    window.addEventListener('focus', foco);
+    const timer = setInterval(() => { if (!document.hidden) foco(); }, 60_000);
+    return () => { window.removeEventListener('focus', foco); clearInterval(timer); };
+  }, []);
 
   const conectarComposioNavegador = () => {
     window.open('/api/composio/entrar', '_blank', 'noopener');
@@ -448,6 +455,7 @@ function HubMcpComposio() {
         body: JSON.stringify({ id }),
       }).then((x) => x.json());
       setStatusMsg(r.ok ? `Conectado: ${r.total} ferramentas disponíveis.` : `Falha ao testar: ${r.erro}`);
+      await carregar();
     } catch {
       setStatusMsg('Servidor local não respondeu ao teste.');
     } finally {
@@ -523,9 +531,9 @@ function HubMcpComposio() {
         <div className="ferr-lista">
           {servidores.map((s) => (
             <div key={s.id} className="ferr">
-              <i className="vivo" />
+              {s.conectado && <i className="vivo" />}
               <span>
-                <b>{s.nome} <em className="custo ok">{s.origem === 'composio' ? 'Composio (prioritário)' : s.tipo}</em></b>
+                <b>{s.nome} <em className={`custo ${s.conectado ? 'ok' : ''}`}>{s.conectado ? 'Conectado' : s.ativo ? 'Sem conexão verificada' : 'Inativo'}</em></b>
                 <small>{s.url || s.comando}</small>
               </span>
               <button className="btn" disabled={testandoId === s.id} onClick={() => void testar(s.id)}>
@@ -557,7 +565,7 @@ function GradeCrafts() {
               <b style={{ textTransform: 'capitalize' }}>{c.nome}</b>
               <small>{c.disponivel ? (c.empacotadoNoApp ? 'Empacotado no app (./bin)' : c.caminho) : 'Não encontrado em ./bin nem em ~/.cargo/bin'}</small>
             </span>
-            <span className={`status ${c.disponivel ? 's-aprovada' : 's-rascunho'}`}>{c.disponivel ? 'Pronto' : 'Ausente'}</span>
+            <span className={`status ${c.disponivel ? 's-aprovada' : 's-rascunho'}`}>{c.disponivel ? 'Instalado' : 'Ausente'}</span>
           </div>
         ))}
       </div>
@@ -647,10 +655,11 @@ export function PainelTrabalhaEm() {
   );
 }
 
-export function Conexoes({ estado, focoId, onSalvar, onReset, onMenuMobile, org }: { estado: Estado; focoId?: string | null; onSalvar: (id: string, chave: string) => void; onReset: () => void; onMenuMobile: () => void; org: OrgProps }) {
+export function Conexoes({ estado, focoId, atualizarConexoes, onReset, onMenuMobile, org }: { estado: Estado; focoId?: string | null; atualizarConexoes: () => Promise<void>; onReset: () => void; onMenuMobile: () => void; org: OrgProps }) {
   const [secao, setSecao] = useState<SecaoConexao>('ia');
   const [aberta, setAberta] = useState<string | null>(focoId ?? null);
   const [chave, setChave] = useState('');
+  const [avisoConexao, setAvisoConexao] = useState('');
   const [busca, setBusca] = useState('');
   const [cat, setCat] = useState<string | null>(null);
   const [acordeaoApps, setAcordeaoApps] = useState(true);
@@ -671,11 +680,11 @@ export function Conexoes({ estado, focoId, onSalvar, onReset, onMenuMobile, org 
   const cats = [...new Set(composio.map((i) => i.categoria!))];
   const appsComposio = composio.filter((i) => (!cat || i.categoria === cat) && casa(i));
   const ferramentas = estado.integracoes.filter((i) => i.grupo !== 'Composio' && !OCULTAS.includes(i.id) && casa(i));
-  const prontas = estado.integracoes.filter((i) => i.status !== 'falta').length;
+  const prontas = estado.integracoes.filter((i) => i.status === 'conectada').length;
 
   const Linha = ({ i }: { i: Integracao }) => (
     <div className={`app-linha ${aberta === i.id ? 'aberta' : ''}`}>
-      <button className="app-cab" onClick={() => { setAberta(aberta === i.id ? null : i.id); setChave(''); }}>
+      <button className="app-cab" onClick={() => { setAberta(aberta === i.id ? null : i.id); setChave(''); setAvisoConexao(''); }}>
         <AppIcone i={i} />
         <span className="app-txt">
           <b>{i.nome} {i.custo === 'crédito' && <em className="custo">gasta crédito</em>}</b>
@@ -694,7 +703,7 @@ export function Conexoes({ estado, focoId, onSalvar, onReset, onMenuMobile, org 
             {i.id === 'zernio' && ' Agendamento complementar de post já aprovado.'}
             {i.grupo === 'Composio' && ' Conexão com 1 clique pelo navegador via Composio MCP.'}
           </p>
-          {i.id === 'magnific' && <PainelMagnific />}
+          {i.id === 'magnific' && <PainelMagnific atualizar={atualizarConexoes} />}
           {i.id === 'figma' && <PainelFigma />}
           {i.grupo === 'Composio' && (
             <div className="mg-cmd">
@@ -713,11 +722,12 @@ export function Conexoes({ estado, focoId, onSalvar, onReset, onMenuMobile, org 
                   }
                   if (res?.redirectUrl) {
                     window.open(String(res.redirectUrl), '_blank', 'noopener');
-                    onSalvar(i.id, 'OAuth');
-                    setAberta(null);
+                    setAvisoConexao('Conclua a autorização na outra aba. O estado será atualizado ao voltar.');
                   } else if (res?.conectado) {
-                    onSalvar(i.id, 'OAuth');
-                    setAberta(null);
+                    await atualizarConexoes();
+                    setAvisoConexao('Conexão confirmada pelo Composio.');
+                  } else {
+                    setAvisoConexao(res?.erro || 'O Composio ainda não confirmou a conexão.');
                   }
                 }}
               >
@@ -725,12 +735,22 @@ export function Conexoes({ estado, focoId, onSalvar, onReset, onMenuMobile, org 
               </button>
             </div>
           )}
-          {i.status === 'falta' && i.id !== 'magnific' && i.id !== 'figma' && i.grupo !== 'Composio' && (
-            <form className="apr-novo" onSubmit={(e) => { e.preventDefault(); if (chave.trim()) { onSalvar(i.id, chave.trim()); setAberta(null); } }}>
-              <input autoFocus type="password" placeholder="Chave ou URL do MCP" value={chave} onChange={(e) => setChave(e.target.value)} />
-              <button className="btn btn-forte"><KeyRound size={14} /> Salvar</button>
+          {i.id === 'elevenlabs' && (
+            <form className="apr-novo" onSubmit={async (e) => {
+              e.preventDefault();
+              if (!chave.trim()) return;
+              const r = await fetch('/api/elevenlabs', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chave: chave.trim() }),
+              }).then((x) => x.json()).catch(() => null);
+              setAvisoConexao(r?.conectado ? 'Chave verificada.' : r?.erro || 'O ElevenLabs não respondeu.');
+              if (r?.conectado) { setChave(''); await atualizarConexoes(); }
+            }}>
+              <input type="password" placeholder="Chave da API do ElevenLabs" value={chave} onChange={(e) => setChave(e.target.value)} />
+              <button className="btn btn-forte"><KeyRound size={14} /> Verificar e salvar</button>
             </form>
           )}
+          {i.grupo === 'Publicação' && <p className="muted">Conexão direta ainda indisponível no Pauta.</p>}
+          {avisoConexao && <p className="muted" role="status">{avisoConexao}</p>}
         </div>
       )}
     </div>
@@ -772,7 +792,7 @@ export function Conexoes({ estado, focoId, onSalvar, onReset, onMenuMobile, org 
             })}
           </div>
           <div className="omb-side-rodape">
-            <small className="muted">{prontas}/{estado.integracoes.length} integrações prontas</small>
+            <small className="muted">{prontas} conexões verificadas</small>
           </div>
         </aside>
 

@@ -104,10 +104,13 @@ export function resolverCraftCli(nome: NomeCraft): string | undefined {
     path.join(process.cwd(), 'bin', binName),
     path.join(os.homedir(), '.cargo', 'bin', binName),
   ].filter((p): p is string => !!p && p.trim().length > 0);
-  for (const p of candidatas) {
-    if (fs.existsSync(p)) return p;
-  }
-  return undefined;
+  return candidatas.find((arquivo) => {
+    if (process.platform !== 'win32' && /\.exe$/i.test(arquivo)) return false;
+    try {
+      fs.accessSync(arquivo, fs.constants.X_OK);
+      return fs.statSync(arquivo).isFile();
+    } catch { return false; }
+  });
 }
 
 export function resolverPacoteCraft() {

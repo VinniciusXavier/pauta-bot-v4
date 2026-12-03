@@ -11,6 +11,7 @@ import {
   COMPOSIO_MCP_URL,
   composioLogado,
   conectarAppComposio,
+  verificarAppsComposio,
   desconectarComposio,
   limparTokenComposio,
   receberCodigoComposio,
@@ -125,7 +126,8 @@ async function rpcHttp(
   }
   const j = parseRespostaHttpMcp(await r.text());
   if (j?.error) throw new Error(j.error.message || `Erro RPC em ${srv.nome}`);
-  return { resultado: j?.result ?? j, sessaoId: r.headers.get('mcp-session-id') ?? sessaoId };
+  if (!j || !Object.hasOwn(j, 'result')) throw new Error(`MCP "${srv.nome}" não retornou uma resposta JSON-RPC válida.`);
+  return { resultado: j.result, sessaoId: r.headers.get('mcp-session-id') ?? sessaoId };
 }
 
 async function executarSessaoHttp<T>(
@@ -152,9 +154,18 @@ async function executarSessaoStdio<T>(
     env: { ...process.env, ...(srv.env ?? {}) },
   });
 
+  filho.stderr.resume();
   let seq = 1;
   let buf = '';
   const pendentes = new Map<number, { ok: (v: any) => void; err: (e: Error) => void }>();
+
+  const falhar = (erro: Error) => {
+    for (const p of pendentes.values()) p.err(erro);
+    pendentes.clear();
+  };
+  filho.on('error', falhar);
+  filho.stdin.on('error', falhar);
+  filho.on('exit', () => falhar(new Error('O servidor MCP encerrou antes de responder.')));
 
   filho.stdout.on('data', (chunk) => {
     buf += String(chunk);
@@ -208,7 +219,8 @@ async function listarDeServidor(srv: ServidorMcp): Promise<FerramentaMcp[]> {
 
   const runner = srv.tipo === 'stdio' ? executarSessaoStdio : executarSessaoHttp;
   const res = await runner(srv, (chamar) => chamar('tools/list', {}));
-  const bruto = Array.isArray(res?.tools) ? res.tools : [];
+  if (!Array.isArray(res?.tools)) throw new Error('O servidor MCP não retornou uma lista de ferramentas válida.');
+  const bruto = res.tools;
   const origem = inferirOrigem(srv);
   const tools: FerramentaMcp[] = bruto.map((t: any) => ({
     servidorId: srv.id,
@@ -222,6 +234,9 @@ async function listarDeServidor(srv: ServidorMcp): Promise<FerramentaMcp[]> {
   CACHE_TOOLS.set(srv.id, { expira: agora + 120_000, tools });
   return tools;
 }
+
+const servidorResponde = async (srv: ServidorMcp) =>
+  listarDeServidor(srv).then((tools) => tools.length > 0, () => false);
 
 export async function listarFerramentasMcp(): Promise<FerramentaMcp[]> {
   const ativos = lerServidoresMcp()
@@ -332,10 +347,16 @@ export function mcpPlugin(): Plugin {
         };
 
         if (req.method === 'GET' && url === '/api/composio/status') {
-          const temManual = lerServidoresMcp().some((s) => s.ativo && s.origem === 'composio');
+          const servidores = lerServidoresMcp().filter((s) => s.ativo && inferirOrigem(s) === 'composio');
+          const oauth = servidores.find((s) => s.url === COMPOSIO_MCP_URL && !Object.keys(s.headers ?? {}).length);
+          const confirmados = await Promise.all(servidores.map(async (s) => ({ id: s.id, ok: await servidorResponde(s) })));
+          const viaOAuth = !!oauth && composioLogado() && confirmados.some((s) => s.id === oauth.id && s.ok);
+          const consulta = new URL(req.url, 'http://localhost');
+          const apps = [...new Set((consulta.searchParams.get('apps') ?? '').split(','))].filter((app) => /^[a-z0-9_]{1,40}$/.test(app)).slice(0, 25);
           return json(200, {
-            conectado: composioLogado() || temManual,
-            viaOAuth: composioLogado(),
+            conectado: confirmados.some((s) => s.ok),
+            viaOAuth,
+            apps: viaOAuth && apps.length ? await verificarAppsComposio(apps).catch(() => ({})) : {},
             url: COMPOSIO_MCP_URL,
           });
         }
@@ -377,7 +398,7 @@ export function mcpPlugin(): Plugin {
               });
             }
             salvarServidoresMcp(lista);
-            html(200, 'Pronto! Composio conectado', 'Pode fechar esta aba e voltar para o Pauta Bot.');
+            html(200, 'Autorização concluída', 'Volte ao Pauta Bot para verificar o acesso ao Composio.');
           } catch (e) {
             html(400, 'Falha ao conectar Composio', e instanceof Error ? e.message : String(e));
           }
@@ -413,7 +434,9 @@ export function mcpPlugin(): Plugin {
         };
         const url = req.url.split('?')[0];
         if (req.method === 'GET' && url === '/api/mcps') {
-          return json(200, { servidores: lerServidoresMcp() });
+          return json(200, { servidores: await Promise.all(lerServidoresMcp().map(async (s) => ({
+            ...s, conectado: s.ativo && await servidorResponde(s),
+          }))) });
         }
         if (req.method !== 'POST') return next();
         const b = await corpo(req);
@@ -452,6 +475,7 @@ export function mcpPlugin(): Plugin {
           try {
             CACHE_TOOLS.delete(srv.id);
             const tools = await listarDeServidor(srv);
+            if (!tools.length) return json(502, { ok: false, erro: 'O MCP respondeu, mas não disponibilizou ferramentas.' });
             return json(200, { ok: true, total: tools.length, ferramentas: tools.map((t) => t.nome) });
           } catch (e) {
             return json(502, { ok: false, erro: e instanceof Error ? e.message : String(e) });
