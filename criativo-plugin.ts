@@ -12,9 +12,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { temCabecalhoPSD } from './arte-formato';
 import { rodarClaude, rodarTexto } from './motor-ia';
 import { caminhoReferenciaDoc } from './docs-plugin';
-import { blocoHumanizerUnslop, blocoSkillsAgente } from './regras-skills';
+import { blocoContratoCriativo, blocoHumanizerUnslop, blocoSkillsAgente, lerSkillCriativos } from './regras-skills';
 export { rodarClaude } from './motor-ia';
 import { lacoAgente, type Problema } from './agente-criativo';
 import { resolverPastaSkills, resolverPhotoCraftCli, rotuloAgencia } from './runtime-config';
@@ -38,7 +39,7 @@ export const ler = (p: string) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8')
 
 function regrasDaSkill(slug: string) {
   const dir = path.join(SKILLS, 'criativos');
-  const skill = ler(path.join(dir, 'SKILL.md'));
+  const { legado: skill } = lerSkillCriativos(path.join(dir, 'SKILL.md'));
   const duras = skill.match(/## 4\. Regras duras[\s\S]*?(?=\n## )/)?.[0] ?? '';
   const licoes = ler(path.join(dir, 'references', 'licoes.md'))
     .split(/\r?\n/)
@@ -395,13 +396,12 @@ REGRAS DESTA TAREFA:
 - ${livre ? 'Sem logo (sem cliente). Se o pedido citar uma marca ou nome, use em texto.' : 'A logo real da marca entra sozinha na peça; não escreva o nome da marca no título.'}
 - Nunca use a descrição do tom de voz como texto da peça. Nunca corte frase no meio.
 - Se houver ESTUDO de peça real da marca: siga a receita, a tipografia, a paleta e o padrão de copy dele (é o que o cliente aprovou),
-  mas crie peça NOVA (outro ângulo, outra foto), sem copiar o layout. Ofertas e textos legais escritos no estudo são dados reais: pode usar.
-- Oferta, preço, velocidade, prazo ou desconto: só se estiverem no pedido, no Brand Kit, nos estudos ou na memória da marca. Se o ângulo pedir número e você não tiver,
+  mas crie peça NOVA (outro ângulo, outra foto), sem copiar o layout. Estudos anteriores são fontes de composição, não de condição comercial vigente; não reaproveite preço, prazo ou alegações de campanhas antigas sem confirmação atual.
+- Oferta, preço, velocidade, prazo ou desconto: só com fonte vigente confirmada no pedido ou contexto atual. Estudo e memória antigos não confirmam vigência. Se o ângulo pedir número e você não tiver,
   use marcador entre colchetes (ex.: "[PREÇO]", "[XX] MEGA") e avise em "pendencias".
 - Cores: ${livre ? 'escolha pela biblioteca de estilos e pelo pedido' : 'só hex da paleta oficial (pode usar #FFFFFF, #0B0B0B e tons escuros neutros para fundo)'}. Contraste mínimo 4,5:1 no corpo.
 - "foto": descreva a foto a produzir (pessoa, ação, luz, enquadramento) coerente com o público e a região; ela será gerada depois.
-  Precisa parecer foto real de campanha, não imagem de IA: pele com textura, roupa comum, ambiente real, luz natural, sujeito à DIREITA
-  do quadro (o texto fica à esquerda), sem objetos demais na cena. No layout "arco" o sujeito fica no centro e no terço de cima (o painel cobre a base).
+  Escolha a posição e o recorte pelo percurso de leitura e pela área de texto que a composição precisa; não force sujeito à direita nem a mesma luz em toda peça. Preserve a fotografia real de produto quando existir. No caminho unitário, se o pedido exigir vários ativos independentes, mantenha a pendência em vez de fingir que uma foto substitui todos.
 - layout: "oferta" (texto à esquerda + foto à direita + bloco de preço), "editorial" (foto de fundo inteira com véu e texto embaixo),
   "faixa" (foto em cima, painel de cor sólida embaixo com o texto), "arco" (foto inteira, painel com topo em arco embaixo na cor
   "acento2", logo centralizado no topo, título serifado regular centralizado, apoio e oferta em tarjas, CTA em pílula clara),
@@ -455,6 +455,7 @@ ${b.briefing?.copy ? `Copy definitiva do briefing (tem que estar literal): ${JSO
 ${b.recusada ? `Versão que o usuário RECUSOU${b.recusada.motivo ? ` (defeito: "${b.recusada.motivo}")` : ''}: ${JSON.stringify(b.recusada.anterior)}. A nova não pode repetir o defeito nem o ângulo.` : ''}
 ${b.outras?.length ? `Peças já feitas (não pode repetir ângulo): ${b.outras.join(' | ')}` : ''}
 Regras duras da casa: ${duras.slice(0, 3000)}
+${blocoContratoCriativo()}
 
 PLANO A AVALIAR: ${JSON.stringify(criativo)}
 
@@ -761,11 +762,12 @@ async function produzirCriativoPhotoCraft(b: any) {
   const modeloMontagem = modeloM ? skillDoModelo(modeloM.slug, String(post.formato ?? '4x5')) : '';
   const fontes = fontesInstaladas();
   const regrasCasa = regrasDaSkill(String(m.id ?? ''));
+  const contratoCriativo = blocoContratoCriativo();
   const dossie = formatarDossieParaPrompt(String(m.id ?? 'livre'), b.threadId, 3200);
 
   const montarPrompt = (extra = '', fotoUsada: string | undefined = fotoLocal) => `Você é diretor de arte sênior operando o PhotoCraft CLI (${PHOTOCRAFT_CLI}) no Windows para entregar uma peça FINAL de agência (PSD em camadas + PNG) de altíssimo nível.
 
-PASTA DE SAÍDA: ${pasta}
+${contratoCriativo ? contratoCriativo + '\n\n' : ''}PASTA DE SAÍDA: ${pasta}
 Arquivos finais obrigatórios nesta pasta:
 - ${path.join(pasta, 'arte.psd')}
 - ${path.join(pasta, 'arte.png')}
@@ -782,7 +784,7 @@ ANTI-SLOP (reprova a peça na hora):
 - Nada de setas (→ ↗ › » ou forma de seta) em texto, CTA ou como enfeite. Nada de emoji.
 - Nada de travessão/barrinha decorativa sob o título, linha "accent" solta, pontinhos ou "·" separando palavras.
 - Nada de caixa com borda fina em volta de texto só para enfeitar. Cada elemento precisa ter papel na receita da marca.
-Foto disponível no disco: ${fotoUsada ?? 'NENHUMA foto gerada ainda — crie composição gráfica/editorial rica com profundidade, degradê real, formas geométricas/onda/cartão, luz sutil e grão na paleta da marca (NUNCA caixa cinza, silhueta nem ilustração/objeto desenhado em código fingindo foto — nada de desenhar vela, roupão, pessoa ou objeto em vetor/script)'}
+Foto disponível no disco: ${fotoUsada ?? 'NENHUMA foto disponível — prossiga só se a direção puder funcionar como peça tipográfica/vetorial e o briefing permitir. Se a foto for obrigatória, marque a imagem como pendente. Não apresente um desenho como foto real do produto.'}
 ${b.pedido ? `PEDIDO EXTRA DO VINICIUS: "${b.pedido}"` : ''}${dossie ? `\n${dossie}\n` : ''}
 ${extra ? `
 INSTRUÇÃO DO DIRETOR DE CRIAÇÃO (vale nesta rodada):
@@ -825,9 +827,9 @@ ${JSON.stringify({
   fotoDesc: post.fotoDesc,
 }, null, 2)}
 
-COMO PRODUZIR (padrão que gera peças nota 9-10):
+COMO PRODUZIR (execute a direção aprovada, sem enfeites obrigatórios):
 1. Escreva um script Python \`${path.join(pasta, 'montar.py')}\` usando \`subprocess.run([r"${PHOTOCRAFT_CLI}", "run", "--new", cfg, *steps, "--out", psd_path])\` e depois \`photocraft-cli.exe convert <psd> <png>\`.
-2. Organize camadas nomeadas de baixo para cima: fundo (nunca chapado: adicione luz/vinheta/degradê real), elementos gráficos ou foto com máscara + degradê de leitura, marca (logo real com \`file.placeEmbedded\` se houver arquivo), tipografia editável (\`type.create\` + \`type.setStyle\` — trate palavras entre *asteriscos* mudando a cor sem quebrar o alinhamento!), módulos/oferta/CTA em retângulos arredondados com sombra suave, e camada final de grão (\`layer.new.layer\` Overlay + \`filter.noise.addNoise\`, amount 1.5).
+2. Organize grupos na ordem necessária para este layout. Preserve fundo, foto/elemento original e máscara, marca e tipografia editável (\`type.create\` + \`type.setStyle\`). Use chapado, degradê, grão, sombra, módulos e CTA estilizado só quando cumprirem uma função da direção; não force nenhum efeito. CTA impresso ou estático não precisa parecer um botão. Preserve a posição de leitura e o texto aprovados.
 3. Rode \`python "${path.join(pasta, 'montar.py')}"\`. Se alguma fonte da marca não existir no sistema, use Inter/Montserrat e anote em "pendencias".
 4. Abra \`${path.join(pasta, 'arte.png')}\` com a ferramenta \`Read\` e faça auditoria visual rigorosa: contraste, alinhamento, texto cortado, logo visível, respiro. Se houver falha óbvia (texto cortado, logo ausente), corrija \`montar.py\` e gere de novo uma vez. Depois disso um crítico separado vai avaliar a peça.
 5. NUNCA invente preço, número ou texto que não esteja na copy acima.
@@ -864,7 +866,7 @@ Responda SOMENTE com JSON válido:
   }));
   // Ajuste pontual do script com a lista do crítico: Sonnet basta (plano já veio do Opus).
   const corrigir = async (problemas: Problema[]) => lerResp(await rodarClaude(`Corrija ${path.join(pasta, 'montar.py')} e gere de novo arte.psd e arte.png na mesma pasta.
-O crítico de arte apontou (faça TODAS as correções, mantenha o resto da peça):
+${contratoCriativo ? contratoCriativo + '\n\n' : ''}O crítico de arte apontou (faça TODAS as correções, mantenha o resto da peça):
 ${problemas.map((x, i) => `${i + 1}. [${x.onde}] ${x.defeito} → ${x.correcao}`).join('\n')}
 Copy literal: ${JSON.stringify({ titulo: post.titulo, sub: post.sub, cta: post.cta, oferta: post.oferta })}
 Rode o script, abra o PNG com Read para conferir cada item e responda só com o JSON {"png":"arte.png","psd":"arte.psd","notas":["o que mudou"],"pendencias":[]}.`, {
@@ -885,7 +887,8 @@ Rode o script, abra o PNG com Read para conferir cada item e responda só com o 
     agente = await lacoAgente({
       pasta, w, h, marca: m.nome ?? 'Livre', formato: String(post.formato ?? '4x5'), pedido: b.pedido,
       copy: { titulo: post.titulo, sub: post.sub, cta: post.cta, oferta: post.oferta, itens: post.itens, legal: post.legal },
-      regras: [regrasCasa.duras, regrasCasa.licoes, modeloMontagem || regrasCasa.marca].filter(Boolean).join('\n\n'),
+      contratoCriativo,
+      regras: [contratoCriativo, regrasCasa.duras, regrasCasa.licoes, modeloMontagem || regrasCasa.marca].filter(Boolean).join('\n\n'),
       temFoto: !!fotoLocal, dossie, referenciaMarca, montar, corrigir, checar, progresso,
     });
   } catch (e) {
@@ -907,13 +910,14 @@ Rode o script, abra o PNG com Read para conferir cada item e responda só com o 
   const psdPath = path.join(pasta, 'arte.psd');
   if (!fs.existsSync(pngPath)) throw new Error('O PhotoCraft não gerou o PNG final.');
   const baseUrl = `/criativos/${path.basename(pasta)}`;
+  const psdGerado = temCabecalhoPSD(psdPath);
   return {
     pngUrl: `${baseUrl}/${path.basename(pngPath)}?v=${Date.now()}`,
-    psdUrl: fs.existsSync(psdPath) ? `${baseUrl}/${path.basename(psdPath)}` : undefined,
+    psdUrl: psdGerado ? `${baseUrl}/${path.basename(psdPath)}` : undefined,
     pasta,
     dimensoes: `${w}x${h}`,
     notas: [...r0.notas, ...(agente?.notas ?? [])],
-    pendencias: [...r0.pendencias, ...(agente?.pendencias ?? [])],
+    pendencias: [...r0.pendencias, ...(agente?.pendencias ?? []), ...(psdGerado ? [] : ['Não há PSD verificável. O PNG é apenas uma prévia.'])],
     agente: agente && { nota: agente.nota, aprovada: agente.aprovada, versao: agente.versaoEscolhida, trilha: agente.trilha, restam: agente.restam },
   };
 }

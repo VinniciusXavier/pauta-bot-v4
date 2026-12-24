@@ -4,7 +4,7 @@ import type { BotId, Estado, Marca, Peca, Thread } from '../types';
 import { MausAvatar } from './MausAvatar';
 import { LogoPautaBot } from './Configuracoes';
 
-export type Vista = 'chat' | 'inbox' | 'conexoes' | 'equipe' | 'cronograma' | 'portal';
+export type Vista = 'central' | 'chat' | 'inbox' | 'conexoes' | 'equipe' | 'cronograma' | 'portal';
 
 interface Props {
   estado: Estado;

@@ -114,7 +114,7 @@ export interface MembroEquipe {
   id: string;
   especialista: string;
   titulo: string;
-  estado: 'fila' | 'trabalhando' | 'pronto' | 'falhou';
+  estado: 'fila' | 'trabalhando' | 'revisao' | 'bloqueado' | 'cancelado' | 'pronto' | 'falhou';
   passo?: string;
   passos: number;
   motor?: string;
@@ -389,6 +389,8 @@ export interface ItemCrono {
   origem?: string;
 }
 export interface RetornoPortal {
+  /** Retornos anteriores sem versão não aprovam conteúdo novo. */
+  versao?: number;
   id: string;
   pecaId: string;
   tipo: 'aprovou' | 'ajuste';

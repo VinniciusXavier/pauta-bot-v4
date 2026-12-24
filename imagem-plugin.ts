@@ -1,5 +1,5 @@
 /**
- * Gerador de imagem dos motores (LP, vídeo, criativo). Tenta as rotas nesta ordem e usa a primeira que funcionar:
+ * Gerador de imagem dos motores (LP, vídeo, criativo). Usa apenas a rota selecionada, sem reserva automática:
  *   1. Magnific por MCP   (servidor https://mcp.magnific.com/mcp adicionado ao Claude Code e logado uma vez)
  *   2. Magnific por API   (chave da API Freepik/Magnific salva em Conexões)
  *   3. Magnific no navegador do Bot Design (Chrome com perfil próprio; login feito uma vez; um agente opera o site)
@@ -7,6 +7,7 @@
  * A ordem pode ser trocada em ~/.bot-design/imagem.json  { "ordem": ["navegador","mcp","api","gemini"] }.
  * Rotas: GET /api/magnific/status · POST /api/magnific/chave {chave} · POST /api/magnific/login
  */
+import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -73,25 +74,26 @@ async function verificarApiMagnific(chave: string) {
   return Array.isArray(resposta?.data) || Array.isArray(resposta?.data?.items);
 }
 
-export async function statusMagnific() {
+const rotasImagem = ['login', 'mcp', 'api', 'navegador', 'gemini'] as const;
+const rotaValida = (r: unknown): r is typeof rotasImagem[number] => rotasImagem.includes(r as typeof rotasImagem[number]);
+const rotaEscolhida = () => lerJSON(CONFIG).rotaSelecionada ?? ordem()[0];
+const chaveEvidencia = (chave: string) => createHash('sha256').update(chave).digest('hex');
+const apiVerificada = new Map<string, number>();
+const conferirApi = (chave: string) => !!chave && Date.now() - (apiVerificada.get(chaveEvidencia(chave)) ?? 0) < 60_000;
+
+/** Abrir o painel não consulta histórico nem testa serviços; sucesso antigo não prova acesso atual. */
+export function statusMagnific() {
   const chave = chaveAPI();
   const chaveGemini = process.env.GEMINI_API_KEY;
-  const [loginOk, apiOk, acessoGemini] = await Promise.all([
-    logado() ? confirmarConexao('magnific:login', true, verificarAcessoMagnific, 60_000) : false,
-    chave ? confirmarConexao('magnific:api', chave, () => verificarApiMagnific(chave), 60_000) : false,
-    chaveGemini ? confirmarConexao('magnific:gemini', [chaveGemini, modeloGeminiImagem()], async () => {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modeloGeminiImagem())}`, {
-        headers: { 'x-goog-api-key': chaveGemini }, signal: AbortSignal.timeout(10_000),
-      });
-      return r.ok && (await r.json())?.supportedGenerationMethods?.includes('generateContent') === true;
-    }, 60_000) : false,
-  ]);
+  const loginOk = logado() && usoRecente('login');
+  const apiOk = conferirApi(chave);
+  const acessoGemini = !!chaveGemini && conferirApi('gemini:' + modeloGeminiImagem() + ':' + chaveGemini);
   return {
-    ordem: ordem(),
-    login: { ok: loginOk },
+    ordem: ordem(), rotaSelecionada: rotaEscolhida(), opcoesRota: [...rotasImagem],
+    login: { ok: loginOk, configurada: logado() },
     mcp: { ok: usoRecente('mcp'), nome: 'conector Magnific da conta claude.ai', comando: 'Conecte o Magnific em claude.ai > Configurações > Conectores' },
     api: { ok: apiOk, configurada: !!chave },
-    navegador: { ok: !!CHROME && perfilLogado() && usoRecente('navegador'), configurada: perfilLogado(), chrome: !!CHROME, perfil: PERFIL },
+    navegador: { ok: !!CHROME && perfilLogado() && usoRecente('navegador'), configurada: perfilLogado(), chrome: !!CHROME },
     gemini: { ok: acessoGemini && usoRecente('gemini'), acessoModelo: acessoGemini, configurada: !!chaveGemini },
   };
 }
@@ -262,7 +264,7 @@ async function porGemini(lista: Pedido[]): Promise<Resultado> {
         const j: any = await r.json().catch(() => ({}));
         if (!r.ok) {
           const msg = String(j.error?.message ?? r.status);
-          throw new Error(/quota|free.?tier/i.test(msg) ? 'a chave do Gemini está no plano gratuito, sem cota de imagem' : msg.slice(0, 160));
+          throw new Error(r.status === 429 || /quota/i.test(msg) ? 'Gemini sinalizou limite de uso.' : 'A rota Gemini não respondeu.');
         }
         const parte = j.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData?.data);
         if (!parte) throw new Error('o Gemini não devolveu imagem');
@@ -279,25 +281,27 @@ async function porGemini(lista: Pedido[]): Promise<Resultado> {
 
 const ROTAS: Record<string, (l: Pedido[]) => Promise<Resultado>> = { login: porLogin, mcp: porMCP, api: porAPI, navegador: porNavegador, gemini: porGemini };
 
-/** Gera as imagens tentando as rotas em ordem; o que falhar numa rota vai para a próxima. */
+/** Um pedido, uma rota. Não repassa briefing ou peças faltantes a outra integração. */
 export async function gerarImagens(lista: Pedido[]): Promise<Resultado & { tentativas: string[] }> {
-  const buffers: Record<string, Buffer> = {};
-  const tentativas: string[] = [];
-  const usadas: string[] = [];
-  let faltam = lista;
-  for (const r of ordem()) {
-    if (!faltam.length) break;
-    try {
-      const res = await ROTAS[r](faltam);
-      Object.assign(buffers, res.buffers);
-      if (Object.keys(res.buffers).length) usadas.push(res.rota);
-      if (res.falhas.length) tentativas.push(`${res.rota}: ${res.falhas.join('; ')}`);
-    } catch (e) {
-      tentativas.push(`${r}: ${e instanceof Error ? e.message : e}`);
+  if (!lista.length) return { buffers: {}, falhas: [], rota: 'nenhuma', tentativas: [] };
+  const r = rotaEscolhida();
+  const aviso = 'Escolha outra rota em Conexões para um novo pedido. Nada foi reenviado.';
+  if (!rotaValida(r)) return { buffers: {}, falhas: lista.map(x => x.id), rota: 'nenhuma', tentativas: ['Rota de imagem inválida. ' + aviso] };
+  try {
+    const res = await ROTAS[r](lista);
+    const faltam = lista.filter(x => !res.buffers[x.id]).map(x => x.id);
+    if (Object.keys(res.buffers).length) {
+      ultimosTestes.set(r, Date.now());
+      if (r === 'api') apiVerificada.set(chaveEvidencia(chaveAPI()), Date.now());
+      if (r === 'gemini' && process.env.GEMINI_API_KEY) apiVerificada.set(chaveEvidencia('gemini:' + modeloGeminiImagem() + ':' + process.env.GEMINI_API_KEY), Date.now());
     }
-    faltam = faltam.filter((p) => !buffers[p.id]);
+    const quota = res.falhas.some(m => /quota|rate.?limit|limite|429/i.test(m));
+    return { buffers: res.buffers, falhas: faltam, rota: res.rota,
+      tentativas: faltam.length ? [`${r}: ${quota ? 'limite sinalizado' : 'não concluiu todos os itens'}. ${aviso}`] : [] };
+  } catch (e) {
+    const motivo = /quota|rate.?limit|limite|429/i.test(String(e)) ? 'limite sinalizado' : 'rota indisponível';
+    return { buffers: {}, falhas: lista.map(x => x.id), rota: r, tentativas: [`${r}: ${motivo}. ${aviso}`] };
   }
-  return { buffers, falhas: faltam.map((p) => p.id), rota: usadas.join(' + ') || 'nenhuma', tentativas };
 }
 
 export function imagemIA(): Plugin {
@@ -310,6 +314,20 @@ export function imagemIA(): Plugin {
         res.end(JSON.stringify(body));
       };
       server.middlewares.use('/api/magnific/status', async (_req, res) => json(res, 200, await statusMagnific()));
+      server.middlewares.use('/api/magnific/rota', (req, res) => {
+        if (req.method !== 'POST' || !req.headers['content-type']?.startsWith('application/json')) return json(res, 400, { erro: 'Use POST JSON.' });
+        let corpo = '';
+        req.on('data', c => { if (corpo.length <= 1024) corpo += String(c); });
+        req.on('end', () => {
+          try {
+            const r = JSON.parse(corpo).rota;
+            if (!rotaValida(r)) return json(res, 400, { erro: 'Rota desconhecida.' });
+            fs.mkdirSync(PASTA, { recursive: true });
+            fs.writeFileSync(CONFIG, JSON.stringify({ ...lerJSON(CONFIG), rotaSelecionada: r }, null, 2), { mode: 0o600 });
+            json(res, 200, statusMagnific());
+          } catch { json(res, 400, { erro: 'Não foi possível salvar a rota.' }); }
+        });
+      });
       // Login próprio no Magnific (abre no navegador do Vinicius e volta para o callback).
       const callback = (req: any) => `http://${req.headers.host ?? '127.0.0.1:5178'}/api/magnific/callback`;
       server.middlewares.use('/api/magnific/entrar', async (req, res) => {
@@ -329,6 +347,7 @@ export function imagemIA(): Plugin {
           if (q.get('error')) throw new Error(q.get('error_description') ?? q.get('error') ?? 'login cancelado');
           await receberCodigo(q.get('code') ?? '', q.get('state') ?? '');
           if (!await verificarAcessoMagnific()) throw new Error('O Magnific não confirmou o acesso à geração de imagens.');
+          ultimosTestes.set('login', Date.now());
           res.end('<p style="font:16px system-ui;padding:40px">Pronto: o Bot Design entrou no Magnific. Pode fechar esta aba.</p>');
         } catch (e) {
           res.end(`<p style="font:16px system-ui;padding:40px">O login não deu certo: ${e instanceof Error ? e.message : e}</p>`);
@@ -347,7 +366,8 @@ export function imagemIA(): Plugin {
             fs.mkdirSync(PASTA, { recursive: true });
             const atual = lerJSON(CHAVES);
             fs.writeFileSync(CHAVES, JSON.stringify({ ...atual, magnific: valor }, null, 1), { mode: 0o600 });
-            json(res, 200, await statusMagnific());
+            apiVerificada.set(chaveEvidencia(valor), Date.now());
+            json(res, 200, statusMagnific());
           } catch (e) {
             json(res, 500, { erro: e instanceof Error ? e.message : String(e) });
           }
@@ -359,7 +379,7 @@ export function imagemIA(): Plugin {
         fs.mkdirSync(PERFIL, { recursive: true });
         const p = spawn(CHROME, [`--user-data-dir=${PERFIL}`, '--no-first-run', '--no-default-browser-check', SITE_MAGNIFIC], { detached: true, stdio: 'ignore' });
         p.unref();
-        json(res, 200, { ok: true, perfil: PERFIL });
+        json(res, 200, { ok: true });
       });
     },
   };

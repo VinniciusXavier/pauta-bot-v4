@@ -61,10 +61,11 @@ export function ehContaAPI(conta?: Partial<Conta> | null): boolean {
 }
 
 function erroHttp(provedor: string, status: number, corpo: string): Error {
-  const resumo = corpo.replace(/\s+/g, ' ').trim().slice(0, 400);
-  if (status === 401 || status === 403) return new Error(`${provedor} (${status}): chave de API inválida ou sem autorização. ${resumo}`);
-  if (status === 429) return new Error(`${provedor} (429): rate limit / quota atingida. ${resumo}`);
-  return new Error(`${provedor} (${status}): ${resumo || 'erro na API'}`);
+  // Respostas externas podem ecoar chave, URL privada e conteúdo do briefing.
+  if (status === 401 || status === 403) return new Error(`${provedor} (${status}): autorização recusada. Reconecte a conta escolhida.`);
+  if (status === 429 || /rate.?limit|quota|resource_exhausted|insufficient.?credits/i.test(corpo)) return new Error(`${provedor} (429): limite de uso / quota atingida.`);
+  if (status === 404) return new Error(`${provedor} (404): modelo indisponível para esta conta.`);
+  return new Error(`${provedor} (${status}): não foi possível concluir o pedido com esta conta.`);
 }
 
 async function lerSSE(
@@ -168,7 +169,7 @@ export async function chamarAnthropicAPI(
   req: RequisicaoAPI,
   cb: CallbacksStream = {},
 ): Promise<ResultadoTurnoAPI> {
-  const modelo = req.modelo || conta.modelo || 'claude-sonnet-5-5';
+  const modelo = modeloDaContaAPI(conta);
   const body: Record<string, unknown> = {
     model: modelo,
     max_tokens: req.maxTokens ?? 4096,
@@ -185,7 +186,7 @@ export async function chamarAnthropicAPI(
   }
 
   const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
+    method: 'POST', redirect: 'error',
     headers: {
       'Content-Type': 'application/json',
       'x-api-key': conta.chave!,
@@ -206,7 +207,7 @@ export async function chamarAnthropicAPI(
     let j: any;
     try { j = JSON.parse(data); } catch { return; }
     if (ev === 'error' || j?.type === 'error') {
-      throw new Error(`Claude API: ${j?.error?.message || data}`);
+      throw erroHttp('Claude API', 502, JSON.stringify(j?.error ?? {}));
     }
     if (j?.type === 'content_block_start') {
       const idx = Number(j.index ?? 0);
@@ -285,7 +286,7 @@ export async function chamarOpenAICompatAPI(
   req: RequisicaoAPI,
   cb: CallbacksStream = {},
 ): Promise<ResultadoTurnoAPI> {
-  const modelo = req.modelo || conta.modelo || (conta.provedor === 'openrouter' ? 'anthropic/claude-sonnet-4' : 'gpt-4o');
+  const modelo = modeloDaContaAPI(conta);
   const body: Record<string, unknown> = {
     model: modelo,
     messages: mensagensParaOpenAI(req.sistema, req.mensagens),
@@ -309,7 +310,7 @@ export async function chamarOpenAICompatAPI(
   }
 
   const res = await fetch(endpointOpenAICompat(conta.provedor), {
-    method: 'POST',
+    method: 'POST', redirect: 'error',
     headers,
     body: JSON.stringify(body),
     signal: cb.signal,
@@ -325,7 +326,7 @@ export async function chamarOpenAICompatAPI(
     if (data === '[DONE]') return;
     let j: any;
     try { j = JSON.parse(data); } catch { return; }
-    if (j?.error) throw new Error(`${conta.provedor}: ${j.error.message || JSON.stringify(j.error)}`);
+    if (j?.error) throw erroHttp(conta.provedor, 502, JSON.stringify(j.error));
     const ch = j?.choices?.[0];
     if (!ch) return;
     if (ch.finish_reason) stopReason = String(ch.finish_reason);
@@ -395,8 +396,8 @@ export async function chamarGeminiAPI(
   req: RequisicaoAPI,
   cb: CallbacksStream = {},
 ): Promise<ResultadoTurnoAPI> {
-  const modelo = req.modelo || conta.modelo || 'gemini-2.5-pro';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(conta.chave!)}`;
+  const modelo = modeloDaContaAPI(conta);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:streamGenerateContent?alt=sse`;
   const body: Record<string, unknown> = {
     systemInstruction: { parts: [{ text: req.sistema }] },
     contents: mensagensParaGemini(req.mensagens),
@@ -413,8 +414,8 @@ export async function chamarGeminiAPI(
   }
 
   const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: 'POST', redirect: 'error',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': conta.chave! },
     body: JSON.stringify(body),
     signal: cb.signal,
   });
@@ -429,7 +430,7 @@ export async function chamarGeminiAPI(
     if (data === '[DONE]') return;
     let j: any;
     try { j = JSON.parse(data); } catch { return; }
-    if (j?.error) throw new Error(`Gemini API: ${j.error.message || JSON.stringify(j.error)}`);
+    if (j?.error) throw erroHttp('Gemini API', 502, JSON.stringify(j.error));
     const cand = j?.candidates?.[0];
     if (cand?.finishReason) stopReason = String(cand.finishReason);
     for (const part of cand?.content?.parts ?? []) {

@@ -8,7 +8,9 @@ import { copysDoBriefing, documentosDaConversa, ehDocumento, lerDocumento, links
 import { criativoParaPost, estudarArquivo, estudoDaAnalise, nomeFormato, pedirCriativo, produzirCriativoPSD, progressoCriativo, resumoDoEstudo, type ResultadoCriativo } from './lib/criativo';
 import { X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Chat } from './components/Chat';
+import { editarVersao } from './lib/revisaoPeca';
+import { Chat, type Rascunho } from './components/Chat';
+import { Central } from './components/Central';
 import { Panel, type Aba } from './components/Panel';
 import { Preview } from './components/Previews';
 import { Sidebar, type Vista } from './components/Sidebar';
@@ -29,7 +31,7 @@ import { aplicarEstudo, caminhoNoTexto, hora, leituraDoProjeto, responder, rotea
 import { baseCompleta, gravarRegraNaSkill, useSkillsVivas } from './lib/skills';
 import { estudoDoPedido, pedePostNovo } from './lib/referencias';
 import { entenderPedido, type ClienteNovo } from './lib/intencao';
-import { conversarStream } from './lib/chatAgente';
+import { conversarComConta as conversarStream } from './lib/contaTurno';
 import { guardarReuniao, REUNIAO } from './lib/cerebro';
 import { tocar } from './lib/sons';
 import type { Arquivo, BotId, ItemCrono, RetornoPortal, Conteudo, ConteudoPost, ConteudoVideo, Estado, Formato, Marca, Mensagem, Passo, Peca, Thread } from './types';
@@ -152,7 +154,9 @@ export function App() {
   const [aba, setAba] = useState<Aba>('tela');
   const [painelAberto, setPainelAberto] = useState(() => window.innerWidth > 900);
   const [estudoNoPedido, setEstudoNoPedido] = useState<{ escopo: string; id: string } | null>(null);
-  const [trabalhando, setTrabalhando] = useState<BotId | null>(null);
+  const rascunhos = useRef(new Map<string, Rascunho>());
+  const [trabalho, setTrabalho] = useState<{ bot: BotId; tid?: string; marcaId: string } | null>(null);
+  const trabalhando = trabalho?.bot ?? null;
   const [passosVivos, setPassosVivos] = useState<string[]>([]);
   const [streamingMsg, setStreamingMsg] = useState<{ tid: string; botId: BotId; texto: string; passos: Passo[]; galerias?: Mensagem['galerias']; equipes?: Mensagem['equipes'] } | null>(null);
   const streamAbortRef = useRef<AbortController | null>(null);
@@ -242,7 +246,13 @@ export function App() {
   }, []);
   const abrirTarefa = (t: TarefaOrg) => {
     const { bot: b, acao } = agenteDaTarefa(t);
-    const m = marcaDaTarefa(t, estado.marcas) ?? marca;
+    let m = marcaDaTarefa(t, estado.marcas);
+    if (!m) {
+      if (marca.id === 'livre') return avisar('Abra a marca correta antes de importar esta tarefa sem vínculo.');
+      if (!window.confirm(`A tarefa #${t.id} indica “${t.cliente || 'cliente não identificado'}”. Importar briefing e anexos em “${marca.nome}”?`)) return;
+      m = marca;
+    }
+    setOnboarding(false);
     const tid = uid('t');
     const briefing = briefingDaTarefa(t);
     const nome = estado.bots.find((x) => x.id === b)!.nome;
@@ -291,7 +301,11 @@ export function App() {
 
   const thread = useMemo(() => estado.threads.find((t) => t.id === estado.threadId && t.marcaId === marca.id) ?? null, [estado.threads, estado.threadId, marca.id]);
   const bot = estado.bots.find((b) => b.id === (thread?.botId ?? homeBot))!;
-  const peca = useMemo(() => estado.pecas.find((p) => p.id === thread?.pecaId), [estado.pecas, thread?.pecaId]);
+  const escopoConversa = JSON.stringify([marca.id, thread?.id ?? null, onboarding]);
+  const setTrabalhando = (b: BotId | null, tid = thread?.id, marcaId = marca.id) =>
+    setTrabalho(b ? { bot: b, tid, marcaId } : null);
+  const ocupadoFora = !!trabalho && (trabalho.marcaId !== marca.id || trabalho.tid !== thread?.id);
+  const peca = useMemo(() => estado.pecas.find((p) => p.id === thread?.pecaId && p.marcaId === marca.id), [estado.pecas, thread?.pecaId, marca.id]);
   const esperando = estado.pecas.filter((p) => p.status === 'esperando');
   const base = useMemo(() => baseCompleta(estado, skills), [estado, skills]);
   const versao = peca?.versoes.some((v) => v.n === peca.versaoVista) ? peca.versaoVista! : peca?.ativa ?? 1;
@@ -314,7 +328,7 @@ export function App() {
     setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => {
       if (p.id !== pecaId) return p;
       const n = p.ativa;
-      return { ...p, versoes: p.versoes.map((v) => (v.n === n && v.conteudo.tipo === 'video' && (v.conteudo.vozUrl !== parc.voz || v.conteudo.quadroUrl !== parc.quadro) ? { ...v, conteudo: { ...v.conteudo, vozUrl: parc.voz, quadroUrl: parc.quadro } } : v)) };
+      return { ...p, status: 'rascunho', versoes: p.versoes.map((v) => (v.n === n && v.conteudo.tipo === 'video' && (v.conteudo.vozUrl !== parc.voz || v.conteudo.quadroUrl !== parc.quadro) ? { ...v, conteudo: { ...v.conteudo, vozUrl: parc.voz, quadroUrl: parc.quadro } } : v)) };
     }) }));
   };
 
@@ -351,7 +365,7 @@ export function App() {
   /** Logo + manual de marca: arquivos enviados ou pasta do PC → Brand Kit da marca aberta. */
   const rodarKit = async (tid: string, b: BotId, arquivos: File[], pasta?: string, nota?: string) => {
     const m0 = marca;
-    setTrabalhando(b);
+    setTrabalhando(b, tid);
     let alvo: { lote?: string; pasta?: string } = { pasta };
     if (!pasta) {
       setPassosVivos([`Recebendo ${arquivos.length} arquivo${arquivos.length > 1 ? 's' : ''}`]);
@@ -378,7 +392,7 @@ export function App() {
 
   /** Vetorização (VectorCraft, skill vectorcraft-ilustracao): imagem do chat, arquivo do PC ou desenho do zero. */
   const rodarVetor = async (tid: string, texto: string, arqs: Arquivo[], caminho?: string) => {
-    setTrabalhando('design');
+    setTrabalhando('design', tid);
     let alvo: { lote?: string; caminho?: string } = caminho ? { caminho } : {};
     const files = arqs.map((a) => original(a.id)).filter(Boolean) as File[];
     if (!caminho && files.length) {
@@ -420,7 +434,7 @@ export function App() {
     const novo: ConteudoPost = { ...c, formato: f, tamanho: f === 'custom' ? tam : undefined };
     const de = nomeFormato(c);
     const para = nomeFormato(novo);
-    setTrabalhando('design');
+    setTrabalhando('design', tid);
     const pedido = `Adaptar o criativo de ${de} para ${para}`;
     const res = await comPassos(
       ['Lendo a peça', `Reorganizando para ${para}`, 'Hierarquia, respiro e zonas seguras', 'Conferindo contraste e regras'],
@@ -490,7 +504,7 @@ export function App() {
         esquecerJob(j.job);
         continue;
       }
-      setTrabalhando('motion');
+      setTrabalhando('motion', j.threadId, p0.marcaId);
       void acompanharProducao(j.job, (linhas, min, parc) => { setPassosVivos([...linhas.slice(-8), `${min} min de produção (retomada)`]); mostrarParcial(p0.id, parc); }).then((res) => {
         esquecerJob(j.job);
         aplicarResposta(j.threadId, respostaProducao(res, v0, p0.versoes.length + 1, { mensagem: msgBot('motion', '') }), p0);
@@ -500,7 +514,10 @@ export function App() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
 
+  const sairDoDossie = () => setAba((a) => a === 'campanha' ? 'tela' : a);
+
   const abrirThread = (id: string) => {
+    sairDoDossie();
     const t = estado.threads.find((x) => x.id === id);
     setEstado((s) => ({ ...s, threadId: id, marcaId: t?.marcaId ?? s.marcaId }));
     setVista('chat');
@@ -509,6 +526,7 @@ export function App() {
   };
 
   const novaThread = (b?: BotId) => {
+    sairDoDossie();
     if (b) setHomeBot(b);
     else if (thread) setHomeBot(thread.botId);
     setEstado((s) => ({ ...s, threadId: null }));
@@ -627,6 +645,7 @@ export function App() {
     const nT = estado.threads.filter((t) => t.marcaId === id).length;
     const nP = estado.pecas.filter((p) => p.marcaId === id).length;
     if (!window.confirm(`Apagar o cliente "${m.nome}"${nT || nP ? `, ${nT} conversa${nT === 1 ? '' : 's'} e ${nP} peça${nP === 1 ? '' : 's'}` : ''}? Não dá para desfazer. (O modelo de criativo salvo em skills continua lá.)`)) return false;
+    for (const k of rascunhos.current.keys()) if (JSON.parse(k)[0] === id) rascunhos.current.delete(k);
     setEstado((s) => {
       const threads = s.threads.filter((t) => t.marcaId !== id);
       const atual = s.marcaId === id;
@@ -818,7 +837,7 @@ export function App() {
     }
 
     if (usarBriefing) {
-      setTrabalhando('design');
+      setTrabalhando('design', tid);
       try {
         const imagens = anexos.filter((a) => a.tipo === 'imagem' && a.previewUrl);
         const botDesign = estado.bots.find((x) => x.id === 'design')!;
@@ -900,7 +919,7 @@ export function App() {
       aplicarResposta(tid, { mensagem: msgBot('design', 'Abra um post na Tela primeiro para eu montar a arte final em PSD no PhotoCraft.') }, pecaDoBot);
       return;
     }
-    setTrabalhando(b);
+    setTrabalhando(b, tid);
     const passos = ['Lendo o pedido', ...(r.mensagem.passos ?? []).map((x) => x.rotulo)];
     if (r.logos?.length) {
       setPassosVivos(passos);
@@ -1178,7 +1197,7 @@ ${res.obs}` : ''}`
 
   /** Estratégia, Tráfego e Social Media reais (Claude Opus 5.5 + cérebro + pesquisa). */
   const rodarEspecialista = async (tid: string, b: 'estrategia' | 'trafego' | 'social', pedido: string, documentos: Arquivo[], hist: Mensagem[]) => {
-    setTrabalhando(b);
+    setTrabalhando(b, tid);
     try {
       // Documento V4 (check-in/briefing) aberto não vira versão de entrega do especialista.
       const cVis = pecaVisivel?.versoes.find((v) => v.n === pecaVisivel.ativa)?.conteudo;
@@ -1220,7 +1239,7 @@ ${res.obs}` : ''}`
 
   /** Check-in mensal/quinzenal ou Briefing padrão V4 Borges&Co. (com atualização por relatório/dados). */
   const rodarDocumentoV4 = async (tid: string, b: BotId, tipo: TipoDocV4, pedido: string, documentos: Arquivo[], hist: Mensagem[]) => {
-    setTrabalhando(b);
+    setTrabalhando(b, tid);
     try {
       // Só vira nova versão de um documento do MESMO tipo (check-in atualiza check-in). Plano da semana ou
       // briefing aberto não recebe o check-in como v2: sai documento novo.
@@ -1280,7 +1299,7 @@ ${res.obs}` : ''}`
     streamAbortRef.current?.abort();
     const ac = new AbortController();
     streamAbortRef.current = ac;
-    setTrabalhando(botAlvo);
+    setTrabalhando(botAlvo, tid);
     setPassosVivos(['Conectando ao agente...']);
     setStreamingMsg({ tid, botId: botAlvo, texto: '', passos: [] });
 
@@ -1297,7 +1316,6 @@ ${res.obs}` : ''}`
     let pastaPendente: Mensagem['escolhaPasta'];
     const galerias: NonNullable<Mensagem['galerias']> = [];
     const equipes: NonNullable<Mensagem['equipes']> = [];
-    const avisosMotor: string[] = [];
     // Imagens desta mensagem em boa resolução para o agente enxergar.
     const imagensAgente = (
       await Promise.all(
@@ -1343,13 +1361,6 @@ ${res.obs}` : ''}`
             setStreamingMsg((s) => (s ? { ...s, texto: s.texto + delta } : s));
           },
           onAcao: (ev) => {
-            if (ev.tipo === 'troca_motor') {
-              // A IA anterior caiu no meio: descarta o texto parcial dela; a próxima recomeça a resposta.
-              if (ev.payload?.aviso) avisosMotor.push(String(ev.payload.aviso));
-              textoFinal = '';
-              setStreamingMsg((s) => (s ? { ...s, texto: '', aviso: avisosMotor.join(' ') } : s));
-              return;
-            }
             if (ev.tipo === 'pergunta' && Array.isArray(ev.payload?.opcoes)) {
               perguntaPendente = { texto: String(ev.payload.pergunta ?? ''), opcoes: ev.payload.opcoes.map(String).slice(0, 6) };
               return;
@@ -1399,7 +1410,7 @@ ${res.obs}` : ''}`
                 const n = pecaRef.versoes.length + 1;
                 const versaoNova = { n, hora: hora(), nota: 'Ajuste (agente)', conteudo: novoPost };
                 pecaRef = { ...pecaRef, ativa: n, versoes: [...pecaRef.versoes, versaoNova] };
-                setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => (p.id === pecaId ? { ...p, ativa: n, versoes: [...p.versoes, versaoNova] } : p)) }));
+                setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => (p.id === pecaId ? { ...p, ativa: n, versaoVista: undefined, status: 'esperando', versoes: [...p.versoes, versaoNova] } : p)) }));
               }
               setPainelAberto(true);
               setAba('tela');
@@ -1410,17 +1421,17 @@ ${res.obs}` : ''}`
               const versaoFoto = { n, hora: hora(), nota: 'Foto gerada', conteudo: comFotoPost };
               pecaRef = { ...pecaRef, ativa: n, versoes: [...pecaRef.versoes, versaoFoto] };
               const pid = pecaRef.id;
-              setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => (p.id === pid ? { ...p, ativa: n, versoes: [...p.versoes, versaoFoto] } : p)) }));
+              setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => (p.id === pid ? { ...p, ativa: n, versaoVista: undefined, status: 'esperando', versoes: [...p.versoes, versaoFoto] } : p)) }));
               setPainelAberto(true);
               setAba('tela');
             } else if (ev.tipo === 'produzir_psd' && ev.payload?.pngUrl && pecaRef && conteudoRef?.tipo === 'post') {
               const n = pecaRef.versoes.length + 1;
               const conteudoPsd: ConteudoPost = { ...conteudoRef, renderUrl: ev.payload.pngUrl, psdUrl: ev.payload.psdUrl, pastaSaida: ev.payload.pasta };
               conteudoRef = conteudoPsd;
-              const versaoPsd = { n, hora: hora(), nota: 'Arte final (PhotoCraft PSD)', conteudo: conteudoPsd };
+              const versaoPsd = { n, hora: hora(), nota: conteudoPsd.psdUrl ? 'PhotoCraft (PNG + PSD para revisão)' : 'PhotoCraft (prévia PNG; sem PSD)', conteudo: conteudoPsd };
               pecaRef = { ...pecaRef, ativa: n, versoes: [...pecaRef.versoes, versaoPsd] };
               const pid = pecaRef.id;
-              setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => (p.id === pid ? { ...p, ativa: n, versoes: [...p.versoes, versaoPsd] } : p)) }));
+              setEstado((s) => ({ ...s, pecas: s.pecas.map((p) => (p.id === pid ? { ...p, ativa: n, versaoVista: undefined, status: 'esperando', versoes: [...p.versoes, versaoPsd] } : p)) }));
               setPainelAberto(true);
               setAba('tela');
             } else if (ev.tipo === 'aprendizado' && ev.payload?.regra) {
@@ -1459,11 +1470,14 @@ ${res.obs}` : ''}`
     } catch (e) {
       if (!ac.signal.aborted) erroStream = e instanceof Error ? e.message : String(e);
     } finally {
-      setStreamingMsg(null);
-      setTrabalhando(null);
-      setPassosVivos([]);
-      if (streamAbortRef.current === ac) streamAbortRef.current = null;
+      if (streamAbortRef.current === ac) {
+        setStreamingMsg(null);
+        setTrabalhando(null);
+        setPassosVivos([]);
+        streamAbortRef.current = null;
+      }
     }
+    if (ac.signal.aborted) return;
 
     const interacao = {
       ...(perguntaPendente ? { pergunta: perguntaPendente } : {}),
@@ -1472,11 +1486,11 @@ ${res.obs}` : ''}`
       ...(pastaPendente ? { escolhaPasta: pastaPendente } : {}),
       ...(galerias.length ? { galerias } : {}),
       ...(equipes.length ? { equipes } : {}),
-      ...(avisosMotor.length ? { aviso: avisosMotor.join(' ') } : {}),
     };
-    tocar(erroStream && !textoFinal ? 'erro' : perguntaPendente || formularioPendente || pastaPendente || cartaoPendente ? 'pergunta' : 'resposta');
-    if (erroStream && !textoFinal) {
-      addMsg(tid, msgBot(botAlvo, `Não consegui responder agora (${erroStream}).`, interacao));
+    tocar(erroStream ? 'erro' : perguntaPendente || formularioPendente || pastaPendente || cartaoPendente ? 'pergunta' : 'resposta');
+    if (erroStream) {
+      const parcial = textoFinal.trim() ? `\n\nTrecho parcial, não concluído:\n${textoFinal.trim()}` : '';
+      addMsg(tid, msgBot(botAlvo, `Não concluí este envio. ${erroStream}${parcial}`, interacao));
     } else if (textoFinal.trim() || perguntaPendente || cartaoPendente || formularioPendente || pastaPendente || galerias.length || equipes.length) {
       const textoMsg = textoFinal.trim() || perguntaPendente?.texto || formularioPendente?.titulo || pastaPendente?.motivo || cartaoPendente?.motivo || (galerias.length || equipes.length ? '' : 'Preciso de uma informação sua para seguir.');
       addMsg(tid, msgBot(botAlvo, textoMsg, { passos: passosAcum.length ? passosAcum : undefined, ...interacao }));
@@ -1485,7 +1499,7 @@ ${res.obs}` : ''}`
 
   /** Produção da arte final em PSD editável + PNG pelo PhotoCraft CLI (Claude Opus 5.5). */
   const rodarProduzirPSD = async (tid: string, alvo: Peca, atual: ConteudoPost, pedido: string) => {
-    setTrabalhando('design');
+    setTrabalhando('design', tid);
     try {
       // Progresso real: o servidor conta cada passo do crítico e do diretor.
       const job = uid('job');
@@ -1502,9 +1516,9 @@ ${res.obs}` : ''}`
       const n = alvo.versoes.length + 1;
       const lista = (xs?: string[]) => (xs ?? []).filter(Boolean).map((x) => `• ${x}`).join('\n');
       aplicarResposta(tid, {
-        versao: { conteudo: { ...atual, renderUrl: res.pngUrl, psdUrl: res.psdUrl, pastaSaida: res.pasta }, nota: 'Arte final (PhotoCraft PSD)' },
+        versao: { conteudo: { ...atual, renderUrl: res.pngUrl, psdUrl: res.psdUrl, pastaSaida: res.pasta }, nota: res.psdUrl ? 'PhotoCraft (PNG + PSD para revisão)' : 'PhotoCraft (prévia PNG; sem PSD)' },
         mensagem: msgBot('design', [
-          `(v${n}) Arte final pronta no PhotoCraft (PNG + PSD editável em camadas). Já está na Tela.`,
+          res.psdUrl ? `(v${n}) PNG e PSD na Tela. Reabra o PSD no editor e confira as camadas antes de entregar.` : `(v${n}) Só consegui gerar a prévia PNG. O PSD continua pendente.`,
           res.agente ? `Crítico: nota ${res.agente.nota}/10${res.agente.aprovada ? ' (aprovada)' : ' (abaixo de 8, entreguei a melhor tentativa)'} · versão escolhida: v${res.agente.versao}` : '',
           res.agente?.trilha.length ? `Caminho que o diretor escolheu:\n${lista(res.agente.trilha)}` : '',
           res.agente?.restam.length && !res.agente.aprovada ? `O crítico ainda vê:\n${lista(res.agente.restam)}` : '',
@@ -1512,10 +1526,10 @@ ${res.obs}` : ''}`
           res.pendencias?.length ? `Falta conferir:\n${lista(res.pendencias)}` : '',
           res.pasta ? `Pasta: \`${res.pasta}\`` : '',
         ].filter(Boolean).join('\n\n'), {
-          passos: [{ ferramenta: 'photocraft', rotulo: 'PSD em camadas + PNG auditado' }],
+          passos: [{ ferramenta: 'photocraft', rotulo: res.psdUrl ? 'PNG e PSD para revisão no editor' : 'Só PNG de prévia; PSD pendente' }],
           anexos: [{ id: uid('f'), nome: 'arte-final.png', tipo: 'imagem', url: res.pngUrl, previewUrl: res.pngUrl }],
           versao: n,
-          sugestoes: ['Aprovar', 'Gerar outra variação'],
+          sugestoes: res.psdUrl ? ['Aprovar', 'Gerar outra variação'] : ['Gerar outra variação'],
         }),
       }, alvo);
     } finally {
@@ -1525,7 +1539,7 @@ ${res.obs}` : ''}`
 
   const rodarEstudoPasta = async (tid: string, pasta: string, texto: string) => {
     const msg = (t: string, extra: Partial<Mensagem> = {}): Resposta => ({ mensagem: { id: uid('m'), autor: 'bot', botId: 'design', hora: hora(), texto: t, ...extra } as Mensagem });
-    setTrabalhando('design');
+    setTrabalhando('design', tid);
     setPassosVivos(['Procurando PSDs e criativos na pasta']);
     const lista = await fetch(`/api/listar-criativos?pasta=${encodeURIComponent(pasta)}`).then((x) => x.json()).catch(() => ({ erro: 'o servidor local não está rodando' }));
     if (!lista.arquivos?.length) {
@@ -1556,7 +1570,7 @@ ${res.obs}` : ''}`
    * Para cada cliente (vários de uma vez): cria a marca → lê a pasta (logo, paleta, fontes) → estuda os criativos → vira modelo.
    */
   const rodarCadastroClientes = async (tid: string, clientes: ClienteNovo[], texto: string) => {
-    setTrabalhando('coordenacao');
+    setTrabalhando('coordenacao', tid);
     const relatorio: string[] = [];
     const ids = new Set(estado.marcas.map((m) => m.id));
     try {
@@ -1675,7 +1689,7 @@ ${res.obs}` : ''}`
   /** Recusou: mesma peça, versão nova pensada do zero, com o motivo tratado como defeito a corrigir. */
   const rodarRecusa = async (texto: string, textoVisivel: string, alvo: Peca, atual: ConteudoPost, motivo: string, documentos: Arquivo[]) => {
     const tid = garantirThread(textoVisivel, 'design');
-    setTrabalhando('design');
+    setTrabalhando('design', tid);
     try {
       const vRecusada = alvo.ativa;
       const copy = atual.copyFixa ? { titulo: atual.titulo, sub: atual.sub, cta: atual.cta } : undefined;
@@ -1814,8 +1828,10 @@ ${res.obs}` : ''}`
 
   const editarConteudo = (c: Conteudo) => {
     if (!peca) return;
-    mudarPeca(peca.id, (p) => ({ ...p, versoes: p.versoes.map((v) => (v.n === versao ? { ...v, conteudo: c } : v)) }));
-    avisar(`Salvo na v${versao}`);
+    if (trabalhando && !ocupadoFora) return avisar('Aguarde o fim da geração antes de editar.');
+    const atualizada = editarVersao(peca, versao, c, estado.portal ?? [], hora());
+    mudarPeca(peca.id, () => atualizada);
+    avisar('Salvo na v' + atualizada.ativa);
   };
 
   const usarEstudo = (id: string) => {
@@ -1836,8 +1852,9 @@ ${res.obs}` : ''}`
 
   const aprovar = () => {
     if (!peca || !thread) return;
+    if (trabalhando && !ocupadoFora) return avisar('Aguarde o fim da geração antes de aprovar.');
     mudarPeca(peca.id, (p) => ({ ...p, status: 'aprovada', ativa: versao }));
-    addMsg(thread.id, { id: uid('m'), autor: 'bot', botId: thread.botId, hora: hora(), texto: `${peca.titulo} v${versao} aprovada. Saiu da caixa de entrada.`, sugestoes: ['Gerar arquivo final', 'Próxima peça'] });
+    addMsg(thread.id, { id: uid('m'), autor: 'bot', botId: thread.botId, hora: hora(), texto: `${peca.titulo} v${versao} aprovada pela equipe. Nada foi enviado ou publicado.`, sugestoes: ['Gerar arquivo final', 'Próxima peça'] });
     avisar(`v${versao} aprovada`);
   };
 
@@ -1857,18 +1874,19 @@ ${res.obs}` : ''}`
 
   /* ---------- Portal do cliente: aprovação e ajuste voltam para a conversa da peça ---------- */
   const retornoPortal = (pc: Peca, tipo: RetornoPortal['tipo'], texto?: string) => {
-    const r: RetornoPortal = { id: uid('r'), pecaId: pc.id, tipo, texto, hora: hora() };
+    if (pc.status !== 'aprovada' || !pc.versoes.some((v) => v.n === pc.ativa)) return;
+    const r: RetornoPortal = { id: uid('r'), pecaId: pc.id, versao: pc.ativa, tipo, texto, hora: hora() };
     const nomeM = estado.marcas.find((m) => m.id === pc.marcaId)?.nome ?? 'O cliente';
     const msg: Mensagem = tipo === 'aprovou'
-      ? { id: uid('m'), autor: 'bot', botId: 'coordenacao', hora: hora(), texto: `${nomeM} aprovou "${pc.titulo}" pelo portal. Pode seguir para publicação.`, pecaId: pc.id, versao: pc.ativa }
-      : { id: uid('m'), autor: 'bot', botId: 'coordenacao', hora: hora(), texto: `${nomeM} pediu ajuste em "${pc.titulo}" pelo portal: "${texto}". Passei para ${estado.bots.find((b) => b.id === pc.botId)?.nome}.`, pecaId: pc.id, versao: pc.ativa, sugestoes: [`Faz o ajuste: ${texto}`] };
+      ? { id: uid('m'), autor: 'bot', botId: 'coordenacao', hora: hora(), texto: `Prévia de ${nomeM}: aceite registrado para "${pc.titulo}" v${pc.ativa}. Este registro não autoriza publicação.`, pecaId: pc.id, versao: pc.ativa }
+      : { id: uid('m'), autor: 'bot', botId: 'coordenacao', hora: hora(), texto: `Prévia de ${nomeM}: ajuste solicitado em "${pc.titulo}" v${pc.ativa}: "${texto}".`, pecaId: pc.id, versao: pc.ativa, sugestoes: [`Faz o ajuste: ${texto}`] };
     setEstado((s) => ({
       ...s,
       portal: [...(s.portal ?? []), r],
       pecas: tipo === 'ajuste' ? s.pecas.map((x) => (x.id === pc.id ? { ...x, status: 'esperando' } : x)) : s.pecas,
       threads: s.threads.map((t) => (t.id === pc.threadId ? { ...t, mensagens: [...t.mensagens, msg], atualizado: Date.now() } : t)),
     }));
-    avisar(tipo === 'aprovou' ? 'Aprovação registrada' : 'Pedido de ajuste enviado ao time');
+    avisar(tipo === 'aprovou' ? 'Aprovação registrada' : 'Pedido de ajuste registrado');
   };
 
   if (portalPublico) {
@@ -1883,18 +1901,21 @@ ${res.obs}` : ''}`
 
   return (
     <div className={`app ${sideMobile ? 'side-aberta' : ''} ${painelAberto && vista === 'chat' ? 'com-painel' : ''}`}>
-      <Sidebar
+      {vista !== 'central' && <Sidebar
         estado={estado}
         marca={marca}
         vista={vista}
-        trabalhando={trabalhando}
+        trabalhando={ocupadoFora ? null : trabalhando}
         esperando={esperando}
         onMarca={(id) => {
+          sairDoDossie();
+          setOnboarding(false);
           const t = estado.threads.filter((x) => x.marcaId === id).sort((a, b) => b.atualizado - a.atualizado)[0];
           setEstado((s) => ({ ...s, marcaId: id, threadId: t?.id ?? null }));
           setVista('chat');
         }}
         onNovaMarca={() => {
+          sairDoDossie();
           setOnboarding(true);
           setHomeBot('coordenacao');
           setEstado((s) => ({ ...s, threadId: null }));
@@ -1908,6 +1929,7 @@ ${res.obs}` : ''}`
           const t = estado.threads.find((x) => x.id === id);
           const n = estado.pecas.filter((x) => x.threadId === id).length;
           if (!t || !window.confirm(`Apagar a conversa "${t.titulo}"${n ? ` e ${n} peça${n > 1 ? 's' : ''} dela` : ''}? Não dá para desfazer.`)) return;
+          rascunhos.current.delete(JSON.stringify([t.marcaId, id, false]));
           setEstado((s) => ({ ...s, threads: s.threads.filter((x) => x.id !== id), pecas: s.pecas.filter((x) => x.threadId !== id), threadId: s.threadId === id ? null : s.threadId }));
           avisar('Conversa apagada');
         }}
@@ -1923,7 +1945,7 @@ ${res.obs}` : ''}`
         onSkin={() => setEstado((s) => ({ ...s, skin: s.skin === 'midnight' ? 'daylight' : 'midnight' }))}
         onConfig={() => setConfig(true)}
         nomeUsuario={perfil.nome}
-      />
+      />}
       {config && (
         <Configuracoes
           estado={estadoComConexoes}
@@ -1940,6 +1962,13 @@ ${res.obs}` : ''}`
       )}
       {sideMobile && <div className="veu-mobile" onClick={() => setSideMobile(false)} />}
 
+      {vista === 'central' && <Central estado={estado} marca={marca}
+        atividade={trabalho && { marcaId:trabalho.marcaId,tid:trabalho.tid,
+          equipes:streamingMsg && streamingMsg.tid===trabalho.tid ? streamingMsg.equipes : undefined,
+          etapa:streamingMsg && streamingMsg.tid===trabalho.tid ? streamingMsg.passos[streamingMsg.passos.length-1]?.rotulo : undefined }}
+        onCliente={id=>{setEstado(s=>({...s, marcaId:id,threadId:null}));setOnboarding(false);}}
+        onNova={()=>novaThread()} onContexto={()=>setVista('chat')}
+        onCampanha={(tid,id,conversa)=>{abrirThread(tid);if(id)mudarThread(tid,t=>({...t,pecaId:id}));setAba('campanha');setPainelAberto(!conversa);}}/>}
       {vista === 'cronograma' && (
         <Cronograma estado={estado} marca={marca} externas={tarefasOrg.map((t) => ({ id: t.id, titulo: t.titulo, prazo: t.prazo, bot: agenteDaTarefa(t).bot, marcaId: marcaDaTarefa(t, estado.marcas)?.id ?? 'livre', abrir: () => abrirTarefa(t) }))} onSalvar={(itens: ItemCrono[]) => setEstado((s) => ({ ...s, cronograma: itens }))} onAbrirPeca={(id) => { setVista('chat'); abrirPeca(id); }} onMenuMobile={() => setSideMobile(true)} />
       )}
@@ -1987,19 +2016,22 @@ ${res.obs}` : ''}`
           onMenuMobile={() => setSideMobile(true)}
           org={{ tarefas: tarefasOrg, fonte: fonteOrg, carregando: carregandoOrg, recarregar: puxarTarefas, abrir: abrirTarefa, nomeMarca: (t) => marcaDaTarefa(t, estado.marcas)?.nome }}
           atualizarConexoes={conexoes.atualizar}
-          onReset={() => { if (confirm('Apagar tudo e voltar aos dados de exemplo?')) { localStorage.removeItem(STORAGE_KEY); setEstado(SEED); setVista('chat'); } }}
+          onReset={() => { if (confirm('Apagar tudo e voltar aos dados de exemplo?')) { rascunhos.current.clear(); localStorage.removeItem(STORAGE_KEY); setEstado(SEED); setVista('chat'); } }}
         />
       )}
       {vista === 'chat' && (
         <>
           <Chat
+            key={`chat:${escopoConversa}`}
+            ocupadoFora={ocupadoFora}
+            memoria={onboarding ? undefined : { chave: escopoConversa, itens: rascunhos.current }}
             marca={marca}
             bots={estado.bots}
             bot={bot}
             thread={thread}
-            pecas={estado.pecas}
+            pecas={estado.pecas.filter((p) => p.marcaId === marca.id)}
             trabalhando={!!trabalhando}
-            passosVivos={passosVivos}
+            passosVivos={ocupadoFora ? [] : passosVivos}
             streaming={streamingMsg && streamingMsg.tid === thread?.id ? streamingMsg : null}
             painelAberto={painelAberto}
             onboarding={onboarding}
@@ -2015,20 +2047,23 @@ ${res.obs}` : ''}`
             onNovaThread={() => novaThread()}
             onMenuMobile={() => setSideMobile(true)}
             onThread={abrirThread}
-            tarefas={tarefasOrg.filter((t) => !vistasOrg.includes(t.id)).slice(0, 3).map((t) => ({ texto: `Fazer ${agenteDaTarefa(t).acao} da tarefa "${t.titulo.slice(0, 40)}" (${t.cliente})?`, abrir: () => abrirTarefa(t) }))}
+            tarefas={tarefasOrg.filter((t) => !vistasOrg.includes(t.id) && (marca.id === 'livre' || marcaDaTarefa(t, estado.marcas)?.id === marca.id)).slice(0, 3).map((t) => ({ texto: `Fazer ${agenteDaTarefa(t).acao} da tarefa "${t.titulo.slice(0, 40)}" (${t.cliente})?`, abrir: () => abrirTarefa(t) }))}
             onAba={(a) => { setAba(a); setPainelAberto(true); }}
+            onCentral={()=>{setVista('central');setSideMobile(false)}}
             onPortal={() => setVista('portal')}
             onCronograma={() => setVista('cronograma')}
           />
           {painelAberto && (
             <Panel
+              key={`painel:${escopoConversa}`}
               aba={aba}
+              thread={thread} retornos={estado.portal} onAbrirVersao={abrirPeca}
               marca={marca}
               bots={estado.bots}
               bot={bot}
               peca={peca}
               versao={versao}
-              pecas={estado.pecas}
+              pecas={estado.pecas.filter((p) => p.marcaId === marca.id)}
               largura={estado.painel}
               onAba={setAba}
               onVersao={(n) => peca && mudarPeca(peca.id, (x) => ({ ...x, versaoVista: n }))}

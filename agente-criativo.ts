@@ -26,6 +26,7 @@ export type CtxAgente = {
   formato: string;
   copy: unknown;
   pedido?: string;
+  contratoCriativo?: string; // mesmo contrato compacto que orientou a montagem
   regras: string; // regras duras + lições + modelo da marca
   temFoto: boolean;
   dossie?: string; // histórico e decisões da conversa (fim do telefone sem fio)
@@ -163,6 +164,8 @@ export function recomendar(critica: Critica, passos: Passo[], fotosGeradas: numb
 /** O diretor (Opus) escreve a DIREÇÃO concreta da ação recomendada; só desvia com motivo forte e dentro das regras. */
 async function dirigir(ctx: CtxAgente, critica: Critica, passos: Passo[], rec: ReturnType<typeof recomendar>, fotosGeradas: number) {
   const prompt = `Você é o DIRETOR de criação. Uma peça foi montada e criticada.
+${ctx.contratoCriativo ?? ''}
+A correção pontual deve nomear a camada-alvo e preservar as outras; se uma mudança de composição for necessária, não a apresente como ajuste pontual.
 ${ctx.dossie ? `\n${ctx.dossie}\n` : ''}
 Crítica: nota ${critica.nota}/10 — ${critica.resumo}
 Defeitos por camada: ${JSON.stringify(critica.problemas)}

@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ChevronLeft, KeyRound, LogIn, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { Bot } from '../types';
+import { EvidenciasConexao, type ResumoDeConexao } from './EvidenciasConexao';
 import { MausAvatar } from './MausAvatar';
 
 export type Provedor = 'antigravity' | 'claude' | 'claude-api' | 'chatgpt' | 'openai-api' | 'gemini' | 'gemini-api' | 'grok' | 'kimi' | 'openrouter';
@@ -20,6 +21,8 @@ export interface ContaIA {
   aguardandoLogin?: boolean;
   verificandoModelo?: boolean;
   avisoConexao?: string;
+  status?: string;
+  evidencias?: ResumoDeConexao;
   chaveFinal?: string;
   ultimoUso?: string;
   ultimoLimite?: string;
@@ -98,9 +101,10 @@ export function situacao(c: ContaIA): { txt: string; cls: string } {
   if (!c.ativa) return { txt: 'Pausada', cls: 'st-falta' };
   if (c.aguardandoLogin) return { txt: 'Aguardando login', cls: 'st-limite' };
   if (c.verificandoModelo) return { txt: 'Testando modelo', cls: 'st-limite' };
+  if (c.status === 'limite-relatado') return { txt: `Limite sinalizado ${quando(c.ultimoLimite)}`, cls: 'st-limite' };
   if (c.logada && c.avisoConexao) return { txt: 'Modelo sem resposta', cls: 'st-falta' };
   if (!c.logada) return { txt: PROVEDORES[c.provedor]?.via === 'chave' ? 'Falta a chave' : 'Falta entrar', cls: 'st-falta' };
-  if (c.ultimoLimite && c.ultimoLimite > (c.ultimoUso ?? '') && Date.now() - new Date(c.ultimoLimite).getTime() < 5 * 3600_000) return { txt: `Bateu o limite ${quando(c.ultimoLimite)}`, cls: 'st-limite' };
+
   return c.verificada ? { txt: 'Pronta', cls: 'st-conectada' } : { txt: 'Sem verificação', cls: 'st-falta' };
 }
 
@@ -207,14 +211,20 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
     void reordenar(novaLista.map((x) => x.id));
   };
 
-  const verificarNovamente = async () => {
+  const [resultadoTeste, setResultadoTeste] = useState('');
+  const verificarNovamente = async (c?: ContaIA) => {
+    const paga = !!c && PROVEDORES[c.provedor]?.via === 'chave';
+    if (paga && !window.confirm(`Testar ${c!.apelido}? O Pauta enviará apenas um pedido curto de teste à API. Pode haver cobrança; o preço não foi informado.`)) return;
+    setResultadoTeste('');
     setVerificando(true);
     setErroAcao('');
     try {
       const res = await fetch('/api/contas/verificar', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c ? { id: c.id, confirmarUso: paga } : {}),
       });
-      if (!res.ok) throw new Error();
+      const resposta = await res.json();
+      if (!res.ok || resposta.erro) throw new Error();
+      setResultadoTeste(resposta.iniciados ? 'Teste solicitado. Acompanhe o resultado na conta.' : 'Nenhum login local disponível para testar.');
       await carregar();
     } catch {
       setErroAcao('Não consegui verificar as conexões. Tente novamente.');
@@ -291,7 +301,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
         <span>Provedores</span>
         <div className="omb-sec-acoes">
           <button type="button" className="omb-link-btn" disabled={verificando || contas.some((c) => c.verificandoModelo)} onClick={() => void verificarNovamente()}>
-            <RefreshCw size={12} className={verificando ? 'girando' : ''} /> Verificar novamente
+            <RefreshCw size={12} className={verificando ? 'girando' : ''} /> Testar logins locais
           </button>
           <button type="button" className="omb-pill-btn" onClick={() => setNova(true)}>
             <Plus size={13} /> Adicionar conta
@@ -299,6 +309,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
         </div>
       </div>
 
+      {resultadoTeste && <p className="muted" role="status">{resultadoTeste}</p>}
       {(erroAcao || erro) && <p className="muted" role="alert">{erroAcao || erro}</p>}
 
       <div className="omb-card">
@@ -324,7 +335,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                     <i className={`omb-dot ${pronta ? 'ok' : st.cls === 'st-limite' ? 'warn' : 'off'}`} />
                     {st.txt}
                     {' · '}
-                    {c.modelo || (c.provedor === 'claude' || c.provedor === 'claude-api' ? 'Claude Opus 5.5' : c.provedor === 'antigravity' ? 'Gemini 4 Hydrogen' : PROVEDORES[c.provedor]?.nome)}
+                    {c.modelo || c.modeloChat || 'Modelo padrão da conexão'}
                     {c.tipo === 'api' && c.chaveFinal ? ` · ${c.chaveFinal}` : ''}
                   </small>
                   {c.avisoConexao && <small role="status">{c.avisoConexao}</small>}
@@ -335,7 +346,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                     className="icone mini"
                     disabled={idx === 0}
                     onClick={() => mover(c, -1)}
-                    aria-label="Subir na fila"
+                    aria-label={'Aumentar prioridade de ' + c.apelido}
                     title="Subir prioridade"
                   >
                     <ArrowUp size={13} />
@@ -345,7 +356,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
                     className="icone mini"
                     disabled={idx === contas.length - 1}
                     onClick={() => mover(c, 1)}
-                    aria-label="Descer na fila"
+                    aria-label={'Diminuir prioridade de ' + c.apelido}
                     title="Descer prioridade"
                   >
                     <ArrowDown size={13} />
@@ -367,6 +378,9 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
 
               {aberta && (
                 <div className="omb-row-drawer">
+                  <EvidenciasConexao evidencias={c.evidencias} />
+                  <button type="button" className="omb-link-btn" disabled={!c.logada || !c.ativa || verificando || c.verificandoModelo}
+                    onClick={() => void verificarNovamente(c)}>Testar esta conta{PROVEDORES[c.provedor]?.via === 'chave' ? ' (pode cobrar)' : ' (consome uso do plano)'}</button>
                   <div className="omb-drawer-grid">
                     <label>
                       <span>Nome da conta</span>
@@ -517,7 +531,7 @@ export function ContasIA({ bots, busca = '' }: { bots: Bot[]; busca?: string }) 
       </div>
 
       <p className="muted contas-nota" style={{ marginTop: 8 }}>
-        O agente usa sempre a conta #1 ativa e pronta. Use as setas ↑ ↓ para trocar a prioridade ou clique em Gerenciar.
+        A primeira conta habilitada para o agente tem prioridade. Em caso de limite ou falha, o pedido para. Você pode reconectar a conta, aguardar ou autorizar uma API para um novo envio.
       </p>
 
       {nova && dados && (

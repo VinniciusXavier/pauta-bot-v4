@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { escreverMapa, garantirCofre } from './cerebro-plugin';
 import { PASTA_CEREBRO } from './runtime-config';
+import { randomUUID } from 'node:crypto';
+import { chaveEscopo, comporBriefing, type BriefingFluxo } from './sessao-fluxo';
 
 export interface MensagemDossie {
   autor: 'voce' | 'bot';
@@ -31,6 +33,7 @@ export interface DossieSessao {
   eventos: EventoDossie[];
   pecaAtual?: Record<string, unknown>;
   briefingResumo?: string;
+  briefingFluxo?: BriefingFluxo;
 }
 
 const slug = (s: string) =>
@@ -43,19 +46,24 @@ const slug = (s: string) =>
     .slice(0, 64) || 'padrao';
 
 function arquivoDossie(marcaId: string, threadId: string): string {
-  const dir = path.join(PASTA_CEREBRO, slug(marcaId || 'livre'), 'sessoes');
-  fs.mkdirSync(dir, { recursive: true });
-  return path.join(dir, `${slug(threadId || 'padrao')}.json`);
+  // Não reutilizar slug: nomes acentuados, homônimos e IDs longos podiam colidir.
+  return path.join(PASTA_CEREBRO, 'sessoes-v2', chaveEscopo(marcaId || 'livre', threadId || 'padrao') + '.json');
 }
 
 export function carregarDossie(marcaId: string, threadId: string, botId = 'coordenacao'): DossieSessao {
   const arq = arquivoDossie(marcaId, threadId);
-  try {
-    if (fs.existsSync(arq)) {
-      const j = JSON.parse(fs.readFileSync(arq, 'utf8'));
-      if (j && typeof j === 'object') return j as DossieSessao;
+  const legado = path.join(PASTA_CEREBRO, slug(marcaId || 'livre'), 'sessoes', slug(threadId || 'padrao') + '.json');
+  const caminho = fs.existsSync(arq) ? arq : legado;
+  if (fs.existsSync(caminho)) {
+    let j: DossieSessao;
+    try { j = JSON.parse(fs.readFileSync(caminho, 'utf8')); }
+    catch { throw new Error('Dossiê ilegível. A versão existente foi preservada.'); }
+    if (j?.id === (threadId || 'padrao') && j?.marcaId === (marcaId || 'livre')) {
+      if (!Array.isArray(j.mensagens) || !Array.isArray(j.eventos)) throw new Error('Dossiê inválido. A versão existente foi preservada.');
+      return j;
     }
-  } catch { /* recria */ }
+    if (caminho === arq) throw new Error('O dossiê não pertence a esta conversa. Não foi alterado.');
+  }
   const agora = new Date().toISOString();
   return {
     id: threadId || 'padrao',
@@ -72,7 +80,20 @@ function salvarDossie(d: DossieSessao) {
   d.atualizadoEm = new Date().toISOString();
   d.mensagens = d.mensagens.slice(-30);
   d.eventos = d.eventos.slice(-40);
-  fs.writeFileSync(arquivoDossie(d.marcaId, d.id), JSON.stringify(d, null, 2));
+  const arq = arquivoDossie(d.marcaId, d.id);
+  fs.mkdirSync(path.dirname(arq), {recursive:true});
+  const temp = arq + '.' + randomUUID() + '.tmp';
+  try {
+    fs.writeFileSync(temp, JSON.stringify(d, null, 2), { mode: 0o600 });
+    fs.renameSync(temp, arq);
+  } finally { fs.rmSync(temp, { force: true }); }
+}
+
+export function fixarBriefingDoTurno(marcaId: string, threadId: string, botId: string, texto: string, docs: unknown, historico: unknown) {
+  const d = carregarDossie(marcaId, threadId, botId);
+  d.briefingFluxo = comporBriefing(d.briefingFluxo, texto, docs, historico);
+  salvarDossie(d);
+  return d.briefingFluxo;
 }
 
 export function registrarMensagemDossie(
@@ -137,8 +158,6 @@ export function sincronizarHistoricoDossie(
 
 export function formatarDossieParaPrompt(marcaId: string, threadId?: string, maxChars = 4500): string {
   if (!threadId) return '';
-  const arq = arquivoDossie(marcaId, threadId);
-  if (!fs.existsSync(arq)) return '';
   const d = carregarDossie(marcaId, threadId);
   const blocos: string[] = [];
 

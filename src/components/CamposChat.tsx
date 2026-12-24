@@ -1,3 +1,4 @@
+import { estadosEquipe } from '../lib/central';
 /**
  * Campos interativos que o agente põe no meio da conversa:
  * - Formulário: perguntas em sequência, você vai clicando e ele segue.
@@ -211,7 +212,7 @@ export function EquipeCard({ eq, vivo = false }: { eq: Equipe; vivo?: boolean })
     const t = window.setInterval(() => setAgora(Date.now()), 1000);
     return () => window.clearInterval(t);
   }, [vivo, ativos]);
-  const prontos = eq.membros.filter((m) => m.estado === 'pronto').length;
+  const recebidos = eq.membros.filter((m) => ['revisao', 'pronto'].includes(m.estado)).length;
   const total = eq.membros.length;
 
   const estado = (m: MembroEquipe) => {
@@ -219,23 +220,23 @@ export function EquipeCard({ eq, vivo = false }: { eq: Equipe; vivo?: boolean })
     if (!vivo && (m.estado === 'trabalhando' || m.estado === 'fila')) return 'parou';
     return m.estado;
   };
-  const legenda: Record<string, string> = { fila: 'Na fila', trabalhando: 'Trabalhando', pronto: 'Pronto', falhou: 'Falhou', parou: 'Interrompido' };
+  const legenda: Record<string, string> = { ...estadosEquipe, parou: 'Interrompido' };
 
   return (
     <div className="equipe-chat" role="group" aria-label="Equipe de agentes">
       <div className="equipe-topo">
         <Users size={15} />
         <b>{eq.objetivo ?? `Equipe de ${total}`}</b>
-        <span className="equipe-conta">{prontos}/{total} prontos</span>
+        <span className="equipe-conta">{recebidos}/{total} retornos</span>
       </div>
-      <div className="equipe-barra" aria-hidden><i style={{ width: `${(prontos / Math.max(1, total)) * 100}%` }} /></div>
+      <div className="equipe-barra" aria-hidden><i style={{ width: `${(recebidos / Math.max(1, total)) * 100}%` }} /></div>
       <ul>
         {eq.membros.map((m) => {
           const e = estado(m);
           const dur = m.inicio ? (m.fim || (vivo ? agora : m.inicio)) - m.inicio : 0;
           return (
             <li key={m.id} className={`membro m-${e}`}>
-              <span className="membro-ponto" aria-hidden>{e === 'pronto' ? <Check size={11} /> : e === 'falhou' ? <AlertTriangle size={11} /> : null}</span>
+              <span className="membro-ponto" aria-hidden>{e === 'pronto' ? <Check size={11} /> : ['falhou', 'bloqueado', 'cancelado'].includes(e) ? <AlertTriangle size={11} /> : null}</span>
               <div className="membro-txt">
                 <div><em>{m.especialista}</em><b>{m.titulo}</b></div>
                 <small>

@@ -1,0 +1,6 @@
+{
+  "marca": {"id":"piloto-ficticio","nome":"Oficina da Margem","sigla":"OM","segmento":"Cultura","publico":"Bairro fictício","paleta":[{"hex":"#172C35","nome":"Tinta"},{"hex":"#FFF1D6","nome":"Papel"},{"hex":"#F5BB69","nome":"Luz"}],"fonteTitulo":"DejaVu Serif","fonteCorpo":"DejaVu Sans","tom":"editorial","regras":[],"arquivos":[],"aprendizados":[],"estudos":[]},
+  "post": {"tipo":"post","titulo":"Mostra Frequência","sub":"Sessão de cinema independente","selo":"","cta":"Reserve seu lugar","informacao":"","itens":["Sábado, 19h"],"legal":"","formato":"4x5","fundo":"#172C35","tinta":"#FFF1D6","acento":"#F5BB69","alinhar":"topo","escala":1,"foto":"","semLogo":true,"layout":"editorial"},
+  "original":"MOSTRA FREQUÊNCIA | BRIEFING FICTÍCIO. Mostra Frequência. Sessão de cinema independente. Sábado, 19h. Reserve seu lugar. Não acrescentar local, preço, link ou patrocinador. Nota interna: ensaio da equipe.",
+  "obrigatorios":["Sessão de cinema independente","Sábado, 19h"]
+}

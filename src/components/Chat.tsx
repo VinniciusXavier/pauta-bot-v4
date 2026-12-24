@@ -1,5 +1,6 @@
 import {
   ArrowUp,
+  PanelLeft,
   AudioLines,
   CalendarDays,
   ChevronRight,
@@ -30,7 +31,7 @@ import {
   ImageOff,
 } from 'lucide-react';
 import { imagemDireto, mudarImagemDireto } from '../lib/motores';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { arquivoDeLink, lerArquivo } from '../lib/arquivos';
 import { uid } from '../lib/engine';
 import type { Arquivo, Bot, BotId, Conteudo, Estudo, Marca, Mensagem, Passo, Peca, Thread } from '../types';
@@ -59,7 +60,11 @@ function ReferenciaCard({ referencia, onRemover }: { referencia: ReferenciaVisua
   );
 }
 
+export type Rascunho = { texto: string; anexos: Arquivo[]; modoEstudo: boolean };
+type MemoriaRascunhos = { chave: string; itens: Map<string, Rascunho> };
+
 interface ComposerProps {
+  memoria?: MemoriaRascunhos;
   placeholder: string;
   grande?: boolean;
   desativado?: boolean;
@@ -73,12 +78,14 @@ interface ComposerProps {
 }
 
 export function Composer(p: ComposerProps) {
-  const [texto, setTexto] = useState('');
-  const [anexos, setAnexos] = useState<Arquivo[]>([]);
+  const { memoria } = p;
+  const inicial = memoria?.itens.get(memoria.chave);
+  const [texto, setTexto] = useState(inicial?.texto ?? '');
+  const [anexos, setAnexos] = useState<Arquivo[]>(inicial?.anexos ?? []);
   const [menu, setMenu] = useState(false);
   const [link, setLink] = useState<string | null>(null);
   const [gravando, setGravando] = useState(false);
-  const [modoEstudo, setModoEstudo] = useState(false);
+  const [modoEstudo, setModoEstudo] = useState(inicial?.modoEstudo ?? false);
   const fileRef = useRef<HTMLInputElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const recRef = useRef<{ rec: MediaRecorder; ini: number } | null>(null);
@@ -86,13 +93,38 @@ export function Composer(p: ComposerProps) {
 
   const [transcrevendo, setTranscrevendo] = useState(false);
   const [erroVoz, setErroVoz] = useState<string | null>(null);
+  const ciclo = useRef<AbortController | null>(null);
+  const pedindoVoz = useRef(false);
+
+  // A chave do Chat muda com a conversa. Não envie áudio ao sair nem mantenha o microfone ligado.
+  useLayoutEffect(() => {
+    const vida = new AbortController();
+    ciclo.current = vida;
+    return () => {
+      vida.abort();
+      const rec = recRef.current?.rec;
+      recRef.current = null;
+      if (rec) {
+        rec.onstop = null;
+        rec.ondataavailable = null;
+        rec.stream.getTracks().forEach((t) => t.stop());
+      }
+    };
+  }, []);
+
+  // Rascunhos existem só na memória desta sessão e nunca entram no histórico da IA.
+  useLayoutEffect(() => {
+    if (!memoria) return;
+    if (texto || anexos.length || modoEstudo) memoria.itens.set(memoria.chave, { texto, anexos, modoEstudo });
+    else memoria.itens.delete(memoria.chave);
+  }, [memoria, texto, anexos, modoEstudo]);
 
   /** Manda o áudio ao servidor e põe o texto falado na caixa (dá para revisar antes de enviar). */
   const transcreverBlob = async (blob: Blob, anexoId?: string) => {
     setTranscrevendo(true);
     setErroVoz(null);
     try {
-      const r = await fetch('/api/transcrever', { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob });
+      const r = await fetch('/api/transcrever', { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob, signal: ciclo.current?.signal });
       const j = (await r.json()) as { texto?: string; erro?: string; url?: string };
       // Troca o endereço temporário do áudio pelo arquivo salvo (o player volta a tocar depois de reabrir).
       if (j.url && anexoId) setAnexos((a) => a.map((x) => (x.id === anexoId ? { ...x, url: j.url } : x)));
@@ -138,10 +170,12 @@ export function Composer(p: ComposerProps) {
 
   const adicionar = async (files: FileList | null) => {
     if (!files) return;
-    const lidos = await Promise.all([...files].map(lerArquivo));
+    const lista = [...files];
+    const lidos = await Promise.all(lista.map(lerArquivo));
+    if (ciclo.current?.signal.aborted) return;
     setAnexos((a) => [...a, ...lidos]);
     // Arquivo de áudio enviado também vira texto.
-    [...files].forEach((f, i) => { if (f.type.startsWith('audio/')) void transcreverBlob(f, lidos[i]?.id); });
+    lista.forEach((f, i) => { if (f.type.startsWith('audio/')) void transcreverBlob(f, lidos[i]?.id); });
   };
 
   const enviar = () => {
@@ -151,6 +185,7 @@ export function Composer(p: ComposerProps) {
       ? t || 'Use este estudo como referência visual'
       : modoEstudo && !/estud/i.test(t) ? `Estuda essa referência${t ? `: ${t}` : ''}` : t || (anexos.some((a) => a.tipo === 'audio') ? 'Áudio enviado' : 'Arquivos enviados');
     p.onEnviar(final, anexos, p.referencia?.estudo.id);
+    memoria?.itens.delete(memoria.chave);
     setTexto('');
     setAnexos([]);
     setModoEstudo(false);
@@ -158,17 +193,27 @@ export function Composer(p: ComposerProps) {
 
   const gravar = async (ditado = false) => {
     if (gravando && recRef.current) {
-      recRef.current.rec.stop();
+      if (recRef.current.rec.state !== 'inactive') recRef.current.rec.stop();
       return;
     }
+    if (pedindoVoz.current) return;
+    pedindoVoz.current = true;
+    const sinal = ciclo.current?.signal;
+    let recebido: MediaStream | undefined;
     try {
       setErroVoz(null);
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recebido = stream;
+      if (sinal?.aborted) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       const rec = new MediaRecorder(stream);
       const partes: Blob[] = [];
       rec.ondataavailable = (e) => partes.push(e.data);
       rec.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
+        if (sinal?.aborted) return;
         const dur = Math.round((Date.now() - (recRef.current?.ini ?? Date.now())) / 1000);
         const blob = new Blob(partes, { type: rec.mimeType || 'audio/webm' });
         const idAudio = uid('f');
@@ -183,9 +228,13 @@ export function Composer(p: ComposerProps) {
       setGravando(true);
       setOuvindo(ditado);
     } catch {
+      recebido?.getTracks().forEach((t) => t.stop());
+      recRef.current = null;
       setGravando(false);
       setOuvindo(false);
       setErroVoz('Não consegui acessar o microfone.');
+    } finally {
+      pedindoVoz.current = false;
     }
   };
 
@@ -216,7 +265,7 @@ export function Composer(p: ComposerProps) {
         placeholder={transcrevendo ? 'Transcrevendo o áudio…' : erroVoz ? erroVoz : ouvindo ? 'Ouvindo… fale e clique de novo para parar' : gravando ? 'Gravando áudio… clique no quadrado para parar' : p.placeholder}
         onChange={(e) => setTexto(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
+          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
             e.preventDefault();
             enviar();
           }
@@ -676,6 +725,8 @@ function Msg(p: MsgProps) {
 /* ---------------- Área de chat ---------------- */
 
 interface ChatProps {
+  memoria?: MemoriaRascunhos;
+  ocupadoFora?: boolean;
   marca: Marca;
   bots: Bot[];
   bot: Bot;
@@ -697,10 +748,11 @@ interface ChatProps {
   onTogglePainel: () => void;
   onNovaThread: () => void;
   onMenuMobile: () => void;
+  onCentral: () => void;
   onThread: (id: string) => void;
   /** Sugestões vindas das tarefas do Kite: "Fazer o criativo X da tarefa Y?". */
   tarefas?: { texto: string; abrir: () => void }[];
-  onAba: (a: 'estudos' | 'marca' | 'entregas') => void;
+  onAba: (a: 'campanha' | 'estudos' | 'marca' | 'entregas') => void;
   onPortal: () => void;
   onCronograma: () => void;
 }
@@ -764,6 +816,8 @@ export function Chat(p: ChatProps) {
               <button className="menu-item" onClick={() => { p.onAba('estudos'); setAtividade(false); }}><BookOpen size={15} /> <span>Estudos e referências</span></button>
               <button className="menu-item" onClick={() => { p.onAba('marca'); setAtividade(false); }}><Palette size={15} /> <span>Brand Kit e aprendizados</span></button>
               <button className="menu-item" onClick={() => { p.onAba('entregas'); setAtividade(false); }}><Package size={15} /> <span>Entregas</span></button>
+              {p.thread && <button className="menu-item" onClick={() => { p.onAba('campanha'); setAtividade(false); }}><BookOpen size={15} /> <span>Dossiê da conversa</span></button>}
+              <button className="menu-item" onClick={() => { setAtividade(false); p.onCentral(); }}><PanelLeft size={15} /> <span>Central de produção</span></button>
               <div className="menu-sep" />
               <p className="menu-tit">Atividade {p.thread ? `· ${p.thread.titulo}` : ''}</p>
               {todosPassos.length === 0 && <p className="muted pad">Nada executado ainda.</p>}
@@ -798,7 +852,8 @@ export function Chat(p: ChatProps) {
                   onAcao={p.onAcaoMsg}
                 />
               ))}
-              {(p.trabalhando || p.streaming) && (
+              {p.ocupadoFora && <p className="data" role="status">Outra conversa está em andamento. Você pode preparar um rascunho aqui.</p>}
+              {!p.ocupadoFora && (p.trabalhando || p.streaming) && (
                 <div className="msg bot">
                   <div className="msg-autor">
                     <MausAvatar bot={p.streaming?.botId ?? p.bot.id} size={22} working />
@@ -826,7 +881,8 @@ export function Chat(p: ChatProps) {
           </div>
           <div className="composer-dock">
             <Composer
-              placeholder={`Fale com ${p.marca.nome}`}
+              memoria={p.memoria}
+              placeholder={`Conversa interna · ${p.marca.nome}`}
               desativado={p.trabalhando}
               rotulo={rotuloComposer}
               anexosExternos={soltos}
@@ -858,7 +914,9 @@ function Inicio(p: ChatProps & { soltos: Arquivo[]; limparSoltos: () => void }) 
         <h1>{p.onboarding ? 'Qual marca vamos cadastrar?' : 'O que vamos criar hoje?'}</h1>
         {p.onboarding && <p className="muted centro-txt">Mande o nome e, se tiver, solte o manual, PDF, PSD, logo ou fotos. Eu tiro a paleta e monto o Brand Kit.</p>}
 
+        {p.ocupadoFora && <p className="muted" role="status">Outra conversa está em andamento. Você pode preparar um rascunho aqui.</p>}
         <Composer
+          memoria={p.memoria}
           grande
           desativado={p.trabalhando}
           placeholder={p.onboarding ? 'Ex.: Padaria Grão Fino' : `Descreva o que você quer para ${p.marca.nome}`}

@@ -53,13 +53,12 @@ function classificar(txt: string): { bot: BotId; acao: string } {
 
 /** Casa o cliente (workspace do eKyte) com o cadastro de marcas. */
 export function marcaDaTarefa(t: TarefaOrg, marcas: Marca[]): Marca | undefined {
-  const c = norm(t.cliente).replace(/[^a-z0-9 ]/g, ' ').trim();
+  // Uma palavra em comum não autoriza importar o briefing de outra marca.
+  const chave = (s: string) => norm(s).trim().replace(/\s+/g, ' ');
+  const c = chave(t.cliente);
   if (!c) return undefined;
-  return (
-    marcas.find((m) => norm(m.nome) === c) ??
-    marcas.find((m) => norm(m.nome).includes(c) || c.includes(norm(m.nome))) ??
-    marcas.find((m) => { const p = norm(m.nome).split(/\s+/)[0]; return p.length > 3 && c.split(/\s+/).includes(p); })
-  );
+  const candidatas = marcas.filter((m) => m.id !== 'livre' && chave(m.nome) === c);
+  return candidatas.length === 1 ? candidatas[0] : undefined;
 }
 
 /** Briefing completo que vai na primeira mensagem da conversa. */

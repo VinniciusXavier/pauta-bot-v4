@@ -502,9 +502,10 @@ export function responder(p: {
     };
   }
 
-  // 2) Aprovar
-  if (peca && tem(t, 'aprov') && !tem(t, 'produz')) {
-    return { aprovar: true, mensagem: { ...base, texto: `Marquei ${peca.titulo} v${peca.ativa} como aprovada. Ela saiu da caixa de entrada.`, sugestoes: ['Gerar arquivo final', 'Próxima peça'] } };
+  // 2) "Não aprovo" e perguntas não são aceite. Nunca aprove outra versão.
+  const aceite = t.trim().match(/^(?:aprovar|aprovo|aprovad[ao])(?:\s+(?:a\s+)?v(\d+))?[.!]?$/);
+  if (peca && aceite && !anexos.length && (!aceite[1] || Number(aceite[1]) === peca.ativa)) {
+    return { aprovar: true, mensagem: { ...base, texto: `Marquei ${peca.titulo} v${peca.ativa} como aprovada pela equipe. Não enviei nem publiquei.`, sugestoes: ['Gerar arquivo final', 'Próxima peça'] } };
   }
 
   // 3) Integrações que faltam

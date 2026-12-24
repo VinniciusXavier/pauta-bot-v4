@@ -1,18 +1,23 @@
 import { ArrowLeft, ArrowRight, Brain, Camera, Check, Columns2, Copy, FileText, Globe, Hand, Home, Maximize2, Monitor, MoreVertical, Plus, RotateCw, Smartphone, Sparkles, Square, Trash2, X } from 'lucide-react';
+import { DossieCampanha } from './Central';
 import { DA_AGENCIA, SUFIXO_V4 } from '../lib/edicao';
 import { useEffect, useRef, useState } from 'react';
 import { ROTULO_STATUS } from '../lib/engine';
 import { lerArquivo } from '../lib/arquivos';
 import { contrastOf } from '../lib/mausBody';
-import type { Arquivo, Bot, BotId, Conteudo, Formato, Marca, Peca } from '../types';
+import type { Arquivo, Bot, BotId, Conteudo, Formato, Marca, Peca, Thread, RetornoPortal } from '../types';
 import { EstudoCard } from './Chat';
 import { MausAvatar } from './MausAvatar';
+import { PilotoCriativo } from './PilotoCriativo';
 import { Miniatura, Preview } from './Previews';
 
-export type Aba = 'tela' | 'navegador' | 'estudos' | 'marca' | 'cerebro' | 'entregas';
+export type Aba = 'campanha' | 'tela' | 'navegador' | 'estudos' | 'marca' | 'cerebro' | 'entregas';
 
 interface Props {
   aba: Aba;
+  thread?: Thread | null;
+  retornos?: RetornoPortal[];
+  onAbrirVersao:(id:string,n:number)=>void;
   marca: Marca;
   bots: Bot[];
   bot: Bot;
@@ -48,20 +53,31 @@ const AJUSTES: Record<Conteudo['tipo'], string[]> = {
 };
 
 export function Panel(p: Props) {
+  const ref=useRef<HTMLElement>(null);
+  // Em tela estreita o painel cobre o chat; mantenha o teclado na superfície visível.
+  const navegar=(e:React.KeyboardEvent)=>{
+    if(window.innerWidth>900) return;
+    if(e.key==='Escape'){e.preventDefault();p.onFechar();requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.chat [aria-label="Mostrar tela"]')?.focus());return;}
+    if(e.key!=='Tab')return;
+    const alvos=Array.from(ref.current?.querySelectorAll<HTMLElement>('button:not(:disabled),summary,a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')||[]).filter(el=>el.getClientRects().length>0);
+    const destino=e.shiftKey&&document.activeElement===alvos[0]?alvos[alvos.length-1]:!e.shiftKey&&document.activeElement===alvos[alvos.length-1]?alvos[0]:null;
+    if(destino){e.preventDefault();destino.focus();}
+  };
   return (
-    <aside className="painel" style={{ width: p.largura }}>
+    <aside ref={ref} className="painel" aria-label="Painel da campanha" onKeyDown={navegar} style={{ width: p.largura }}>
       <div className="painel-alca" onPointerDown={p.onResize} title="Arraste para mudar a largura" />
       <div className="painel-topo">
         <div className="segmento">
-          {(['tela', 'navegador', 'estudos', 'marca', 'cerebro', 'entregas'] as Aba[]).map((a) => (
-            <button key={a} className={p.aba === a ? 'on' : ''} onClick={() => p.onAba(a)}>
-              {{ tela: 'Tela', navegador: 'Navegador', estudos: 'Estudos', marca: 'Marca', cerebro: 'Cérebro', entregas: 'Entregas' }[a]}
+          {([...(p.aba === 'campanha' ? ['campanha'] : []), 'tela', 'navegador', 'estudos', 'marca', 'cerebro', 'entregas'] as Aba[]).map((a) => (
+            <button key={a} aria-pressed={p.aba===a} className={p.aba === a ? 'on' : ''} onClick={() => p.onAba(a)}>
+              {{ campanha:'Campanha', tela: 'Tela', navegador: 'Navegador', estudos: 'Estudos', marca: 'Marca', cerebro: 'Cérebro', entregas: 'Entregas' }[a]}
             </button>
           ))}
         </div>
         <button className="icone" onClick={p.onFechar} aria-label="Fechar painel"><X size={18} /></button>
       </div>
       <div className="painel-rolagem">
+        {p.aba === 'campanha' && <DossieCampanha t={p.thread} pecas={p.pecas} retornos={p.retornos} onVersao={p.onAbrirVersao}/>}
         {p.aba === 'tela' && <AbaTela {...p} />}
         {p.aba === 'navegador' && <AbaNavegador botNome={p.bot.nome} onExpandir={p.onExpandir} />}
         {p.aba === 'estudos' && <AbaEstudos {...p} />}
@@ -108,7 +124,7 @@ function AbaTela(p: Props) {
             <p className="rot">Tela de {p.bot.nome}</p>
             <h3>{peca.titulo}</h3>
           </div>
-          <span className={`status s-${peca.status}`}>{ROTULO_STATUS[peca.status]}</span>
+          <span className={`status s-${peca.status}`}>{v.n===peca.ativa ? ROTULO_STATUS[peca.status] : "Versão do histórico"}</span>
         </div>
         <div className="barra">
           <div className="versoes">
@@ -175,6 +191,8 @@ function AbaTela(p: Props) {
           {AJUSTES[c.tipo].map((a) => <button key={a} className="chip" onClick={() => p.onAjuste(a)}>{a}</button>)}
         </div>
       </div>
+
+      {c.tipo === 'post' && <PilotoCriativo key={peca.id + ':' + v.n} post={c} marca={p.marca} peca={peca.id} versao={v.n} />}
 
       {c.tipo === 'post' && <Contraste a={c.tinta} b={c.fundo} acento={c.acento} />}
 

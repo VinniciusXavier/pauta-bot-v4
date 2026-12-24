@@ -12,7 +12,8 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { gerarImagens, type Pedido } from './imagem-plugin';
 import { SKILLS_DIR, extrairJSON, ler, modeloCitado, modeloDaMarca, rodarClaude, skillDoModelo } from './criativo-plugin';
-import { rodarClaudeEscada, rodarComPlanoOpus, rodarTexto } from './motor-ia';
+import { executarComEscolha } from './politica-conta';
+import { contasParaAgente, rodarClaudeEscada, rodarComPlanoOpus, rodarTexto } from './motor-ia';
 import { blocoHumanizerUnslop, blocoSkillsAgente } from './regras-skills';
 import { rotuloAgencia } from './runtime-config';
 
@@ -268,7 +269,7 @@ function configPluginOS() {
 
 /* ---------------- Rotas ---------------- */
 
-function rota(handler: (b: any) => Promise<unknown>) {
+function rota(handler: (b: any) => Promise<unknown>, agente?: string | ((b: any) => string)) {
   return (req: any, res: any) => {
     const json = (code: number, body: unknown) => {
       res.statusCode = code;
@@ -283,7 +284,9 @@ function rota(handler: (b: any) => Promise<unknown>) {
         const b = JSON.parse(corpo || '{}');
         if (!b.marca?.nome) return json(400, { erro: 'faltou a marca' });
         const inicio = Date.now();
-        const r = await handler(b);
+        const bot = typeof agente === 'function' ? agente(b) : agente;
+        // Perfil escolhido é imutável durante a tarefa (inclui subtarefas no mesmo processo).
+        const r = bot ? await executarComEscolha(contasParaAgente(bot), b, bot, String(b.threadId ?? ''), () => handler(b)) : await handler(b);
         json(200, { ...(r as object), ms: Date.now() - inicio });
       } catch (e) {
         json(500, { erro: e instanceof Error ? e.message : String(e) });
@@ -458,7 +461,7 @@ export function motoresIA(): Plugin {
             gravarNota(b.marca.id, bot === 'social' ? 'pautas' : 'pesquisas', `${bot.toUpperCase()} · ${entrega.titulo}`, corpoNota);
           }
           return { entrega, motor: r.motor, modelo: r.modelo, trocou: r.trocou };
-        }),
+        }, (b) => ['estrategia', 'trafego', 'social'].includes(b.bot) ? b.bot : 'estrategia'),
       );
       server.middlewares.use(
         '/api/motion',
@@ -476,7 +479,7 @@ ${blocoCerebro(b.marca, 'motion').texto}`, {
             pastas: [blocoCerebro(b.marca, 'motion').pasta],
             limite: 360_000,
           })),
-        })),
+        }), 'motion'),
       );
       server.middlewares.use(
         '/api/web',
@@ -520,7 +523,7 @@ ${cerebroWeb.texto}`, {
           const nome = `${slug(b.marca.id || b.marca.nome)}-${Date.now().toString(36)}.html`;
           fs.writeFileSync(path.join(dir, nome), comTrava(html));
           return { lp, html: `/lps/${nome}`, arquivo: path.join(dir, nome) };
-        }),
+        }, 'web'),
       );
       server.middlewares.use('/api/imagens', rota(imagensDaLP));
       server.middlewares.use('/api/foto-post', rota(fotoDoPost));
@@ -539,7 +542,7 @@ ${cerebroWeb.texto}`, {
             limite: 900_000,
           });
           return extrairJSON(txt);
-        }),
+        }, 'web'),
       );
     },
   };

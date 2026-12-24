@@ -10,6 +10,9 @@ export interface StreamCallbacks {
 }
 
 export interface StreamRequest {
+  contaId?: string;
+  apiAprovada?: boolean;
+  cotacaoId?: string;
   threadId: string;
   bot: BotId;
   marca: Record<string, unknown>;
@@ -43,9 +46,10 @@ export async function conversarStream(
   let buf = '';
   let evento = 'message';
   let dataLinhas: string[] = [];
+  let terminal = false;
 
   const despachar = () => {
-    if (!dataLinhas.length) return;
+    if (!dataLinhas.length || terminal) return;
     const raw = dataLinhas.join('\n');
     const ev = evento;
     evento = 'message';
@@ -57,8 +61,11 @@ export async function conversarStream(
     else if (ev === 'tool') cb.onTool?.(j);
     else if (ev === 'delta') cb.onDelta?.(String(j.texto ?? ''));
     else if (ev === 'acao') cb.onAcao?.(j);
-    else if (ev === 'done') cb.onDone?.(j);
-    else if (ev === 'erro') cb.onErro?.(String(j.erro ?? 'Erro no agente.'));
+    else if (ev === 'done' || ev === 'erro') {
+      terminal = true;
+      if (ev === 'done' && typeof j?.texto === 'string' && Array.isArray(j.passos) && Array.isArray(j.acoes)) cb.onDone?.(j);
+      else cb.onErro?.(String(j?.erro ?? 'O agente não confirmou a conclusão.'));
+    }
   };
 
   while (true) {
@@ -74,5 +81,5 @@ export async function conversarStream(
       else if (linha.startsWith('data:')) dataLinhas.push(linha.slice(5).trimStart());
     }
   }
-  despachar();
+  if (!terminal && !signal?.aborted) cb.onErro?.('A conexão terminou sem confirmação do agente.');
 }

@@ -229,11 +229,24 @@ function Selo({ i }: { i: Integracao }) {
   return <span className={`status ${i.status === 'falta' ? 's-rascunho' : 's-aprovada'}`}>{r}</span>;
 }
 
-/** Magnific: 3 rotas (MCP, API e navegador com login salvo). Gemini fica de reserva. */
+/** Uma rota de imagem por execução, sem repetição automática noutra integração. */
 function PainelMagnific({ atualizar }: { atualizar: () => Promise<void> }) {
   const [st, setSt] = useState<any>(null);
   const [chave, setChave] = useState('');
   const [aviso, setAviso] = useState('');
+  const [trocando, setTrocando] = useState(false);
+  const nomesRota: Record<string, string> = { login: 'Magnific · login do Pauta', mcp: 'Magnific · conector Claude', api: 'Magnific · API', navegador: 'Magnific · navegador', gemini: 'Gemini · API' };
+  const selecionarRota = async (rota: string) => {
+    setTrocando(true);
+    try {
+      const res = await fetch('/api/magnific/rota', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rota }) });
+      const d = await res.json();
+      if (!res.ok || d.erro) throw new Error();
+      setSt(d);
+      setAviso('Rota salva. Nenhuma imagem foi enviada.');
+    } catch { setAviso('Não foi possível salvar. A rota anterior não foi alterada na tela.'); }
+    finally { setTrocando(false); }
+  };
   const ler = () => fetch('/api/magnific/status').then((r) => r.json()).then(setSt).catch(() => setSt({ erro: true }));
   useEffect(() => {
     ler();
@@ -243,11 +256,16 @@ function PainelMagnific({ atualizar }: { atualizar: () => Promise<void> }) {
   const ok = (b: boolean, configurada = false) => <em className={`custo ${b ? 'ok' : ''}`}>{b ? 'Verificada' : configurada ? 'Sem verificação' : 'Não conectada'}</em>;
   return (
     <div className="magnific">
-      <p className="muted">Os bots geram imagem pela primeira rota pronta, nesta ordem: {st.ordem.join(' → ')}. O que falhar numa rota tenta a próxima.</p>
+      <label>Rota para as próximas imagens <select aria-describedby="ajuda-rota-imagem" disabled={trocando} value={st.rotaSelecionada ?? ''}
+        onChange={e => void selecionarRota(e.target.value)}>
+        {!nomesRota[st.rotaSelecionada] && <option value={st.rotaSelecionada ?? ''}>Escolher rota</option>}
+        {Object.entries(nomesRota).map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
+      </select></label>
+      <p className="muted" id="ajuda-rota-imagem">Só a rota selecionada recebe o próximo pedido. A geração pode consumir créditos. Se falhar, o Pauta para sem reenviar a imagem.</p>
 
       <div className="mg-rota">
-        <b>Login do Pauta Bot (como no Pauta) {ok(st.login?.ok)}</b>
-        <small>Você entra no Magnific uma vez; o app guarda o login e chama o Magnific direto, sem passar pelo Claude (mais rápido, sem custo de tokens).</small>
+        <b>Login do Pauta Bot {ok(st.login?.ok, st.login?.configurada)}</b>
+        <small>Você entra no Magnific uma vez; o app guarda o login e chama o Magnific direto, sem passar pelo Claude.</small>
         <div className="mg-cmd">
           <a className="btn btn-forte" href="/api/magnific/entrar" target="_blank" rel="noreferrer" onClick={() => setAviso('Entre no Magnific na aba nova; quando aparecer "Pronto", volte e clique em "Já entrei".')}>{st.login?.ok ? 'Entrar de novo' : 'Entrar no Magnific'}</a>
           <button className="btn" onClick={() => { void ler(); void atualizar(); setAviso(''); }}>Já entrei</button>
@@ -271,7 +289,7 @@ function PainelMagnific({ atualizar }: { atualizar: () => Promise<void> }) {
 
       <div className="mg-rota">
         <b>API {ok(st.api.ok, st.api.configurada)}</b>
-        <small>Chave da API do Magnific/Freepik. Fica só neste computador (~/.bot-design).</small>
+        <small>Ao salvar, o Pauta testa a chave consultando a lista de tarefas na API do Magnific/Freepik. Não gera imagem.</small>
         <form className="apr-novo" onSubmit={async (e) => { e.preventDefault(); if (!chave.trim()) return; const r = await fetch('/api/magnific/chave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chave }) }); const d = await r.json(); if (!r.ok) { setAviso(d.erro || 'O Magnific não confirmou a chave.'); return; } setSt(d); setChave(''); setAviso('Acesso à API verificado.'); void atualizar(); }}>
           <input type="password" placeholder={st.api.ok ? 'Trocar a chave' : 'Chave da API'} value={chave} onChange={(e) => setChave(e.target.value)} />
           <button className="btn btn-forte"><KeyRound size={14} /> Salvar</button>
@@ -280,7 +298,7 @@ function PainelMagnific({ atualizar }: { atualizar: () => Promise<void> }) {
 
       <div className="mg-rota">
         <b>3. Navegador do Pauta Bot {ok(st.navegador.ok, st.navegador.configurada)}</b>
-        <small>Um Chrome com perfil próprio. Você faz login no Magnific uma vez e ele lembra; depois um agente abre o site, gera, confere e baixa as imagens sozinho, sem crédito de API.</small>
+        <small>Um Chrome com perfil próprio. Você faz login no Magnific uma vez e ele lembra; depois um agente abre o site, gera, confere e baixa as imagens sozinho, usando a conta desse perfil.</small>
         <div className="mg-cmd">
           <button className="btn btn-forte" disabled={!st.navegador.chrome} onClick={async () => { await fetch('/api/magnific/login', { method: 'POST' }); setAviso('Abri o Chrome do Pauta Bot no Magnific. Faça o login, feche a janela e clique em "Já loguei".'); }}>Fazer login</button>
           <button className="btn" onClick={() => { ler(); setAviso(''); }}>Já loguei</button>
@@ -288,7 +306,7 @@ function PainelMagnific({ atualizar }: { atualizar: () => Promise<void> }) {
       </div>
 
       <div className="mg-rota">
-        <b>Reserva: Gemini {ok(st.gemini.ok, st.gemini.configurada)}</b>
+        <b>Gemini por API {ok(st.gemini.ok, st.gemini.configurada)}</b>
         <small>{st.gemini.acessoModelo ? 'Acesso ao modelo confirmado. A geração de imagem depende da cota da conta.' : 'Usa a GEMINI_API_KEY e depende de cota de imagem.'}</small>
       </div>
       {aviso && <p className="muted">{aviso}</p>}

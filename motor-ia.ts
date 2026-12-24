@@ -1,3 +1,4 @@
+import { contaDaExecucao } from './politica-conta';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,7 +21,6 @@ const MODELO_AGY = 'gemini-4-hydrogen';
 const MODELO_AGY_CHAT = 'gemini-4-carbon';
 const LIMITE_MS = 240_000;
 const SISTEMA = 'Você é diretor de arte e redator sênior de uma agência de performance. Responda só com o JSON pedido.';
-const PROVEDORES_CLAUDE: Provedor[] = ['claude', 'claude-api'];
 const PROVEDORES_TODOS: Provedor[] = ['claude-api', 'claude', 'openai-api', 'gemini-api', 'openrouter', 'grok', 'kimi', 'chatgpt', 'antigravity', 'gemini'];
 
 export function contasParaAgente(bot?: string): Conta[] {
@@ -62,7 +62,7 @@ function executar(executavel: string, args: string[], prompt: string, env: NodeJ
 
 async function rodarClaudeCom(prompt: string, opc: OpcClaude, conta?: Conta): Promise<string> {
   const env = conta ? ambienteClaude(conta.pasta, conta.provedor === 'claude-api' ? conta.chave : undefined) : { ...process.env };
-  const modelo = opc.modelo ?? (opc.papel === 'chat' ? (conta?.modeloChat || MODELO_CHAT) : (conta?.modelo || MODELO_CLAUDE));
+  const modelo = (opc.papel === 'chat' ? conta?.modeloChat || conta?.modelo : conta?.modelo || conta?.modeloChat) || opc.modelo || (opc.papel === 'chat' ? MODELO_CHAT : MODELO_CLAUDE);
   const args = [
     '-p', '--output-format', 'json', '--tools', opc.ferramentas ?? (opc.ler ? 'Read' : ''),
     ...(opc.sessao ? (opc.sessao.retomar ? ['--resume', opc.sessao.id] : ['--session-id', opc.sessao.id]) : ['--no-session-persistence']),
@@ -108,15 +108,23 @@ async function rodarCodexCom(prompt: string, conta: Conta, imagens: string[], pe
   throw new Error((falha || err.trim() || `Codex saiu com código ${code} sem devolver a resposta.`).slice(0, 1200));
 }
 
+function ambienteGoogle(pasta: string): NodeJS.ProcessEnv {
+  const env = { ...process.env, GEMINI_CLI_HOME: pasta } as NodeJS.ProcessEnv;
+  // O login local nunca deve herdar credenciais de API/Vertex de outro fluxo.
+  for (const k of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_GENAI_USE_VERTEXAI', 'GOOGLE_APPLICATION_CREDENTIALS']) delete env[k];
+  return env;
+}
+
 async function rodarAgyCom(prompt: string, conta: Conta, imagens: string[], pastas: string[] = [], sistema = SISTEMA, limite?: number, papel: 'chat' | 'execucao' = 'execucao'): Promise<string> {
-  const bruto = papel === 'chat' ? (conta.modeloChat || MODELO_AGY_CHAT) : (conta.modelo || MODELO_AGY);
-  const modelo = bruto && !/nemotron|flash/i.test(bruto) ? bruto : (papel === 'chat' ? MODELO_AGY_CHAT : MODELO_AGY);
+  const bruto = papel === 'chat' ? (conta.modeloChat || conta.modelo || MODELO_AGY_CHAT) : (conta.modelo || conta.modeloChat || MODELO_AGY);
+  if (/nemotron|flash/i.test(bruto)) throw new Error('O modelo escolhido não está habilitado neste app. Não foi substituído.');
+  const modelo = bruto;
   const extra = imagens.length ? '\nImagens de referência visual (abra se puder): ' + JSON.stringify(imagens) : '';
   const longo = promptPorArquivo(`${sistema}
 
 ${prompt}${extra}`);
   const args = ['--output-format', 'json', '--model', modelo, '--disable-slash-commands', ...[...pastas, ...longo.pastas].flatMap((d) => ['--add-dir', d]), `-p=${longo.texto}`];
-  const { out, err, code } = await executar(AGY, args, '', { ...process.env }, os.tmpdir(), limite);
+  const { out, err, code } = await executar(AGY, args, '', ambienteGoogle(conta.pasta), os.tmpdir(), limite);
   let r: { status?: string; response?: string; error?: string } | undefined;
   try { r = JSON.parse(out); } catch { /* texto de erro */ }
   if (code === 0 && r?.status === 'SUCCESS' && r.response) return r.response;
@@ -148,7 +156,7 @@ function temGeminiCli(): boolean {
 }
 
 async function rodarGeminiCom(prompt: string, conta: Conta, imagens: string[], sistema = SISTEMA, limite?: number): Promise<string> {
-  const env = { ...process.env, GEMINI_CLI_HOME: conta.pasta } as NodeJS.ProcessEnv;
+  const env = ambienteGoogle(conta.pasta);
   const extra = imagens.length ? '\nImagens de referência visual: ' + JSON.stringify(imagens) : '';
   const textoPrompt = promptPorArquivo(`${sistema}\n\n${prompt}${extra}`).texto;
   const instalado = temGeminiCli();
@@ -166,28 +174,20 @@ async function rodarGeminiCom(prompt: string, conta: Conta, imagens: string[], s
 
 /** Fluxos que dependem das ferramentas e conectores do Claude Code (ou API direta quando não usa ferramentas locais). */
 export async function rodarClaude(prompt: string, opc: OpcClaude = {}): Promise<string> {
-  const contas = contasDisponiveis(PROVEDORES_CLAUDE);
-  if (!contas.length) return rodarClaudeCom(prompt, opc);
-  let ultimo: unknown;
-  for (const conta of contas) {
-    try {
-      const precisaCli = !!(opc.ferramentas || opc.mcp || opc.ler || opc.conectores);
-      const texto = !precisaCli && ehContaAPI(conta)
-        ? (await chamarModeloAPI(conta, {
-            sistema: opc.sistema ?? SISTEMA,
-            mensagens: [{ role: 'user', content: prompt }],
-            modelo: opc.modelo ?? (opc.papel === 'chat' ? conta.modeloChat || MODELO_CHAT : conta.modelo || MODELO_CLAUDE),
-          })).texto
-        : await rodarClaudeCom(prompt, opc, conta);
-      marcarConta(conta.id, 'ultimoUso');
-      return texto;
-    } catch (erro) {
-      ultimo = erro;
-      if (!LIMITE_CONTA.test(String(erro)) && !INDISPONIVEL.test(String(erro))) throw erro;
-      marcarConta(conta.id, 'ultimoLimite');
-    }
+  const conta = contaDaExecucao(contasParaAgente());
+  if (conta.provedor !== 'claude' && conta.provedor !== 'claude-api') {
+    throw new Error('Este fluxo precisa de Claude. A conta atual não foi trocada.');
   }
-  throw ultimo;
+  const precisaCli = !!(opc.ferramentas || opc.mcp || opc.ler || opc.conectores || opc.pasta || opc.pastas?.length);
+  try {
+    if (ehContaAPI(conta) && precisaCli) throw new Error('Esta API não oferece ferramentas locais neste fluxo.');
+    const texto = ehContaAPI(conta) ? (await chamarModeloAPI(conta, {
+      sistema: opc.sistema ?? SISTEMA, mensagens: [{ role: 'user', content: prompt }],
+      modelo: modeloDaContaAPI(conta),
+    })).texto : await rodarClaudeCom(prompt, opc, conta);
+    marcarConta(conta.id, 'ultimoUso');
+    return texto;
+  } catch (e) { if (LIMITE_CONTA.test(String(e))) marcarConta(conta.id, 'ultimoLimite'); throw e; }
 }
 
 /** Executa o Claude CLI em modo stream-json quando disponível, com fallback automático para rodarClaudeCom. */
@@ -197,10 +197,12 @@ export async function rodarClaudeStream(
   onDelta?: (texto: string) => void,
   conta?: Conta,
 ): Promise<string> {
-  const env = conta ? ambienteClaude(conta.pasta, conta.provedor === 'claude-api' ? conta.chave : undefined) : { ...process.env };
+  conta ??= contaDaExecucao(contasParaAgente());
+  if (conta.provedor !== 'claude') throw new Error('O modo CLI requer a conta Claude selecionada.');
+  const env = ambienteClaude(conta.pasta);
   // Ferramentas longas podem ultrapassar o timeout padrão do MCP.
   env.MCP_TOOL_TIMEOUT ??= String(2 * 60 * 60_000);
-  const modelo = opc.modelo ?? (opc.papel === 'chat' ? (conta?.modeloChat || MODELO_CHAT) : (conta?.modelo || MODELO_CLAUDE));
+  const modelo = (opc.papel === 'chat' ? conta?.modeloChat || conta?.modelo : conta?.modelo || conta?.modeloChat) || opc.modelo || (opc.papel === 'chat' ? MODELO_CHAT : MODELO_CLAUDE);
   const args = [
     '-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
     '--tools', opc.ferramentas ?? (opc.ler ? 'Read' : ''),
@@ -269,11 +271,7 @@ export async function rodarClaudeStream(
       }
     });
     filho.stderr.on('data', (chunk) => (err += String(chunk)));
-    filho.on('error', async () => {
-      clearTimeout(timer);
-      if (emitiuDelta) return reject(new Error(err || 'Falha no stream do Claude'));
-      try { resolve(await rodarClaudeCom(prompt, opc, conta)); } catch (e) { reject(e); }
-    });
+    filho.on('error', (e) => { clearTimeout(timer); reject(e); });
     filho.on('close', async (code) => {
       clearTimeout(timer);
       if (buf.trim()) processarLinha(buf);
@@ -283,7 +281,7 @@ export async function rodarClaudeStream(
         if (!emitiuDelta && onDelta) onDelta(final);
         return resolve(final);
       }
-      if (!emitiuDelta && /unknown option|stream-json|include-partial-messages/i.test(err)) {
+      if (!emitiuDelta && !LIMITE_CONTA.test(err) && !INDISPONIVEL.test(err) && /unknown option.{0,40}(?:stream-json|include-partial-messages)/i.test(err)) {
         try {
           const fallback = await rodarClaudeCom(prompt, opc, conta);
           onDelta?.(fallback);
@@ -310,33 +308,13 @@ export async function rodarComPlanoOpus(
   bot: string,
   opc: { pesquisa?: boolean; pastas?: string[]; sistema?: string; limite?: number } = {},
 ) {
-  let plano = '';
-  let modeloPlano = '';
-  try {
-    const p = await rodarTexto(
-      `Antes de alguém executar a tarefa abaixo, PENSE como diretor sênior e escreva só o PLANO em tópicos (até 25 linhas): objetivo, estrutura da entrega, decisões e por quê, números e fatos a usar (só os que estão no material), o que evitar. NÃO escreva a entrega final.
-
-TAREFA:
-${prompt}`,
-      bot, [], { pastas: opc.pastas, papel: 'execucao', modelo: 'claude-opus-5-5', limite: 240_000, sistema: 'Você é diretor sênior de agência. Responda só com o plano em tópicos.' },
-    );
-    plano = p.texto.trim();
-    modeloPlano = p.modelo;
-  } catch { /* sem plano, o Sonnet faz sozinho */ }
-  const r = await rodarTextoEscada(plano ? `${prompt}
-
-PLANO DO DIRETOR (pensado pelo Opus; siga a estrutura e as decisões dele):
-${plano}` : prompt, bot, 'medio', { ...opc, papel: 'execucao' });
-  return { ...r, modelo: modeloPlano ? `${modeloPlano} → ${r.modelo}` : r.modelo };
+  // A cadeira define o sistema/prompt. Ela não pode impor outro plano/modelo.
+  return rodarTexto(prompt, bot, [], { ...opc, papel: 'execucao' });
 }
 
-/**
- * Hierarquia de modelos (skill model-hierarchy): rotina → Haiku, moderado → Sonnet, complexo/criativo → Opus.
- * Se o nível mais barato falhar ou devolver resposta inválida, sobe um nível sozinho.
- */
+/** Os níveis descrevem a complexidade solicitada; não autorizam uma segunda cobrança. */
 export const NIVEIS = { leve: 'claude-haiku-5-5', medio: 'claude-sonnet-5-5', pesado: 'claude-opus-5-5' } as const;
 export type Nivel = keyof typeof NIVEIS;
-const ESCADA: Nivel[] = ['leve', 'medio', 'pesado'];
 const temJSON = (t: string) => { const i = t.indexOf('{'); const f = t.lastIndexOf('}'); if (i < 0 || f <= i) return false; try { JSON.parse(t.slice(i, f + 1)); return true; } catch { return false; } };
 
 export async function rodarTextoEscada(
@@ -345,28 +323,15 @@ export async function rodarTextoEscada(
   nivel: Nivel,
   opc: { pesquisa?: boolean; pastas?: string[]; papel?: 'chat' | 'execucao'; sistema?: string; limite?: number; validar?: (t: string) => boolean } = {},
 ) {
-  const validar = opc.validar ?? temJSON;
-  let ultimo: unknown;
-  for (const n of ESCADA.slice(ESCADA.indexOf(nivel))) {
-    try {
-      const r = await rodarTexto(prompt, bot, [], { ...opc, modelo: NIVEIS[n] });
-      if (validar(r.texto) || n === 'pesado') return r;
-      ultimo = new Error(`${NIVEIS[n]} devolveu resposta inválida`);
-    } catch (e) { ultimo = e; if (n === 'pesado') throw e; }
-  }
-  throw ultimo;
+  const r = await rodarTexto(prompt, bot, [], opc);
+  if (!(opc.validar ?? temJSON)(r.texto)) throw new Error(`Resposta inválida para a tarefa ${nivel}. Não troquei o modelo nem repeti o pedido.`);
+  return r;
 }
 
 export async function rodarClaudeEscada(prompt: string, nivel: Nivel, opc: OpcClaude = {}, validar: (t: string) => boolean = temJSON): Promise<string> {
-  let ultimo: unknown;
-  for (const n of ESCADA.slice(ESCADA.indexOf(nivel))) {
-    try {
-      const t = await rodarClaude(prompt, { ...opc, modelo: NIVEIS[n] });
-      if (validar(t) || n === 'pesado') return t;
-      ultimo = new Error(`${NIVEIS[n]} devolveu resposta inválida`);
-    } catch (e) { ultimo = e; if (n === 'pesado') throw e; }
-  }
-  throw ultimo;
+  const r = await rodarClaude(prompt, opc);
+  if (!validar(r)) throw new Error(`Resposta inválida para a tarefa ${nivel}. Não troquei o modelo nem repeti o pedido.`);
+  return r;
 }
 
 export async function rodarTexto(
@@ -375,69 +340,37 @@ export async function rodarTexto(
   imagens: string[] = [],
   opc: { pesquisa?: boolean; pastas?: string[]; papel?: 'chat' | 'execucao'; sistema?: string; modelo?: string; limite?: number } = {},
 ) {
-  const todas = contasDisponiveis(PROVEDORES_TODOS, bot);
-  if (!todas.length) throw new Error('Ative uma conta Claude, ChatGPT, Antigravity ou chave de API para este agente em Configurações → IAs e modelos.');
+  const conta = contaDaExecucao(contasParaAgente(bot), bot);
   const papel = opc.papel ?? 'execucao';
-  // Respeita exatamente a ordem global configurada pelo usuário em Configurações / Conexões.
-  const contas = todas;
-
-  const falhas: string[] = [];
-  const pastas = [...new Set([...imagens.map((arquivo) => path.dirname(arquivo)), ...(opc.pastas ?? [])])];
-  const ferramentas = [pastas.length ? 'Read,Glob' : '', opc.pesquisa ? 'WebSearch,WebFetch' : ''].filter(Boolean).join(',');
-  const limiteMs = opc.limite ?? (opc.pesquisa ? 480_000 : papel === 'chat' ? 90_000 : undefined);
-  const leitura: OpcClaude = {
-    ...(ferramentas ? { ferramentas, permitir: ferramentas, pastas } : {}),
-    sistema: opc.sistema,
-    modelo: opc.modelo,
-    papel,
-    limite: limiteMs,
-  };
-  const promptClaude = imagens.length
-    ? prompt + '\nAbra com Read estas imagens de referência visual e use apenas direção de arte ou contexto: ' + JSON.stringify(imagens)
-    : prompt;
-  for (const conta of contas) {
-    let texto: string;
-    const modeloUsado =
-      conta.provedor === 'chatgpt'
-        ? conta.modelo || 'chatgpt'
-        : conta.provedor === 'antigravity'
-          ? (() => {
-              const m = papel === 'chat' ? (conta.modeloChat || MODELO_AGY_CHAT) : (conta.modelo || MODELO_AGY);
-              return m && !/nemotron|flash/i.test(m) ? m : (papel === 'chat' ? MODELO_AGY_CHAT : MODELO_AGY);
-            })()
-          : opc.modelo ?? (papel === 'chat' ? conta.modeloChat || MODELO_CHAT : conta.modelo || MODELO_CLAUDE);
-    try {
-      const precisaCli = !!(opc.pesquisa || pastas.length || imagens.length);
-      if (ehContaAPI(conta) && !precisaCli) {
-        const resApi = await chamarModeloAPI(conta, {
-          sistema: opc.sistema ?? SISTEMA,
-          mensagens: [{ role: 'user', content: prompt }],
-          modelo: modeloUsado,
-        });
-        texto = resApi.texto;
-      } else {
-        texto = await (conta.provedor === 'chatgpt'
-          ? rodarCodexCom(prompt, conta, imagens, opc.pesquisa, opc.sistema, limiteMs)
-          : conta.provedor === 'antigravity'
-            ? rodarAgyCom(prompt, conta, imagens, pastas, opc.sistema, limiteMs, papel)
-            : conta.provedor === 'gemini'
-              ? rodarGeminiCom(prompt, conta, imagens, opc.sistema, limiteMs)
-              : rodarClaudeCom(promptClaude, leitura, conta));
-      }
-    } catch (erro) {
-      const mensagem = erro instanceof Error ? erro.message : String(erro);
-      const limite = LIMITE_CONTA.test(mensagem);
-      if (!limite && !INDISPONIVEL.test(mensagem)) throw erro;
-      if (limite) marcarConta(conta.id, 'ultimoLimite');
-      falhas.push(`${conta.apelido} (${limite ? 'limite de uso' : 'indisponível'})`);
-      continue;
+  const pastas = [...new Set([...imagens.map(pathname => path.dirname(pathname)), ...(opc.pastas ?? [])])];
+  const limite = opc.limite ?? (opc.pesquisa ? 480_000 : papel === 'chat' ? 90_000 : undefined);
+  try {
+    let r: { texto: string; modelo: string };
+    if (ehContaAPI(conta)) {
+      if (opc.pesquisa || pastas.length || imagens.length) throw new Error('Este fluxo precisa de ferramentas locais. Não enviei seus arquivos a outro provedor.');
+      const modelo = modeloDaContaAPI(conta);
+      const resultado = await chamarModeloAPI(conta, { sistema: opc.sistema ?? SISTEMA, mensagens: [{ role: 'user', content: prompt }], modelo });
+      r = { texto: resultado.texto, modelo };
+    } else if (conta.provedor === 'claude') {
+      const ferramentas = [pastas.length ? 'Read,Glob' : '', opc.pesquisa ? 'WebSearch,WebFetch' : ''].filter(Boolean).join(',');
+      const modelo = (papel === 'chat' ? conta.modeloChat || conta.modelo : conta.modelo || conta.modeloChat) || (papel === 'chat' ? MODELO_CHAT : MODELO_CLAUDE);
+      const extra = imagens.length ? '\nAbra com Read as referências visuais: ' + JSON.stringify(imagens) : '';
+      r = { texto: await rodarClaudeCom(prompt + extra, { ...opc, ferramentas, permitir: ferramentas || undefined, pastas, modelo, papel, limite }, conta), modelo };
+    } else {
+      r = await rodarCliUmaVez(conta, prompt, { ...opc, sistema: opc.sistema ?? SISTEMA, imagens, pastas, papel, limite });
     }
     marcarConta(conta.id, 'ultimoUso');
-    return { texto, motor: conta.apelido, modelo: modeloUsado, trocou: falhas.length > 0 };
+    return { ...r, motor: conta.apelido, trocou: false };
+  } catch (e) {
+    const motivo = String(e);
+    if (LIMITE_CONTA.test(motivo)) {
+      marcarConta(conta.id, 'ultimoLimite');
+      throw new Error('A conta escolhida sinalizou limite de uso. Aguarde ou escolha uma alternativa em outro envio. Nada foi reenviado.');
+    }
+    if (INDISPONIVEL.test(motivo)) throw new Error('A conta escolhida ficou indisponível. Não troquei o motor.');
+    throw e;
   }
-  throw new Error(`Contas tentadas: ${falhas.join(', ')}.`);
 }
-
 
 /** Conta que bateu limite há menos de 1 h vai para o fim da fila (não some: ainda é a última tentativa). */
 export function ordenarPorFolego(contas: Conta[], janelaMs = 60 * 60_000): Conta[] {
@@ -459,16 +392,17 @@ export async function rodarCliUmaVez(
     return { texto: await rodarCodexCom(prompt, conta, imagens, opc.pesquisa, opc.sistema, opc.limite), modelo: conta.modelo || 'chatgpt' };
   }
   if (conta.provedor === 'antigravity') {
-    const m = papel === 'chat' ? (conta.modeloChat || MODELO_AGY_CHAT) : (conta.modelo || MODELO_AGY);
-    const modelo = m && !/nemotron|flash/i.test(m) ? m : (papel === 'chat' ? MODELO_AGY_CHAT : MODELO_AGY);
+    const m = papel === 'chat' ? (conta.modeloChat || conta.modelo || MODELO_AGY_CHAT) : (conta.modelo || conta.modeloChat || MODELO_AGY);
+    const modelo = m;
     return { texto: await rodarAgyCom(prompt, conta, imagens, pastas, opc.sistema, opc.limite, papel), modelo };
   }
   if (conta.provedor === 'gemini') {
     return { texto: await rodarGeminiCom(prompt, conta, imagens, opc.sistema, opc.limite), modelo: conta.modelo || 'gemini' };
   }
+  if (conta.provedor !== 'claude') throw new Error('Esta conta não oferece um motor CLI compatível.');
   // Claude sem ponte MCP: lê as imagens com Read.
   const extra = imagens.length ? '\nAbra com Read estas imagens anexadas: ' + JSON.stringify(imagens) : '';
-  const modelo = papel === 'chat' ? conta.modeloChat || MODELO_CHAT : conta.modelo || MODELO_CLAUDE;
+  const modelo = papel === 'chat' ? conta.modeloChat || conta.modelo || MODELO_CHAT : conta.modelo || conta.modeloChat || MODELO_CLAUDE;
   const texto = await rodarClaudeCom(prompt + extra, {
     sistema: opc.sistema, papel, modelo, limite: opc.limite,
     ...(pastas.length ? { ferramentas: 'Read,Glob', permitir: 'Read,Glob', pastas } : {}),

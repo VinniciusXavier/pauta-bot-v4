@@ -17,8 +17,9 @@ import { PASTA_DADOS } from './runtime-config';
 import { spawn } from 'node:child_process';
 import type { Plugin } from 'vite';
 import { forcarVerificacaoClaude, iniciarLoginClaudeMac, resolverClaude, verificarLoginClaude } from './claude-local';
-import { testarContaIA } from './motor-ia';
-import { invalidarVerificacao, verificarConexao } from './verificacao-conexao';
+import { testarContaIA, contasParaAgente, LIMITE_CONTA } from './motor-ia';
+import { opcoesDoTurno } from './politica-conta';
+import { consultarVerificacao, invalidarVerificacao, verificarConexao } from './verificacao-conexao';
 
 export type Provedor = 'antigravity' | 'claude' | 'claude-api' | 'chatgpt' | 'openai-api' | 'gemini' | 'gemini-api' | 'grok' | 'kimi' | 'openrouter';
 
@@ -84,27 +85,38 @@ export async function prepararContasClaudeMac(lista?: Conta[]) {
   }));
 }
 
+const configTeste = (c: Conta) => [c.provedor, c.pasta, c.chave, c.modelo, c.modeloChat];
+
 function estadoDaConta(c: Conta) {
-  const estado = noMac && c.provedor === 'claude' ? loginsMac.get(c.pasta) : undefined;
-  const logadaNaConta = logada(c);
-  if (!logadaNaConta || !c.ativa) {
-    return { logada: logadaNaConta, verificada: false, aguardando: estado?.aguardando, verificando: false, aviso: estado?.aviso };
-  }
-  const teste = verificarConexao(`ia:${c.id}`, [c.provedor, c.pasta, c.chave, c.modelo, c.modeloChat], () => testarContaIA(c));
-  return {
-    logada: true, verificada: teste.ok, verificando: teste.verificando, aguardando: false,
-    aviso: !teste.ok && !teste.verificando ? 'O modelo não respondeu ao teste. Verifique o login, o modelo ou a chave e tente novamente.' : undefined,
-  };
+  const login = noMac && c.provedor === 'claude' ? loginsMac.get(c.pasta) : undefined;
+  const logadaNaConta = credencialLocal(c);
+  const teste = consultarVerificacao(`ia:${c.id}`, configTeste(c));
+  const limite = Date.parse(c.ultimoLimite ?? '');
+  const ultimoUso = Date.parse(c.ultimoUso ?? '');
+  const limiteRecente = limite > (ultimoUso || 0) && Date.now() >= limite && Date.now() - limite < 60 * 60_000;
+  const verificada = !!(c.ativa && logadaNaConta && teste?.ok && teste.recente && !limiteRecente);
+  const status = !c.ativa ? 'pausada' : !logadaNaConta ? 'sem-credencial' : limiteRecente ? 'limite-relatado'
+    : teste?.verificando ? 'testando' : verificada ? 'verificada' : teste?.recente && !teste.ok ? 'indisponivel' : 'nao-verificada';
+  const aviso = status === 'limite-relatado' ? 'O provedor sinalizou um limite. A renovação não foi informada.'
+    : status === 'indisponivel' ? 'Este modelo não respondeu ao último teste.'
+    : status === 'sem-credencial' ? 'Reconecte esta conta para usá-la.' : undefined;
+  return { logada: logadaNaConta, verificada, verificando: !!teste?.verificando, aguardando: !!login?.aguardando,
+    status, aviso, evidencias: {
+      origem: verificada ? 'resposta-do-modelo' : logadaNaConta ? 'configuracao-local' : 'nenhuma',
+      ultimoTeste: teste?.testadoEm ? { em: teste.testadoEm, respondeu: teste.ok, recente: teste.recente } : null,
+      permissao: { origem: 'configuracao-do-pauta', agentes: [...(c.bots ?? [])], todosOsAgentes: !c.bots?.length, escoposDoProvedor: null },
+      cobranca: CATALOGO[c.provedor].via === 'chave' ? 'api-por-uso' : 'conta-conectada', valor: null,
+    } };
 }
 
 /** Arquivo que só existe depois do login (só checamos se existe; o conteúdo nunca é lido). */
-function logada(c: Conta) {
-  if (CATALOGO[c.provedor]?.via === 'chave') return !!c.chave;
+export function credencialLocal(c: Conta) {
+  if (CATALOGO[c.provedor]?.via === 'chave') return !!c.chave?.trim();
   const p = c.pasta;
   if (c.provedor === 'claude' && noMac && loginsMac.has(p)) return loginsMac.get(p)!.logada;
   if (c.provedor === 'claude') return fs.existsSync(path.join(p, '.credentials.json')) || (p === PADRAO.claude && fs.existsSync(path.join(HOME, '.claude.json')));
   if (c.provedor === 'chatgpt') return fs.existsSync(path.join(p, 'auth.json'));
-  if (c.provedor === 'antigravity') return comandoNoPath('agy') || fs.existsSync(path.join(HOME, 'AppData', 'Local', 'agy', 'bin', 'agy.exe')) || fs.existsSync(path.join(HOME, 'AppData', 'Local', 'agy', 'bin', 'agy'));
+  if (c.provedor === 'antigravity') return path.resolve(c.pasta) === path.resolve(PADRAO.gemini) && (comandoNoPath('agy') || fs.existsSync(path.join(HOME, 'AppData', 'Local', 'agy', 'bin', 'agy.exe')) || fs.existsSync(path.join(HOME, 'AppData', 'Local', 'agy', 'bin', 'agy')));
   return fs.existsSync(path.join(p, 'oauth_creds.json')) || fs.existsSync(path.join(p, 'google_accounts.json'));
 }
 
@@ -166,7 +178,7 @@ function cliInstalado(provedor: ProvedorLocal, pasta: string): boolean {
 }
 
 function logadoNaPastaPadrao(provedor: ProvedorLocal, pasta: string): boolean {
-  return logada({
+  return credencialLocal({
     id: provedor,
     provedor,
     apelido: provedor,
@@ -181,8 +193,8 @@ function logadoNaPastaPadrao(provedor: ProvedorLocal, pasta: string): boolean {
 function detectarLocais(lista: Conta[]) {
   return CHATS_LOCAIS.map((item) => {
     const daLista = lista.filter((c) => c.provedor === item.provedor);
-    const ativaConectada = daLista.find((c) => c.ativa && logada(c));
-    const algumaLogada = daLista.find((c) => logada(c));
+    const ativaConectada = daLista.find((c) => c.ativa && credencialLocal(c));
+    const algumaLogada = daLista.find((c) => credencialLocal(c));
     const logadoNoPc = !!algumaLogada || logadoNaPastaPadrao(item.provedor, item.pasta);
     const conta = ativaConectada ?? algumaLogada ?? daLista[0];
     const estado = conta && estadoDaConta(conta);
@@ -220,10 +232,10 @@ export function marcarConta(id: string, campo: 'ultimoUso' | 'ultimoLimite') {
   if (x) { x[campo] = new Date().toISOString(); salvar(c); }
 }
 
-/** Contas ativas e logadas, em ordem de prioridade. */
+/** Contas habilitadas em ordem de prioridade. Falta de credencial deve PAUSAR, não promover outra conta. */
 export function contasDisponiveis(provedores: Provedor[], bot?: string): Conta[] {
   return lerContas()
-    .filter((c) => provedores.includes(c.provedor) && c.ativa && logada(c) && (!bot || !c.bots?.length || c.bots.includes(bot)))
+    .filter((c) => provedores.includes(c.provedor) && c.ativa && (!bot || !c.bots?.length || c.bots.includes(bot)))
     .sort((a, b) => a.ordem - b.ordem);
 }
 
@@ -355,20 +367,30 @@ export function contasIA(): Plugin {
           res.end(JSON.stringify(d));
         };
         const url = req.url.split('?')[0];
+        if (req.method === 'GET' && url === '/api/contas/turno') {
+          try {
+            const qs = new URL(req.url, 'http://localhost').searchParams;
+            const bot = qs.get('bot') ?? '';
+            const thread = qs.get('threadId') ?? '';
+            await prepararContasClaudeMac();
+            return json(opcoesDoTurno(contasParaAgente(bot), bot, thread));
+          } catch {
+            return json({ erro: 'Confira as contas deste agente em Conexões → IAs.' });
+          }
+        }
         if (req.method === 'GET' && url === '/api/contas') {
           const lista = lerContas();
           await prepararContasClaudeMac(lista);
           return json({
-            contas: lista.map(({ chave, ...c }) => {
-              const estado = estadoDaConta({ ...c, chave });
+            contas: lista.map((c) => {
+              const estado = estadoDaConta(c);
+              // Contrato explícito: senha, caminho do perfil e campos desconhecidos não vão à tela.
               return {
-                ...c,
-                logada: estado.logada,
-                verificada: estado.verificada,
-                chaveFinal: chave ? `••••${chave.slice(-4)}` : undefined,
-                aguardandoLogin: estado.aguardando,
-                verificandoModelo: estado.verificando,
-                avisoConexao: estado.aviso,
+                id: c.id, provedor: c.provedor, apelido: c.apelido, tipo: CATALOGO[c.provedor].via === 'chave' ? 'api' : 'assinatura',
+                plano: c.plano, modelo: c.modelo, modeloChat: c.modeloChat, bots: c.bots, ativa: c.ativa, ordem: c.ordem,
+                ultimoUso: c.ultimoUso, ultimoLimite: c.ultimoLimite, logada: estado.logada, verificada: estado.verificada,
+                chaveFinal: c.chave ? '••••' : undefined, aguardandoLogin: estado.aguardando,
+                verificandoModelo: estado.verificando, avisoConexao: estado.aviso, status: estado.status, evidencias: estado.evidencias,
               };
             }),
             modelos: modelos(),
@@ -381,20 +403,45 @@ export function contasIA(): Plugin {
         let lista = lerContas();
         if (url === '/api/contas/verificar') {
           if (!req.headers['content-type']?.startsWith('application/json')) return json({ erro: 'Requisição inválida.' });
-          for (const c of lista) {
-            if (b.id && b.id !== c.id) continue;
+          // Nunca teste uma API faturável em lote nem ao abrir a tela.
+          // Para testar via API: id específico + autorização do custo desta única verificação.
+          const alvos = lista.filter(c => c.ativa && credencialLocal(c) && (!b.id || c.id === b.id));
+          const paga = (c: Conta) => CATALOGO[c.provedor].via === 'chave';
+          if (b.id && !alvos.length) return json({ erro: 'Conta indisponível para teste.' });
+          if (b.id && alvos.some(paga) && b.confirmarUso !== true) {
+            res.statusCode = 409; return json({ erro: 'Confirme o teste desta API por uso; o preço não foi informado.' });
+          }
+          let iniciados = 0;
+          for (const c of alvos) {
+            if (paga(c) && !b.id) continue;
             invalidarVerificacao(`ia:${c.id}`);
             if (noMac && c.provedor === 'claude') forcarVerificacaoClaude(c.pasta);
+            verificarConexao(`ia:${c.id}`, configTeste(c), async () => {
+              try {
+                const ok = await testarContaIA(c);
+                if (ok) marcarConta(c.id, 'ultimoUso');
+                return ok;
+              } catch (e) {
+                if (LIMITE_CONTA.test(String(e))) marcarConta(c.id, 'ultimoLimite');
+                throw e;
+              }
+            });
+            iniciados++;
           }
-          return json({ ok: true });
+          return json({ ok: true, iniciados, ignoradas: alvos.length - iniciados });
+
         }
         if (url === '/api/contas') {
           const c = b.conta as Partial<Conta>;
-          if (!c?.provedor || !c.apelido) return json({ erro: 'Falta provedor ou nome' });
+          if (!c?.provedor || !Object.hasOwn(CATALOGO, c.provedor) || typeof c.apelido !== 'string' || !c.apelido.trim()) return json({ erro: 'Falta provedor ou nome' });
           const existe = lista.find((x) => x.id === c.id);
           const id = existe?.id ?? `${c.provedor}-${randomUUID()}`;
           if (existe) {
-            Object.assign(existe, c, { id: existe.id, pasta: existe.pasta, chave: c.chave || existe.chave });
+            if (c.provedor !== existe.provedor) return json({ erro: 'Para trocar de provedor, crie outra conta.' });
+            for (const k of ['apelido', 'plano', 'modelo', 'modeloChat'] as const) if (typeof c[k] === 'string') existe[k] = c[k]!;
+            if (typeof c.chave === 'string' && c.chave.trim()) existe.chave = c.chave.trim();
+            if (Array.isArray(c.bots) && c.bots.every(v => typeof v === 'string')) existe.bots = c.bots;
+            if (typeof c.ativa === 'boolean') existe.ativa = c.ativa;
             if (c.modeloChat === '') delete existe.modeloChat;
             if (c.modelo === '') delete existe.modelo;
           } else {
@@ -452,7 +499,7 @@ export function contasIA(): Plugin {
 
             // 1. Garante perfis locais padrão já logados no PC
             for (const item of CHATS_LOCAIS) {
-              const prontosNaLista = lista.filter((c) => c.provedor === item.provedor && logada(c));
+              const prontosNaLista = lista.filter((c) => c.provedor === item.provedor && credencialLocal(c));
               if (prontosNaLista.length > 0) {
                 for (const c of prontosNaLista) {
                   if (!c.ativa) {
@@ -495,7 +542,7 @@ export function contasIA(): Plugin {
                 const pastaOmb = path.join(omb, d);
                 const ja = lista.find((c) => c.pasta === pastaOmb);
                 if (ja) {
-                  if (logada(ja)) {
+                  if (credencialLocal(ja)) {
                     if (!ja.ativa) {
                       ja.ativa = true;
                       mudou = true;
@@ -513,7 +560,7 @@ export function contasIA(): Plugin {
                     ativa: true,
                     ordem: lista.length,
                   };
-                  if (logada(nova)) {
+                  if (credencialLocal(nova)) {
                     lista.push(nova);
                     mudou = true;
                     conectadas.push(nova.apelido);
@@ -539,8 +586,8 @@ export function contasIA(): Plugin {
 
           let mudou = false;
           let conta =
-            lista.find((c) => c.provedor === prov && c.ativa && logada(c)) ??
-            lista.find((c) => c.provedor === prov && logada(c)) ??
+            lista.find((c) => c.provedor === prov && c.ativa && credencialLocal(c)) ??
+            lista.find((c) => c.provedor === prov && credencialLocal(c)) ??
             lista.find((c) => c.provedor === prov && c.pasta === info.pasta) ??
             lista.find((c) => c.provedor === prov);
 
@@ -563,7 +610,7 @@ export function contasIA(): Plugin {
           }
 
           if (mudou) salvar(lista);
-          const jaLogada = logada(conta);
+          const jaLogada = credencialLocal(conta);
           if (noMac && conta.provedor === 'claude') {
             try {
               if (!jaLogada) {
